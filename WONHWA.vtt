@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Can we detect a quarter-second delay?
+
+00:00:05.000 --> 00:00:10.000
+The second tile normally lands at frame 73.
+
+00:00:10.000 --> 00:00:15.000
+In a test copy I delayed the tile by six frames.
+
+00:00:15.000 --> 00:00:20.000
+At frame 73 the tile on the right is still airborne.
+
+00:00:20.000 --> 00:00:25.000
+The check found frame 79. Six frames at 24 fps equals 0.25 seconds.
+
+00:00:25.000 --> 00:00:30.000
+I decoded 160 restored videos and rechecked seven pairs.
+
