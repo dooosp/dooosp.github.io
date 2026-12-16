@@ -1,0 +1,155 @@
+{
+  "artifact_type": "revision_impact_report",
+  "baseline": {
+    "artifact_refs": [
+      "tests/fixtures/revision-impact/tightened-tolerance-baseline-drawing-intent.json",
+      "tests/fixtures/revision-impact/tightened-tolerance-baseline-review-pack.json"
+    ],
+    "package_slug": "fixture-bracket",
+    "part_id": "FIXTURE-BRACKET-100",
+    "revision": "A",
+    "source_hashes": {
+      "drawing_intent": "0b65607c4da1c1a51c1a7de23ce53ebfd68f009cfe0ed4f134773410f3a887d9",
+      "review_pack": "748580f9060baa427ae4850ae9319fabc9cefbee7ca8332e8f0ddc22fc043945"
+    }
+  },
+  "boundaries": {
+    "canonical_artifacts_mutated": false,
+    "evidence_superseded": false,
+    "existing_evidence_mutated": false,
+    "generated_review_artifact": true,
+    "inspection_evidence_attached": false,
+    "measured_values_generated": false,
+    "readiness_regenerated": false,
+    "release_published": false
+  },
+  "candidate": {
+    "artifact_refs": [
+      "tests/fixtures/revision-impact/tightened-tolerance-candidate-drawing-intent.json",
+      "tests/fixtures/revision-impact/tightened-tolerance-candidate-review-pack.json"
+    ],
+    "package_slug": "fixture-bracket",
+    "part_id": "FIXTURE-BRACKET-100",
+    "revision": "B",
+    "source_hashes": {
+      "drawing_intent": "2ad5538a654372c449d6caa0490de7fefd06258699948a356ac1255837eaaae9",
+      "review_pack": "93fbc0c8a108bfde204ec264813e88652835cc1c93f3c0d4ad9ec23dfcc1906c"
+    }
+  },
+  "changes": [
+    {
+      "affected_entity_id": "CHAR.HOLE_DIAMETER",
+      "after_value": {
+        "lower": -0.1,
+        "unit": "mm",
+        "upper": 0.1
+      },
+      "baseline_source_ref": "tests/fixtures/revision-impact/tightened-tolerance-baseline-review-pack.json",
+      "before_value": {
+        "lower": -0.2,
+        "unit": "mm",
+        "upper": 0.2
+      },
+      "candidate_source_ref": "tests/fixtures/revision-impact/tightened-tolerance-candidate-review-pack.json",
+      "change_id": "change_9ef596c425072c9445b00d832d702fdd416827ffc9033984075166200687ea35",
+      "change_type": "tolerance_change",
+      "determinability": "determined",
+      "rationale": "Characteristic CHAR.HOLE_DIAMETER tolerance was tightened; previous results are not automatically applicable.",
+      "required_action": "reinspect",
+      "severity": "high",
+      "source_hashes": {
+        "baseline": "748580f9060baa427ae4850ae9319fabc9cefbee7ca8332e8f0ddc22fc043945",
+        "candidate": "93fbc0c8a108bfde204ec264813e88652835cc1c93f3c0d4ad9ec23dfcc1906c"
+      },
+      "unit": "mm"
+    },
+    {
+      "affected_entity_id": "package:revision",
+      "after_value": "B",
+      "baseline_source_ref": "tests/fixtures/revision-impact/tightened-tolerance-baseline-review-pack.json",
+      "before_value": "A",
+      "candidate_source_ref": "tests/fixtures/revision-impact/tightened-tolerance-candidate-review-pack.json",
+      "change_id": "change_def614ed0f16edd869def05241a571effc13d9821c90942a29ef5f094098e003",
+      "change_type": "revision_identity_change",
+      "determinability": "determined",
+      "rationale": "The explicit package revision identifier changed.",
+      "required_action": "human_review",
+      "severity": "informational",
+      "source_hashes": {
+        "baseline": "748580f9060baa427ae4850ae9319fabc9cefbee7ca8332e8f0ddc22fc043945",
+        "candidate": "93fbc0c8a108bfde204ec264813e88652835cc1c93f3c0d4ad9ec23dfcc1906c"
+      },
+      "unit": null
+    }
+  ],
+  "evidence_applicability": {
+    "assessments": [
+      {
+        "applicability_status": "reinspection_required",
+        "assessment_id": "assessment_06db8ca3ea4214a43e05990139237a0d5bd145c2943f1dad40ee6b88b618e633",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "B",
+        "evidence_or_characteristic_id": "CHAR.HOLE_DIAMETER",
+        "human_decision_required": true,
+        "rationale": "Applicability follows the explicit normalized changes linked to this stable characteristic.",
+        "reinspection_action": "Perform a later authorized reinspection and attach genuine evidence through the separate onboarding workflow.",
+        "related_change_ids": [
+          "change_9ef596c425072c9445b00d832d702fdd416827ffc9033984075166200687ea35"
+        ],
+        "source_envelope_or_receipt_ref": null
+      }
+    ],
+    "authoritative_evidence_state_changed": false
+  },
+  "generated_at": "2026-12-16T12:24:16.344Z",
+  "reinspection_plan": {
+    "human_authorization_required": true,
+    "items": [
+      {
+        "affected_entity_id": "CHAR.HOLE_DIAMETER",
+        "attachment_authorization_required": true,
+        "candidate_revision": "B",
+        "execution_status": "not_started",
+        "human_reviewer_required": true,
+        "nominal_value": 6,
+        "package_slug": "fixture-bracket",
+        "plan_item_id": "plan_9253c4035b689d879aa03a0bfb0ed80b86bc9d922305bdf8e1ed2f9c142d219a",
+        "readiness_regeneration_required_later": true,
+        "reason": "One or more determined engineering changes require future reinspection; this item is not completed evidence.",
+        "recommended_inspection_scope": "Reinspect stable characteristic or feature CHAR.HOLE_DIAMETER for the candidate revision.",
+        "related_change_ids": [
+          "change_9ef596c425072c9445b00d832d702fdd416827ffc9033984075166200687ea35"
+        ],
+        "required_evidence_fields": [
+          "characteristic_id",
+          "measured_value",
+          "result",
+          "source_document_sha256",
+          "unit"
+        ],
+        "source_artifact_refs": [
+          "tests/fixtures/revision-impact/tightened-tolerance-baseline-review-pack.json",
+          "tests/fixtures/revision-impact/tightened-tolerance-candidate-review-pack.json"
+        ],
+        "specification_ref": "DRW-FIXTURE-100:HOLE_DIAMETER",
+        "suggested_method": "CMM",
+        "tolerance": {
+          "lower": -0.1,
+          "unit": "mm",
+          "upper": 0.1
+        }
+      }
+    ],
+    "status": "planned"
+  },
+  "schema_version": "1.0",
+  "summary": {
+    "decision": "reinspection_required",
+    "material_change_count": 1,
+    "readiness_review_required": true,
+    "reinspection_required_count": 1,
+    "review_required_count": 1,
+    "unable_to_determine_count": 0
+  }
+}

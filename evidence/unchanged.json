@@ -1,0 +1,73 @@
+{
+  "artifact_type": "revision_impact_report",
+  "baseline": {
+    "artifact_refs": [
+      "tests/fixtures/revision-impact/unchanged-drawing-intent.json",
+      "tests/fixtures/revision-impact/unchanged-review-pack.json"
+    ],
+    "package_slug": "fixture-bracket",
+    "part_id": "FIXTURE-BRACKET-100",
+    "revision": "A",
+    "source_hashes": {
+      "drawing_intent": "0b65607c4da1c1a51c1a7de23ce53ebfd68f009cfe0ed4f134773410f3a887d9",
+      "review_pack": "8fcd625ff2fac2f0611ea51ec2ce78425ece70942d5f6d5cb96b40ac0d778c85"
+    }
+  },
+  "boundaries": {
+    "canonical_artifacts_mutated": false,
+    "evidence_superseded": false,
+    "existing_evidence_mutated": false,
+    "generated_review_artifact": true,
+    "inspection_evidence_attached": false,
+    "measured_values_generated": false,
+    "readiness_regenerated": false,
+    "release_published": false
+  },
+  "candidate": {
+    "artifact_refs": [
+      "tests/fixtures/revision-impact/unchanged-drawing-intent.json",
+      "tests/fixtures/revision-impact/unchanged-review-pack.json"
+    ],
+    "package_slug": "fixture-bracket",
+    "part_id": "FIXTURE-BRACKET-100",
+    "revision": "A",
+    "source_hashes": {
+      "drawing_intent": "0b65607c4da1c1a51c1a7de23ce53ebfd68f009cfe0ed4f134773410f3a887d9",
+      "review_pack": "8fcd625ff2fac2f0611ea51ec2ce78425ece70942d5f6d5cb96b40ac0d778c85"
+    }
+  },
+  "changes": [],
+  "evidence_applicability": {
+    "assessments": [
+      {
+        "applicability_status": "unaffected",
+        "assessment_id": "assessment_b1708189ddc0efeb43a62753272c58ae3d5e36dfa88b1ba112ad3442e3cf4563",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "A",
+        "evidence_or_characteristic_id": "CHAR.HOLE_DIAMETER",
+        "human_decision_required": false,
+        "rationale": "No normalized engineering change is linked to this stable characteristic.",
+        "reinspection_action": null,
+        "related_change_ids": [],
+        "source_envelope_or_receipt_ref": null
+      }
+    ],
+    "authoritative_evidence_state_changed": false
+  },
+  "generated_at": "2026-12-16T12:27:34.116Z",
+  "reinspection_plan": {
+    "human_authorization_required": true,
+    "items": [],
+    "status": "not_required"
+  },
+  "schema_version": "1.0",
+  "summary": {
+    "decision": "no_material_change",
+    "material_change_count": 0,
+    "readiness_review_required": false,
+    "reinspection_required_count": 0,
+    "review_required_count": 0,
+    "unable_to_determine_count": 0
+  }
+}

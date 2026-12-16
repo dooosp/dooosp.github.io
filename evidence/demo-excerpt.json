@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "b2b-portfolio-demo-v1",
+  "synthetic": true,
+  "productionReady": false,
+  "candidate": {
+    "voltage": 24
+  },
+  "revisions": [
+    {
+      "id": "R1",
+      "requirement": {
+        "value": {
+          "type": "QUANTITY",
+          "key": "incoming_voltage",
+          "value": 22.9,
+          "unit": "kV",
+          "quantityKind": "voltage"
+        }
+      },
+      "fit": {
+        "result": "FIT",
+        "requirementResults": [
+          {
+            "capabilityClaimIds": [
+              "clm_54da383cd3039b0a7d5f59635fb6f64ec3971715ad1c10016ad0617d095eb27a"
+            ],
+            "key": "incoming_voltage",
+            "priority": "HARD",
+            "projectClaimIds": [
+              "clm_b6fa730d7e87d99efedca2ce2ee7396839fa2a73f75eb54e7d60bb842c0e31cd"
+            ],
+            "reasons": [
+              {
+                "capabilityClaimIds": [
+                  "clm_54da383cd3039b0a7d5f59635fb6f64ec3971715ad1c10016ad0617d095eb27a"
+                ],
+                "code": "HARD_REQUIREMENT_MATCH",
+                "projectClaimIds": [
+                  "clm_b6fa730d7e87d99efedca2ce2ee7396839fa2a73f75eb54e7d60bb842c0e31cd"
+                ],
+                "requirementId": "req_incoming_voltage",
+                "side": "BOTH"
+              }
+            ],
+            "requirementId": "req_incoming_voltage",
+            "state": "VERIFIED_MATCH"
+          }
+        ],
+        "reasons": [
+          {
+            "capabilityClaimIds": [
+              "clm_54da383cd3039b0a7d5f59635fb6f64ec3971715ad1c10016ad0617d095eb27a"
+            ],
+            "code": "HARD_REQUIREMENT_MATCH",
+            "projectClaimIds": [
+              "clm_b6fa730d7e87d99efedca2ce2ee7396839fa2a73f75eb54e7d60bb842c0e31cd"
+            ],
+            "requirementId": "req_incoming_voltage",
+            "side": "BOTH"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R2",
+      "requirement": {
+        "value": {
+          "type": "QUANTITY",
+          "key": "incoming_voltage",
+          "value": 22.9,
+          "unit": "kV",
+          "quantityKind": "voltage"
+        }
+      },
+      "fit": {
+        "result": "INSUFFICIENT_EVIDENCE",
+        "requirementResults": [
+          {
+            "capabilityClaimIds": [],
+            "key": "incoming_voltage",
+            "priority": "HARD",
+            "projectClaimIds": [],
+            "reasons": [
+              {
+                "capabilityClaimIds": [],
+                "code": "REQUIRED_PROJECT_FACT_MISSING",
+                "projectClaimIds": [],
+                "requirementId": "req_incoming_voltage",
+                "side": "PROJECT"
+              }
+            ],
+            "requirementId": "req_incoming_voltage",
+            "state": "UNKNOWN"
+          }
+        ],
+        "reasons": [
+          {
+            "capabilityClaimIds": [],
+            "code": "REQUIRED_PROJECT_FACT_MISSING",
+            "projectClaimIds": [],
+            "requirementId": "req_incoming_voltage",
+            "side": "PROJECT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R3",
+      "requirement": {
+        "value": {
+          "type": "QUANTITY",
+          "key": "incoming_voltage",
+          "value": 33,
+          "unit": "kV",
+          "quantityKind": "voltage"
+        }
+      },
+      "fit": {
+        "result": "NOT_FIT",
+        "requirementResults": [
+          {
+            "capabilityClaimIds": [
+              "clm_54da383cd3039b0a7d5f59635fb6f64ec3971715ad1c10016ad0617d095eb27a"
+            ],
+            "key": "incoming_voltage",
+            "priority": "HARD",
+            "projectClaimIds": [
+              "clm_7ccc24874d1e294dbaf76a9ac3df05cf037f8cb4fc616cf471a464f1bf66d38c"
+            ],
+            "reasons": [
+              {
+                "capabilityClaimIds": [
+                  "clm_54da383cd3039b0a7d5f59635fb6f64ec3971715ad1c10016ad0617d095eb27a"
+                ],
+                "code": "HARD_REQUIREMENT_MISMATCH",
+                "projectClaimIds": [
+                  "clm_7ccc24874d1e294dbaf76a9ac3df05cf037f8cb4fc616cf471a464f1bf66d38c"
+                ],
+                "requirementId": "req_incoming_voltage",
+                "side": "BOTH"
+              }
+            ],
+            "requirementId": "req_incoming_voltage",
+            "state": "VERIFIED_MISMATCH"
+          }
+        ],
+        "reasons": [
+          {
+            "capabilityClaimIds": [
+              "clm_54da383cd3039b0a7d5f59635fb6f64ec3971715ad1c10016ad0617d095eb27a"
+            ],
+            "code": "HARD_REQUIREMENT_MISMATCH",
+            "projectClaimIds": [
+              "clm_7ccc24874d1e294dbaf76a9ac3df05cf037f8cb4fc616cf471a464f1bf66d38c"
+            ],
+            "requirementId": "req_incoming_voltage",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  ],
+  "canonicalSha256": "121e688d98bf86eec032ac7e59d3677f33d92cb5c2ed8fc49598d6d6fa8f7754"
+}

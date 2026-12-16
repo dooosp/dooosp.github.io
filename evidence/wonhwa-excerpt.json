@@ -1,0 +1,99 @@
+{
+  "report.json": {
+    "normal": {
+      "contacts": {
+        "tile_A": {
+          "target": 49,
+          "first": 49,
+          "delta": 0,
+          "errors": [],
+          "post_max_abs_mm": 0.09429454803466797,
+          "penetration": [],
+          "lift": [],
+          "off_seat": []
+        },
+        "tile_B": {
+          "target": 73,
+          "first": 73,
+          "delta": 0,
+          "errors": [],
+          "post_max_abs_mm": 0.09429454803466797,
+          "penetration": [],
+          "lift": [],
+          "off_seat": []
+        }
+      },
+      "media": {
+        "codec": "h264",
+        "size": [
+          1280,
+          720
+        ],
+        "fps": "24/1",
+        "frames": 120,
+        "duration": 5,
+        "video_streams": 1,
+        "pixel_format": "yuv420p",
+        "audio_streams": 0,
+        "cfr": true
+      },
+      "status": "PASS"
+    },
+    "fault": {
+      "contacts": {
+        "tile_A": {
+          "target": 49,
+          "first": 49,
+          "delta": 0,
+          "errors": [],
+          "post_max_abs_mm": 0.09429454803466797,
+          "penetration": [],
+          "lift": [],
+          "off_seat": []
+        },
+        "tile_B": {
+          "target": 73,
+          "first": 79,
+          "delta": 6,
+          "errors": [
+            "timing"
+          ],
+          "post_max_abs_mm": 0.09429454803466797,
+          "penetration": [],
+          "lift": [],
+          "off_seat": []
+        }
+      },
+      "media": {
+        "codec": "h264",
+        "size": [
+          1280,
+          720
+        ],
+        "fps": "24/1",
+        "frames": 120,
+        "duration": 5,
+        "video_streams": 1,
+        "pixel_format": "yuv420p",
+        "audio_streams": 0,
+        "cfr": true
+      },
+      "status": "FAIL"
+    },
+    "motion": {
+      "A_unchanged": true,
+      "B_shift_only": true
+    },
+    "regression_pass": true
+  },
+  "restore.json": {
+    "snapshot": "WONHWA-20261214-122113-a6ca933e",
+    "checked": 5927,
+    "independent_files": true
+  },
+  "decode.json": {
+    "total": 160,
+    "decoded": 160,
+    "failed": []
+  }
+}

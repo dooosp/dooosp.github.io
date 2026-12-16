@@ -1,23 +1,107 @@
-const $=id=>document.getElementById(id),gh='https://github.com/dooosp/'
-const records=[
-['FreeCAD','CAD','FreeCAD Automation','설계 변경 후 무엇을 다시 검사할까요?|What changed in the drawing?', '치수로 3D 모델과 도면을 만드는 도구를 개발했습니다. 두 설계 버전을 비교하면 재검사할 항목이 체크리스트로 정리됩니다.|I built a tool that generates a model and drawings from part dimensions. Comparing two revisions produces a checklist of features to inspect again.', '도면의 계산값과 실제 측정값은 구분해 기록합니다. 영상 후반은 별도 합성 이미지 사례입니다.|The workflow keeps design values separate from measurements. The second half shows a separate synthetic image example.',gh+'freecad-automation'],
-['이미지 검사|Vision','','Manufacturing Vision Studio','오른쪽 구멍 위의 선이 보이나요?|Can you spot the mark above the hole?', '기준 사진과 검사 사진에서 달라진 부위를 표시하고, 해당 부품과 설계 버전에 연결했습니다. 검토자는 판단 이유를 사진과 함께 저장할 수 있습니다.|I linked differences between two images to a part and design revision. Reviewers can save the images with the reasons for their decisions.', '합성 이미지로 기록 과정을 확인했습니다. 제조 현장의 불량 검출률은 검증하지 않았습니다.|This synthetic example demonstrates the review process. Detection rates on a production line remain untested.',gh+'manufacturing-vision-studio'],
-['원화제작실|WONHWA','WONHWA','WONHWA STUDIO','0.25초 차이를 알아낼 수 있을까요?|Can you detect a quarter-second delay?', '영상 공모전을 준비하며 장면 비교와 재생 검사를 자동화했습니다. 기와의 착지를 6프레임 늦춘 사본에서 검사기가 73번째가 아닌 79번째 프레임에 착지를 기록했습니다.|I automated playback and scene checks for video competitions. After I delayed a tile by six frames, the test detected its landing at frame 79 instead of frame 73.', '2026년 12월 14일 개인 환경에서 초당 24프레임 영상으로 시험했습니다.|Local test on 14 December 2026 with a 24 fps video.',null],
-['기술영업|Sales','B2B','B2B Lead Agent','자료가 부족할 때는 어떻게 할까요?|When should a sales team ask for evidence?', '제품 후보를 24 kV로 고정하고 고객 문서 세 버전을 비교했습니다. 최신 요구값을 확인할 수 없으면 자료를 요청하고, 33 kV가 필요하다면 다른 후보를 검토합니다.|I compared a 24 kV candidate against three document revisions. Missing evidence calls for an updated document. A confirmed 33 kV requirement calls for a different candidate.', '전압 조건 하나를 다룬 가상 사례입니다. 실제 장비 선정에는 추가 검토가 필요합니다.|This fictional example tests a single requirement. Real equipment selection requires additional checks.',gh+'b2b-lead-agent'],
-['MALMO','','MALMO','배운 단어로 직접 문장을 써 본다면?|How do learners put new words to use?', '한국어교원 자격을 바탕으로 듣기, 읽기, 쓰기를 연결한 한국어 학습 웹앱을 개발했습니다. 힌트를 본 답과 스스로 푼 답을 구분해 복습하게 했습니다.|As a certified Korean language teacher, I built a learning app that connects listening, reading and writing. Learners can review assisted and independent answers separately.', 'TOPIK 1~6급에 걸쳐 핵심 단원 42개를 구성했습니다.|The app covers 42 core units across TOPIK levels 1–6.','https://taeho-malmo.netlify.app/']]
-let lang=Number(new URLSearchParams(location.search).get('lang')==='en'),idx=Math.max(0,['cad','vision','wonhwa','b2b','malmo'].indexOf(location.hash.slice(1))),angle=0
-const tr=s=>s.split('|')[lang]||s.split('|')[0],press=(el,v)=>el.setAttribute('aria-pressed',String(v))
-function draw(n){angle=n;$('fig').src=['bracket.webp','plan.webp','drawing.webp'][n];$('fig').alt=tr(['모터 브래킷 입체도|Motor bracket in isometric view','치수가 표시된 평면도|Dimensioned top view','모터 브래킷 전체 도면|Full motor bracket drawing'][n]);[...$('angles').children].forEach((e,i)=>{press(e,i===n);e.onclick=()=>draw(i)})}
-function show(i){
-idx=i;const [,k,tag,q,s,n,url]=records[i],m=$('media');m.replaceChildren();m.className='view';$('hint').textContent=''
-for(const [id,val] of Object.entries({tag,question:q,body:s,note:n}))$(id).textContent=tr(val)
-const links=$('sources');links.replaceChildren()
-if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=i===4?tr('MALMO 열기|Open MALMO'):tr('GitHub에서 코드 보기|View code on GitHub');links.append(a)}
-if(k){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.poster=k+'.webp';v.src=k+'_30s.mp4';v.setAttribute('aria-label',tag);const tt=document.createElement('track');tt.kind='subtitles';tt.srclang='en';tt.label='English';tt.src=k+'.vtt';tt.default=!!lang;v.append(tt);m.append(v);$('hint').textContent=tr('30초 · 무음 자막 영상 · 실제 결과물로 구성|30 seconds · Silent walkthrough with English subtitles')}
-else if(i===1){m.classList.add('pair');m.innerHTML='<img src="inspection.webp" alt="'+tr('기준 이미지와 빨간 선이 있는 검사 이미지|Reference and inspection images with a red mark')+'">';$('hint').textContent=tr('왼쪽은 기준 이미지, 오른쪽은 검사 이미지입니다.|Reference on the left, inspection image on the right.')}
-else{m.classList.add('lesson');m.innerHTML='<small>'+tr('쓰기 연습 예시|Sample writing prompt')+'</small><strong>오늘은 ______.</strong><span>'+tr('오늘 한 일을 한국어로 적어 보세요.|Write about your day in Korean.')+'</span><button>'+tr('예문 보기|Show an example')+'</button>';m.querySelector('button').onclick=e=>{m.querySelector('strong').textContent='오늘은 도서관에 갔어요.';e.target.textContent=tr('다시 보기|Reset');e.target.onclick=()=>show(4)}}
-if(i===2){const cmp=document.createElement('button');cmp.textContent=tr('73프레임 비교|Compare frame 73');cmp.onclick=()=>{if(m.querySelector('video')){m.innerHTML='<img src="normal.webp" alt="Frame 73"><div><button>'+tr('정상|Original')+'</button><button>'+tr('지연|Delayed')+'</button></div>';m.classList.add('pair');const buttons=[...m.querySelectorAll('button')];buttons.forEach((el,z)=>el.onclick=()=>{m.querySelector('img').src=z?'late.webp':'normal.webp';buttons.forEach((a,j)=>press(a,z===j))});buttons[0].click();cmp.textContent=tr('영상으로 돌아가기|Back to video');$('hint').textContent=tr('두 버튼으로 같은 시점의 장면을 비교하세요.|Toggle between both clips at frame 73.')}else show(2)};links.append(cmp)}
-;[...$('tabs').children].forEach((el,j)=>press(el,j===i))}
-function render(){document.documentElement.lang=lang?'en':'ko';press($('ko'),!lang);press($('en'),!!lang);document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));$('pdf').href='TaeHo_Portfolio_'+(lang?'EN':'KO')+'.pdf';$('tabs').replaceChildren();records.forEach((rec,i)=>{const e=document.createElement('button');e.textContent=tr(rec[0]);e.onclick=()=>{show(i);history.replaceState(null,'','#'+['cad','vision','wonhwa','b2b','malmo'][i])};$('tabs').append(e)});draw(angle);show(idx)}
-;['ko','en'].forEach((id,i)=>$(id).onclick=()=>{lang=i;history.replaceState(null,'','?lang='+id+location.hash);render()})
-render();if(['#cad','#vision','#wonhwa','#b2b','#malmo'].includes(location.hash))$('work').scrollIntoView()
+'use strict'
+const en = document.documentElement.lang === 'en'
+const text = (ko, english) => en ? english : ko
+const one = (q, scope=document) => scope.querySelector(q)
+const all = (q, scope=document) => [...scope.querySelectorAll(q)]
+
+// Keep the project in view when switching languages, including old hash links.
+const languageLink = one('.switch')
+const alternateURL = languageLink.getAttribute('href')
+function syncLink() {
+  const anchor = document.getElementById(location.hash.slice(1))
+  languageLink.href = alternateURL + (anchor ? '#' + anchor.id : '')
+}
+syncLink()
+window.addEventListener('hashchange',syncLink)
+
+function toggleGroup(selector, callback, root=document) {
+  const buttons = all(selector, root)
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    buttons.forEach((el,j) => el.setAttribute('aria-pressed', String(i===j)))
+    callback(i)
+  }))
+}
+toggleGroup('[data-view]', i => {
+  all('.art-frame > *').forEach((view,j) => view.hidden=i!==j)
+})
+
+// Each control selects a captured state of the corresponding project.
+const controls = {
+  cad(i) {
+    one('.label-delta').textContent = i
+      ? text('별도 시험 부품','Separate test fixture')+' / FIXTURE-BRACKET · REV B'
+      : text('별도 시험 부품 / 변경 없음','Separate test fixture / Unchanged')
+    one('.sheet-box').hidden = !i
+    one('.empty-csv').hidden = !!i
+  },
+  vision(i) {
+    one('.vision-screen').hidden=!!i
+    one('.vision-pair').hidden=!i
+  },
+  wonhwa(i) {
+    one('.stills').hidden=!!i
+    one('.scrubber').hidden=!i
+  },
+  malmo(i) {
+    const img=one('[data-hint-img]')
+    img.src=i?'assets/solo.webp':'assets/hint.webp'
+    const label=i?text('혼자 푼 정답 · 자력 1/6','No hint · 1/6 unaided'):text('힌트를 본 정답 · 자력 0/6','With hint · 0/6 unaided')
+    img.alt=label
+    one('[data-hint-text]').textContent=label
+  },
+  b2b(i) {
+    all('[data-record]').forEach((record,j)=>record.hidden=i!==j)
+    all('[data-row]').forEach((row,j)=>row.setAttribute('aria-current',String(i===j)))
+  }
+}
+for(const [key, update] of Object.entries(controls)){
+  toggleGroup('[data-option]',update,document.getElementById(key))
+}
+const scrubber = one('.scrubber')
+one('input',scrubber).addEventListener('input', event => scrubber.style.setProperty('--split',event.target.value+'%'))
+
+const form=one('.practice form')
+const field=one('#practice'),output=one('output',form),example=one('.example',form)
+one('[data-tip]').onclick=()=>{
+  example.hidden=false
+  output.textContent=''
+}
+form.addEventListener('submit',event=>{
+  event.preventDefault()
+  if (!field.value.trim()) {
+    field.focus()
+    output.textContent=text('한 문장만 써 보세요.','Try writing a sentence first.')
+    return
+  }
+  output.textContent=example.hidden?text('예문을 열지 않고 작성했습니다.','You wrote this without opening the example.'):text('예문을 참고해 작성했습니다. 다음에는 혼자 써 보세요.','You used the example. Try again without it.')
+})
+field.addEventListener('input',()=>{
+  output.textContent=''
+  if(!field.value.trim())example.hidden=true
+})
+
+const modal=one('dialog'), video=one('video',modal)
+const titles={CAD:'FreeCAD Automation + Vision Studio',B2B:'B2B Lead Agent',WONHWA:'WONHWA STUDIO'}
+all('[data-movie]').forEach(btn=>btn.addEventListener('click',()=>{
+  const key=btn.dataset.movie
+  one('#film-title').textContent=titles[key]
+  video.poster=key+'.webp'
+  video.src=key+'_30s.mp4'
+  const track=document.createElement('track')
+  track.src=key+'.vtt'
+  track.kind='subtitles'
+  track.srclang='en'
+  track.label='English'
+  track.default=en
+  video.replaceChildren(track)
+  modal.showModal()
+  video.play().catch(()=>{}) // Playback remains available via native controls.
+}))
+one('[data-close]').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+modal.onclose=()=>{
+  video.pause()
+  video.removeAttribute('src')
+  video.replaceChildren()
+  video.load()
+}
