@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import {cases,email,github,linkedin,home,malmo} from './content.mjs'
 const read=file=>readFileSync(file,'utf8')
 const json=name=>JSON.parse(read('evidence/'+name+'.json'))
@@ -24,10 +25,40 @@ for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
 }
 for(const [,font] of read('portfolio.css').matchAll(/url\((fonts\/[^)]+)\)/g))assert(existsSync(font),font)
 assert.equal(json('unchanged').summary.reinspection_required_count,0)
-assert.equal(json('revision_impact_report').summary.reinspection_required_count,1)
-assert.equal(json('bundle-verification').valid,true)
-assert.equal(json('bundle-verification').artifact_count,15)
-assert.equal(json('disposition').decision,'reject')
+const digest=file=>createHash('sha256').update(readFileSync(file)).digest('hex')
+const rev=json('revision-impact-ks-gh-001')
+const plan=json('inspection-plan')
+const step=json('step-review').rev_b
+assert.equal(step.step_sha256,digest('evidence/gear/KS-GH-001.step'))
+assert.equal(step.drawing_svg_sha256,digest('evidence/gear/TechDraw-B.svg'))
+assert.equal(step.review_pack_sha256,rev.candidate.source_hashes.review_pack)
+assert.equal(plan.source_snapshot.revision_impact.sha256,digest('evidence/revision-impact-ks-gh-001.json'))
+assert.equal(plan.status,'review_required')
+assert.equal(rev.candidate.part_id,'KS-GH-001')
+assert.equal(rev.summary.reinspection_required_count,2)
+assert.deepEqual(Object.fromEntries(rev.evidence_applicability.assessments.map(a=>[a.evidence_or_characteristic_id,a.applicability_status])),{
+  'CHAR.HOUSING_WIDTH':'unaffected','CHAR.DATUM_REF':'review_required',
+  'CHAR.CENTER_DIST':'reinspection_required','CHAR.BORE1_DIA':'reinspection_required'
+})
+assert.equal(json('untracked').summary.decision,'blocked_insufficient_identity_or_inputs')
+assert.equal(json('untracked').reinspection_plan.status,'blocked')
+const csv=read('evidence/inspection_checksheet.csv').trim().split(/\r?\n/).slice(1)
+assert.equal(csv.length,3)
+assert(csv.every(line=>line.endsWith(',,,')))
+assert(csv.some(line=>line.includes('60,59.985,60.015,mm')))
+assert(csv.some(line=>line.includes('62,61.985,62.015,mm')))
+const evidence=json('gear/verification'), v=json('gear/result')
+assert.equal(v.step_sha256,step.step_sha256)
+assert.equal(evidence.zip_sha256,digest('evidence/gear/vision-review.zip'))
+assert.equal(evidence.verified_files,7)
+assert.equal(v.analysis.anomaly_pixels,542)
+assert.equal(v.analysis.dominant_feature,'CHAR.BORE1_DIA')
+assert.equal(v.control_anomaly_pixels,0)
+assert.equal(v.analysis.mask_sha256,digest('evidence/gear/mask.png'))
+assert.equal(json('rfq-results').control_missing_current_report.result,'INSUFFICIENT_EVIDENCE')
+const cues=f=>read(f).split('\n').filter(l=>l.includes('-->'))
+assert.equal(cues('CAD.ko.vtt').length,6)
+assert.deepEqual(cues('CAD.ko.vtt'),cues('CAD.vtt'))
 const won=json('wonhwa-excerpt')
 assert.equal(won['decode.json'].decoded,160)
 assert.equal(won['restore.json'].checked,5927)

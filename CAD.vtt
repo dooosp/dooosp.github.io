@@ -1,20 +1,19 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:05.000
-Start with the mounting holes on a motor bracket.
+Comparing two revisions of the same gear housing.
 
 00:00:05.000 --> 00:00:10.000
-The drawing specifies hole spacing and outer dimensions.
+Section A-A shows bearing seats 26 and 24 mm deep.
 
 00:00:10.000 --> 00:00:15.000
-Compare two revisions to plan the next inspection.
+Rev B increases shaft spacing to 62 mm and tightens the input seat tolerance.
 
 00:00:15.000 --> 00:00:20.000
-A separate synthetic example compares two part images.
+Two dimensions need rechecking. Review the setup. The width is unchanged.
 
 00:00:20.000 --> 00:00:25.000
-The red line marks a difference above the right hole.
+A tolerance change without a new revision blocks the submission.
 
 00:00:25.000 --> 00:00:30.000
-The reviewer records the decision with the image and part revision.
-
+STEP reimport and checklist generation succeeded. Drain clearance needs review.

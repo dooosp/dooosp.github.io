@@ -1,0 +1,75 @@
+{
+  "synthetic": true,
+  "source": "rfq.txt",
+  "scope": "portfolio rule extension, single fictional RFQ, no certification validation",
+  "candidate": {
+    "voltage_kV": 24,
+    "capacity_kVA": 2000,
+    "report": "KS C / IEC 62271"
+  },
+  "revisions": [
+    {
+      "id": "R1",
+      "voltage_kV": 22.9,
+      "capacity_kVA": 1500,
+      "certificate": "TEST-R1",
+      "checks": {
+        "incoming_voltage": "MET",
+        "rated_capacity": "MET",
+        "test_report": "MET"
+      },
+      "missing": [],
+      "mismatch": [],
+      "result": "FIT"
+    },
+    {
+      "id": "R2",
+      "voltage_kV": null,
+      "capacity_kVA": 1500,
+      "certificate": null,
+      "checks": {
+        "incoming_voltage": "MISSING",
+        "rated_capacity": "MET",
+        "test_report": "MISSING"
+      },
+      "missing": [
+        "incoming_voltage",
+        "test_report"
+      ],
+      "mismatch": [],
+      "result": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "R3",
+      "voltage_kV": 33,
+      "capacity_kVA": 1500,
+      "certificate": "TEST-R3",
+      "checks": {
+        "incoming_voltage": "MISMATCH",
+        "rated_capacity": "MET",
+        "test_report": "MET"
+      },
+      "missing": [],
+      "mismatch": [
+        "incoming_voltage"
+      ],
+      "result": "NOT_FIT"
+    }
+  ],
+  "control_missing_current_report": {
+    "id": "R1",
+    "voltage_kV": 22.9,
+    "capacity_kVA": 1500,
+    "certificate": null,
+    "checks": {
+      "incoming_voltage": "MET",
+      "rated_capacity": "MET",
+      "test_report": "MISSING"
+    },
+    "missing": [
+      "test_report"
+    ],
+    "mismatch": [],
+    "result": "INSUFFICIENT_EVIDENCE"
+  }
+}

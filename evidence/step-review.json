@@ -1,0 +1,665 @@
+{
+  "rev_a": {
+    "part_id": "KS-GH-001",
+    "revision": "A",
+    "package_slug": "ks-gh-001",
+    "geometry_summary": {
+      "bounding_box_mm": {
+        "x": 160,
+        "y": 120,
+        "z": 80,
+        "diagonal": 215.407
+      },
+      "size_band": "medium",
+      "volume_mm3": 1307548.73,
+      "surface_area_mm2": 111480.01,
+      "face_count": 37,
+      "edge_count": 79,
+      "vertex_count": 50,
+      "bbox_volume_mm3": 1536000,
+      "compactness_ratio": 0.8513,
+      "surface_to_volume_ratio": 0.0853,
+      "max_aspect_ratio": 2,
+      "mid_to_min_ratio": 1.5,
+      "planar_spread_ratio": 1.3333,
+      "thinness_ratio": 0.5,
+      "face_density": 0,
+      "edge_density": 0.0001
+    },
+    "step_sha256": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8",
+    "stl_sha256": "a2f379de2f04235dd6ea250b8b051e8b76c7852c7ea5e785b10664140fd65481",
+    "config_sha256": "14e91600b06e501b00086ee2f2d2bede5c62a28bb38cdfeac1f23c1780bc3397",
+    "drawing_svg_sha256": "8de624d8b35e5871c2ad864c9028d724871a9ded8d79718de119f03affe74cb4",
+    "drawing_intent_sha256": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
+    "review_pack_sha256": "bf0e1362dd8ebbb98593ed3efe41f4f018771ce6ff123982b4a62a1ca766c42b",
+    "drawing_quality": "pass",
+    "source": "output/ks-gh-001/rev_a/KS-GH-001.step",
+    "dimensions": [
+      {
+        "id": "CHAR.BORE1_DIA",
+        "feature": "bore1",
+        "label": "Input bearing seat",
+        "dimension_type": "diameter",
+        "value_mm": 60,
+        "tolerance": "±0.05 mm",
+        "inspection_method": "CMM",
+        "specification_ref": "KS-GH-001:BORE1_DIA",
+        "required": true,
+        "view": "top"
+      },
+      {
+        "id": "CHAR.CENTER_DIST",
+        "feature": "bore2",
+        "label": "Shaft center distance",
+        "dimension_type": "distance",
+        "value_mm": 60,
+        "tolerance": "±0.015 mm",
+        "inspection_method": "CMM",
+        "specification_ref": "KS-GH-001:CENTER_DIST",
+        "required": true,
+        "view": "top"
+      },
+      {
+        "id": "CHAR.HOUSING_WIDTH",
+        "feature": "housing",
+        "label": "Housing width",
+        "dimension_type": "width",
+        "value_mm": 120,
+        "tolerance": "±0.2 mm",
+        "inspection_method": "CMM",
+        "specification_ref": "KS-GH-001:HOUSING_WIDTH",
+        "required": true,
+        "view": "top"
+      },
+      {
+        "id": "CHAR.DATUM_REF",
+        "label": "Mounting setup reference",
+        "dimension_type": "setup_reference",
+        "datum": "A",
+        "required": true,
+        "view": "front"
+      }
+    ],
+    "links": [
+      {
+        "dim_id": "CHAR.BORE1_DIA",
+        "feature_key": "bore1",
+        "feature_id": "bore1",
+        "status": "rendered",
+        "rendered": true,
+        "drawing_object_id": "svg:plan-dimensions-top:CHAR.BORE1_DIA",
+        "source": "freecad_runtime",
+        "represented_by": "CHAR.BORE1_DIA",
+        "evidence": {
+          "status": "resolved",
+          "reason": null,
+          "source": "freecad_runtime",
+          "model_object_id": "body",
+          "feature_id": "bore1",
+          "measurement": "legacy_cylindrical_diameter",
+          "visible_circle_proof": "final_projection",
+          "face_ref": "body:Face28",
+          "edge_ref": "body:Edge40",
+          "radius_mm": 30,
+          "z_range_mm": [
+            54,
+            80
+          ],
+          "surface_role": "inward_hole",
+          "center_uv": [
+            50,
+            60
+          ],
+          "circle_uv_mm": [
+            50,
+            60,
+            30
+          ],
+          "measured_mm": 60,
+          "page_center_mm": [
+            98.53231526794274,
+            73
+          ],
+          "page_radius_mm": 13.967684732057261,
+          "model_value_mm": 60
+        },
+        "svg_element_id": "plan_top_001"
+      },
+      {
+        "dim_id": "CHAR.CENTER_DIST",
+        "feature_key": "bore1,bore2",
+        "feature_id": "bore1,bore2",
+        "status": "rendered",
+        "rendered": true,
+        "drawing_object_id": "svg:plan-dimensions-top:CHAR.CENTER_DIST",
+        "source": "freecad_runtime",
+        "represented_by": "CHAR.CENTER_DIST",
+        "evidence": {
+          "status": "resolved",
+          "reason": null,
+          "source": "freecad_runtime",
+          "model_object_id": "body",
+          "feature_id": "bore1,bore2",
+          "measurement": "bore_spacing_x",
+          "axis": "u",
+          "measured_mm": 60,
+          "bounds": [
+            50,
+            60,
+            110,
+            60
+          ],
+          "endpoints_uv_mm": [
+            [
+              50,
+              60
+            ],
+            [
+              110,
+              60
+            ]
+          ],
+          "endpoints_3d_mm": [
+            [
+              50,
+              60,
+              80
+            ],
+            [
+              110,
+              60,
+              80
+            ]
+          ],
+          "edge_refs": [
+            "body:Edge40",
+            "body:Edge42"
+          ],
+          "face_refs": [
+            "body:Face28",
+            "body:Face30"
+          ],
+          "model_value_mm": 60
+        },
+        "svg_element_id": null
+      },
+      {
+        "dim_id": "CHAR.HOUSING_WIDTH",
+        "feature_key": "base_width",
+        "feature_id": "housing",
+        "status": "skipped_duplicate",
+        "rendered": false,
+        "source": "freecad_runtime",
+        "evidence": {
+          "source": "freecad_runtime",
+          "model_object_id": "body",
+          "model_value_mm": 120,
+          "measurement": "bounding_box",
+          "axis": "Y",
+          "bbox": {
+            "min": [
+              0,
+              0,
+              0
+            ],
+            "max": [
+              160,
+              120,
+              80
+            ],
+            "size": [
+              160,
+              120,
+              80
+            ]
+          }
+        },
+        "drawing_object_id": "svg:dimensions-top:auto_top_004",
+        "svg_element_id": "auto_top_004",
+        "represented_by": "auto_top_004"
+      }
+    ]
+  },
+  "rev_b": {
+    "part_id": "KS-GH-001",
+    "revision": "B",
+    "package_slug": "ks-gh-001",
+    "geometry_summary": {
+      "bounding_box_mm": {
+        "x": 160,
+        "y": 120,
+        "z": 80,
+        "diagonal": 215.407
+      },
+      "size_band": "medium",
+      "volume_mm3": 1307548.73,
+      "surface_area_mm2": 111480.01,
+      "face_count": 37,
+      "edge_count": 79,
+      "vertex_count": 50,
+      "bbox_volume_mm3": 1536000,
+      "compactness_ratio": 0.8513,
+      "surface_to_volume_ratio": 0.0853,
+      "max_aspect_ratio": 2,
+      "mid_to_min_ratio": 1.5,
+      "planar_spread_ratio": 1.3333,
+      "thinness_ratio": 0.5,
+      "face_density": 0,
+      "edge_density": 0.0001
+    },
+    "step_sha256": "2e9060d13dd1ea100f9ff930bcf6b29348266fc0795cf80cd54efb611b7e350d",
+    "stl_sha256": "ea895ae7561eefdff05db09205d7ef4a110d47cfa1f92cc9f40ada1820f4f54e",
+    "config_sha256": "1475ce39f5c4584840129f63d2494997e0234282e5da50a201cc7400ba355a49",
+    "drawing_svg_sha256": "2be3b39a7c7827b3d1ef4f51c4297aef02d9defdc01d4ccd76e1e045bc6c4781",
+    "drawing_intent_sha256": "1f5884e50f3afa4c7a7ba95de562eee83bb5a83977c8d47120eec94273e36dc7",
+    "review_pack_sha256": "26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef",
+    "drawing_quality": "pass",
+    "source": "output/ks-gh-001/rev_b/KS-GH-001.step",
+    "dimensions": [
+      {
+        "id": "CHAR.BORE1_DIA",
+        "feature": "bore1",
+        "label": "Input bearing seat",
+        "dimension_type": "diameter",
+        "value_mm": 60,
+        "tolerance": "±0.015 mm",
+        "inspection_method": "CMM",
+        "specification_ref": "KS-GH-001:BORE1_DIA",
+        "required": true,
+        "view": "top"
+      },
+      {
+        "id": "CHAR.CENTER_DIST",
+        "feature": "bore2",
+        "label": "Shaft center distance",
+        "dimension_type": "distance",
+        "value_mm": 62,
+        "tolerance": "±0.015 mm",
+        "inspection_method": "CMM",
+        "specification_ref": "KS-GH-001:CENTER_DIST",
+        "required": true,
+        "view": "top"
+      },
+      {
+        "id": "CHAR.HOUSING_WIDTH",
+        "feature": "housing",
+        "label": "Housing width",
+        "dimension_type": "width",
+        "value_mm": 120,
+        "tolerance": "±0.2 mm",
+        "inspection_method": "CMM",
+        "specification_ref": "KS-GH-001:HOUSING_WIDTH",
+        "required": true,
+        "view": "top"
+      },
+      {
+        "id": "CHAR.DATUM_REF",
+        "label": "Mounting setup reference",
+        "dimension_type": "setup_reference",
+        "datum": "A|B",
+        "required": true,
+        "view": "front"
+      }
+    ],
+    "links": [
+      {
+        "dim_id": "CHAR.BORE1_DIA",
+        "feature_key": "bore1",
+        "feature_id": "bore1",
+        "status": "rendered",
+        "rendered": true,
+        "drawing_object_id": "svg:plan-dimensions-top:CHAR.BORE1_DIA",
+        "source": "freecad_runtime",
+        "represented_by": "CHAR.BORE1_DIA",
+        "evidence": {
+          "status": "resolved",
+          "reason": null,
+          "source": "freecad_runtime",
+          "model_object_id": "body",
+          "feature_id": "bore1",
+          "measurement": "legacy_cylindrical_diameter",
+          "visible_circle_proof": "final_projection",
+          "face_ref": "body:Face28",
+          "edge_ref": "body:Edge40",
+          "radius_mm": 30,
+          "z_range_mm": [
+            54,
+            80
+          ],
+          "surface_role": "inward_hole",
+          "center_uv": [
+            50,
+            60
+          ],
+          "circle_uv_mm": [
+            50,
+            60,
+            30
+          ],
+          "measured_mm": 60,
+          "page_center_mm": [
+            98.53231526794274,
+            73
+          ],
+          "page_radius_mm": 13.967684732057261,
+          "model_value_mm": 60
+        },
+        "svg_element_id": "plan_top_001"
+      },
+      {
+        "dim_id": "CHAR.CENTER_DIST",
+        "feature_key": "bore1,bore2",
+        "feature_id": "bore1,bore2",
+        "status": "rendered",
+        "rendered": true,
+        "drawing_object_id": "svg:plan-dimensions-top:CHAR.CENTER_DIST",
+        "source": "freecad_runtime",
+        "represented_by": "CHAR.CENTER_DIST",
+        "evidence": {
+          "status": "resolved",
+          "reason": null,
+          "source": "freecad_runtime",
+          "model_object_id": "body",
+          "feature_id": "bore1,bore2",
+          "measurement": "bore_spacing_x",
+          "axis": "u",
+          "measured_mm": 62,
+          "bounds": [
+            50,
+            60,
+            112,
+            60
+          ],
+          "endpoints_uv_mm": [
+            [
+              50,
+              60
+            ],
+            [
+              112,
+              60
+            ]
+          ],
+          "endpoints_3d_mm": [
+            [
+              50,
+              60,
+              80
+            ],
+            [
+              112,
+              60,
+              80
+            ]
+          ],
+          "edge_refs": [
+            "body:Edge40",
+            "body:Edge42"
+          ],
+          "face_refs": [
+            "body:Face28",
+            "body:Face30"
+          ],
+          "model_value_mm": 62
+        },
+        "svg_element_id": null
+      },
+      {
+        "dim_id": "CHAR.HOUSING_WIDTH",
+        "feature_key": "base_width",
+        "feature_id": "housing",
+        "status": "skipped_duplicate",
+        "rendered": false,
+        "source": "freecad_runtime",
+        "evidence": {
+          "source": "freecad_runtime",
+          "model_object_id": "body",
+          "model_value_mm": 120,
+          "measurement": "bounding_box",
+          "axis": "Y",
+          "bbox": {
+            "min": [
+              0,
+              0,
+              0
+            ],
+            "max": [
+              160,
+              120,
+              80
+            ],
+            "size": [
+              160,
+              120,
+              80
+            ]
+          }
+        },
+        "drawing_object_id": "svg:dimensions-top:auto_top_004",
+        "svg_element_id": "auto_top_004",
+        "represented_by": "auto_top_004"
+      }
+    ]
+  },
+  "untracked": {
+    "part_id": "KS-GH-001",
+    "revision": "A",
+    "package_slug": "ks-gh-001",
+    "geometry_summary": {
+      "bounding_box_mm": {
+        "x": 160,
+        "y": 120,
+        "z": 80,
+        "diagonal": 215.407
+      },
+      "size_band": "medium",
+      "volume_mm3": 1307548.73,
+      "surface_area_mm2": 111480.01,
+      "face_count": 37,
+      "edge_count": 79,
+      "vertex_count": 50,
+      "bbox_volume_mm3": 1536000,
+      "compactness_ratio": 0.8513,
+      "surface_to_volume_ratio": 0.0853,
+      "max_aspect_ratio": 2,
+      "mid_to_min_ratio": 1.5,
+      "planar_spread_ratio": 1.3333,
+      "thinness_ratio": 0.5,
+      "face_density": 0,
+      "edge_density": 0.0001
+    },
+    "step_sha256": "9abd23ff63678defeee6130ebe60018988d33352ee5204006c4c0577b1620adf",
+    "stl_sha256": "a2f379de2f04235dd6ea250b8b051e8b76c7852c7ea5e785b10664140fd65481",
+    "config_sha256": "4e1d22627133737496bd5613d8c28c6582044d2bb452ce5333342a212856d0f6",
+    "drawing_svg_sha256": "8de624d8b35e5871c2ad864c9028d724871a9ded8d79718de119f03affe74cb4",
+    "drawing_intent_sha256": "a5e1625c9c830970009c751ef688309646daf1d6311358cab2a124f182ee21b5",
+    "review_pack_sha256": "8ca5408325b6c8cdd6fb9a237055d514d6e785f40e0e63626f925f3abced99b1",
+    "drawing_quality": "pass",
+    "source": "output/ks-gh-001/untracked/KS-GH-001.step",
+    "dimensions": [
+      {
+        "id": "CHAR.BORE1_DIA",
+        "feature": "bore1",
+        "label": "Input bearing seat",
+        "dimension_type": "diameter",
+        "value_mm": 60,
+        "tolerance": "±0.015 mm",
+        "inspection_method": "CMM",
+        "specification_ref": "KS-GH-001:BORE1_DIA",
+        "required": true,
+        "view": "top"
+      },
+      {
+        "id": "CHAR.CENTER_DIST",
+        "feature": "bore2",
+        "label": "Shaft center distance",
+        "dimension_type": "distance",
+        "value_mm": 60,
+        "tolerance": "±0.015 mm",
+        "inspection_method": "CMM",
+        "specification_ref": "KS-GH-001:CENTER_DIST",
+        "required": true,
+        "view": "top"
+      },
+      {
+        "id": "CHAR.HOUSING_WIDTH",
+        "feature": "housing",
+        "label": "Housing width",
+        "dimension_type": "width",
+        "value_mm": 120,
+        "tolerance": "±0.2 mm",
+        "inspection_method": "CMM",
+        "specification_ref": "KS-GH-001:HOUSING_WIDTH",
+        "required": true,
+        "view": "top"
+      },
+      {
+        "id": "CHAR.DATUM_REF",
+        "label": "Mounting setup reference",
+        "dimension_type": "setup_reference",
+        "datum": "A",
+        "required": true,
+        "view": "front"
+      }
+    ],
+    "links": [
+      {
+        "dim_id": "CHAR.BORE1_DIA",
+        "feature_key": "bore1",
+        "feature_id": "bore1",
+        "status": "rendered",
+        "rendered": true,
+        "drawing_object_id": "svg:plan-dimensions-top:CHAR.BORE1_DIA",
+        "source": "freecad_runtime",
+        "represented_by": "CHAR.BORE1_DIA",
+        "evidence": {
+          "status": "resolved",
+          "reason": null,
+          "source": "freecad_runtime",
+          "model_object_id": "body",
+          "feature_id": "bore1",
+          "measurement": "legacy_cylindrical_diameter",
+          "visible_circle_proof": "final_projection",
+          "face_ref": "body:Face28",
+          "edge_ref": "body:Edge40",
+          "radius_mm": 30,
+          "z_range_mm": [
+            54,
+            80
+          ],
+          "surface_role": "inward_hole",
+          "center_uv": [
+            50,
+            60
+          ],
+          "circle_uv_mm": [
+            50,
+            60,
+            30
+          ],
+          "measured_mm": 60,
+          "page_center_mm": [
+            98.53231526794274,
+            73
+          ],
+          "page_radius_mm": 13.967684732057261,
+          "model_value_mm": 60
+        },
+        "svg_element_id": "plan_top_001"
+      },
+      {
+        "dim_id": "CHAR.CENTER_DIST",
+        "feature_key": "bore1,bore2",
+        "feature_id": "bore1,bore2",
+        "status": "rendered",
+        "rendered": true,
+        "drawing_object_id": "svg:plan-dimensions-top:CHAR.CENTER_DIST",
+        "source": "freecad_runtime",
+        "represented_by": "CHAR.CENTER_DIST",
+        "evidence": {
+          "status": "resolved",
+          "reason": null,
+          "source": "freecad_runtime",
+          "model_object_id": "body",
+          "feature_id": "bore1,bore2",
+          "measurement": "bore_spacing_x",
+          "axis": "u",
+          "measured_mm": 60,
+          "bounds": [
+            50,
+            60,
+            110,
+            60
+          ],
+          "endpoints_uv_mm": [
+            [
+              50,
+              60
+            ],
+            [
+              110,
+              60
+            ]
+          ],
+          "endpoints_3d_mm": [
+            [
+              50,
+              60,
+              80
+            ],
+            [
+              110,
+              60,
+              80
+            ]
+          ],
+          "edge_refs": [
+            "body:Edge40",
+            "body:Edge42"
+          ],
+          "face_refs": [
+            "body:Face28",
+            "body:Face30"
+          ],
+          "model_value_mm": 60
+        },
+        "svg_element_id": null
+      },
+      {
+        "dim_id": "CHAR.HOUSING_WIDTH",
+        "feature_key": "base_width",
+        "feature_id": "housing",
+        "status": "skipped_duplicate",
+        "rendered": false,
+        "source": "freecad_runtime",
+        "evidence": {
+          "source": "freecad_runtime",
+          "model_object_id": "body",
+          "model_value_mm": 120,
+          "measurement": "bounding_box",
+          "axis": "Y",
+          "bbox": {
+            "min": [
+              0,
+              0,
+              0
+            ],
+            "max": [
+              160,
+              120,
+              80
+            ],
+            "size": [
+              160,
+              120,
+              80
+            ]
+          }
+        },
+        "drawing_object_id": "svg:dimensions-top:auto_top_004",
+        "svg_element_id": "auto_top_004",
+        "represented_by": "auto_top_004"
+      }
+    ]
+  }
+}

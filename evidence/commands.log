@@ -1,0 +1,644 @@
+$ fcad create configs/examples/ks_gear_housing_rev_a.toml --strict-quality
+[freecad] Creating model: KS-GH-001
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad]   Shape 'housing' created (box)
+[freecad]   Shape 'bore1' created (cylinder)
+[freecad]   Shape 'bore2' created (cylinder)
+[freecad]   Shape 'shaft_hole1' created (cylinder)
+[freecad]   Shape 'shaft_hole2' created (cylinder)
+[freecad]   Shape 'mount1' created (cylinder)
+[freecad]   Shape 'counterbore1' created (cylinder)
+[freecad]   Shape 'mount2' created (cylinder)
+[freecad]   Shape 'counterbore2' created (cylinder)
+[freecad]   Shape 'mount3' created (cylinder)
+[freecad]   Shape 'counterbore3' created (cylinder)
+[freecad]   Shape 'mount4' created (cylinder)
+[freecad]   Shape 'counterbore4' created (cylinder)
+[freecad]   Shape 'drain' created (cylinder)
+[freecad]   Fillet r=3 → 'body'
+[freecad]   Chamfer s=1.5 → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Exported 2 format(s) to output/ks-gh-001/rev_a
+[freecad] Inspecting: output/ks-gh-001/rev_a/KS-GH-001.step
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad] Inspecting: output/ks-gh-001/rev_a/KS-GH-001.stl
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+
+Loading config: configs/examples/ks_gear_housing_rev_a.toml
+Creating model: KS-GH-001
+  Shapes: 14
+  Operations: 15
+
+Model created successfully!
+  Volume: 1307548.73 mm³
+  Faces: 37, Edges: 79
+  Bounding box: 160 × 120 × 80 mm
+  Exports:
+    step: output/ks-gh-001/rev_a/KS-GH-001.step (40824 bytes)
+    stl: output/ks-gh-001/rev_a/KS-GH-001.stl (386484 bytes)
+  Create quality: pass
+  Create quality report: output/ks-gh-001/rev_a/KS-GH-001_create_quality.json
+  Manifest: output/ks-gh-001/rev_a/KS-GH-001_artifact-manifest.json
+
+[exit 0]
+
+$ fcad draw configs/examples/ks_gear_housing_rev_a.toml
+[freecad] Generating drawing: KS-GH-001
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad]   Single part: body
+[freecad]   BBox: 160.0 x 120.0 x 80.0 mm
+[freecad]   Scale: 0.5
+[freecad]   Features: 15 detected, 1 groups
+[freecad]   Dimension strategy: ordinate
+[freecad]   View 'front': 112 edges
+[freecad]   View 'top': 58 edges
+[freecad]   View 'iso': 174 edges
+[freecad]   View fit clamp pass-1: iso overflow → scale 0.500 → 0.466
+[freecad]   Section 'A-A': 22 edges
+[freecad]   Surface finish: annotations added
+[freecad]   Ordinate dimensions: added to front
+[freecad]   Auto GD&T disabled: Drawing Quality v2 requires explicit GD&T/tolerance evidence
+[freecad]   SVG: output/ks-gh-001/rev_a/KS-GH-001_drawing.svg (131728 bytes)
+
+Loading config: configs/examples/ks_gear_housing_rev_a.toml
+  Plan: generic template applied
+Generating drawing: KS-GH-001
+  Views: front, top, iso
+
+Drawing generated!
+  Scale: 1:2.147815
+  Views: front, top, iso, section
+  SVG: output/ks-gh-001/rev_a/KS-GH-001_drawing.svg (131728 bytes)
+
+Post-processing SVG...
+Post-processing: output/ks-gh-001/rev_a/KS-GH-001_drawing.svg
+  remove_iso_hidden: OK (0ms)
+  normalize_strokes: OK (0ms)
+  inject_bolt_note: OK (0ms)
+  rebuild_notes: OK (0ms)
+  deoverlap_text: OK (2ms)
+  repair_overflow_scale: OK (0ms)
+  inject_pcd_circle: OK (0ms)
+  round_coords: OK (2ms)
+  simplify_iso: OK (0ms)
+  gdt_audit: OK (0ms)
+  counts: removed=0 moved=10 strokes=5 rounded=21
+  risks: 1 warning(s)
+  info: 1 note(s)
+  Report saved: output/ks-gh-001/rev_a/KS-GH-001_drawing_repair_report.json
+  Output: output/ks-gh-001/rev_a/KS-GH-001_drawing.svg
+
+QA Scoring...
+QA Score: 63/100  [KS-GH-001_drawing.svg]
+  datum_coherence: True (-3)
+  dense_iso: False
+  dfm_error_count: 1 (-10)
+  dfm_score: 55
+  dfm_warning_count: 6 (-18)
+  dim_completeness: 0
+  dim_overlap_pairs: 0
+  dim_redundancy: 2 (-4)
+  float_precision_count: 0
+  gdt_unanchored: 0
+  intent_metrics_applicable: True
+  iso_hidden_count: 0
+  linear_binding_mismatch: 0
+  note_convention: 0
+  note_semantic_mismatch: N/A
+  notes_overflow: False
+  overflow_count: 0
+  required_presence_miss: 0
+  required_presence_rate: 100
+  stroke_violations: 0
+  text_overlap_pairs: 1 (-2)
+  value_inconsistency: 0
+  view_coverage: False
+  virtual_pcd_present: N/A
+  Report: output/ks-gh-001/rev_a/KS-GH-001_drawing_qa.json
+  QA diff: 29 → 63 (+34)
+  QA issues: output/ks-gh-001/rev_a/KS-GH-001_drawing_qa_issues.json
+  Drawing quality: output/ks-gh-001/rev_a/KS-GH-001_drawing_quality.json
+  Drawing quality status: pass (score=63)
+  Run log: output/ks-gh-001/rev_a/KS-GH-001_run_log.json
+Manifest: output/ks-gh-001/rev_a/KS-GH-001_drawing_artifact-manifest.json
+
+[exit 0]
+
+$ fcad inspect output/ks-gh-001/rev_a/KS-GH-001.step --manifest-out output/ks-gh-001/rev_a/inspect.json
+[freecad] Inspecting: output/ks-gh-001/rev_a/KS-GH-001.step
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+
+Inspecting: output/ks-gh-001/rev_a/KS-GH-001.step
+
+Model metadata:
+  Format: step
+  Volume: 1307548.73 mm³
+  Area: 111480.01 mm²
+  Faces: 37, Edges: 79, Vertices: 50
+  Bounding box: [0,0,0] → [160,120,80]
+  Manifest: output/ks-gh-001/rev_a/inspect.json
+
+[exit 0]
+
+$ fcad review-context --model output/ks-gh-001/rev_a/KS-GH-001.step --part-name KS-GH-001 --part-id KS-GH-001 --revision A --material FC250 --process machining --out output/ks-gh-001/rev_a/import.json
+[freecad] Inspecting: output/ks-gh-001/rev_a/KS-GH-001.step
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+
+Context JSON: output/ks-gh-001/rev_a/import_context.json
+Geometry intelligence: output/ks-gh-001/rev_a/import_geometry_intelligence.json
+Review priorities: output/ks-gh-001/rev_a/import_review_priorities.json
+Review pack JSON: output/ks-gh-001/rev_a/import.json
+Review pack Markdown: output/ks-gh-001/rev_a/import_review_pack.md
+Review pack PDF: output/ks-gh-001/rev_a/import_review_pack.pdf
+Manifest: output/ks-gh-001/rev_a/import_artifact-manifest.json
+
+[exit 0]
+
+$ fcad review-context --context output/ks-gh-001/rev_a/context.json --drawing-intent docs/examples/ks-gh-001/rev_a-intent.json --out output/ks-gh-001/rev_a/review.json
+[freecad] Inspecting: output/ks-gh-001/rev_a/KS-GH-001.step
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+
+Context JSON: output/ks-gh-001/rev_a/review_context.json
+Geometry intelligence: output/ks-gh-001/rev_a/review_geometry_intelligence.json
+Review priorities: output/ks-gh-001/rev_a/review_review_priorities.json
+Review pack JSON: output/ks-gh-001/rev_a/review.json
+Review pack Markdown: output/ks-gh-001/rev_a/review_review_pack.md
+Review pack PDF: output/ks-gh-001/rev_a/review_review_pack.pdf
+Manifest: output/ks-gh-001/rev_a/review_artifact-manifest.json
+
+[exit 0]
+
+$ fcad create configs/examples/ks_gear_housing_rev_b.toml --strict-quality
+[freecad] Creating model: KS-GH-001
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad]   Shape 'housing' created (box)
+[freecad]   Shape 'bore1' created (cylinder)
+[freecad]   Shape 'bore2' created (cylinder)
+[freecad]   Shape 'shaft_hole1' created (cylinder)
+[freecad]   Shape 'shaft_hole2' created (cylinder)
+[freecad]   Shape 'mount1' created (cylinder)
+[freecad]   Shape 'counterbore1' created (cylinder)
+[freecad]   Shape 'mount2' created (cylinder)
+[freecad]   Shape 'counterbore2' created (cylinder)
+[freecad]   Shape 'mount3' created (cylinder)
+[freecad]   Shape 'counterbore3' created (cylinder)
+[freecad]   Shape 'mount4' created (cylinder)
+[freecad]   Shape 'counterbore4' created (cylinder)
+[freecad]   Shape 'drain' created (cylinder)
+[freecad]   Fillet r=3 → 'body'
+[freecad]   Chamfer s=1.5 → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Exported 2 format(s) to output/ks-gh-001/rev_b
+[freecad] Inspecting: output/ks-gh-001/rev_b/KS-GH-001.step
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad] Inspecting: output/ks-gh-001/rev_b/KS-GH-001.stl
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+
+Loading config: configs/examples/ks_gear_housing_rev_b.toml
+Creating model: KS-GH-001
+  Shapes: 14
+  Operations: 15
+
+Model created successfully!
+  Volume: 1307548.73 mm³
+  Faces: 37, Edges: 79
+  Bounding box: 160 × 120 × 80 mm
+  Exports:
+    step: output/ks-gh-001/rev_b/KS-GH-001.step (40824 bytes)
+    stl: output/ks-gh-001/rev_b/KS-GH-001.stl (386484 bytes)
+  Create quality: pass
+  Create quality report: output/ks-gh-001/rev_b/KS-GH-001_create_quality.json
+  Manifest: output/ks-gh-001/rev_b/KS-GH-001_artifact-manifest.json
+
+[exit 0]
+
+$ fcad draw configs/examples/ks_gear_housing_rev_b.toml
+[freecad] Generating drawing: KS-GH-001
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad]   Single part: body
+[freecad]   BBox: 160.0 x 120.0 x 80.0 mm
+[freecad]   Scale: 0.5
+[freecad]   Features: 15 detected, 1 groups
+[freecad]   Dimension strategy: ordinate
+[freecad]   View 'front': 112 edges
+[freecad]   View 'top': 58 edges
+[freecad]   View 'iso': 174 edges
+[freecad]   View fit clamp pass-1: iso overflow → scale 0.500 → 0.466
+[freecad]   Section 'A-A': 22 edges
+[freecad]   Surface finish: annotations added
+[freecad]   Ordinate dimensions: added to front
+[freecad]   Auto GD&T disabled: Drawing Quality v2 requires explicit GD&T/tolerance evidence
+[freecad]   SVG: output/ks-gh-001/rev_b/KS-GH-001_drawing.svg (131748 bytes)
+
+Loading config: configs/examples/ks_gear_housing_rev_b.toml
+  Plan: generic template applied
+Generating drawing: KS-GH-001
+  Views: front, top, iso
+
+Drawing generated!
+  Scale: 1:2.147815
+  Views: front, top, iso, section
+  SVG: output/ks-gh-001/rev_b/KS-GH-001_drawing.svg (131748 bytes)
+
+Post-processing SVG...
+Post-processing: output/ks-gh-001/rev_b/KS-GH-001_drawing.svg
+  remove_iso_hidden: OK (0ms)
+  normalize_strokes: OK (0ms)
+  inject_bolt_note: OK (0ms)
+  rebuild_notes: OK (0ms)
+  deoverlap_text: OK (2ms)
+  repair_overflow_scale: OK (0ms)
+  inject_pcd_circle: OK (0ms)
+  round_coords: OK (2ms)
+  simplify_iso: OK (0ms)
+  gdt_audit: OK (0ms)
+  counts: removed=0 moved=10 strokes=5 rounded=21
+  risks: 1 warning(s)
+  info: 1 note(s)
+  Report saved: output/ks-gh-001/rev_b/KS-GH-001_drawing_repair_report.json
+  Output: output/ks-gh-001/rev_b/KS-GH-001_drawing.svg
+
+QA Scoring...
+QA Score: 63/100  [KS-GH-001_drawing.svg]
+  datum_coherence: True (-3)
+  dense_iso: False
+  dfm_error_count: 1 (-10)
+  dfm_score: 55
+  dfm_warning_count: 6 (-18)
+  dim_completeness: 0
+  dim_overlap_pairs: 0
+  dim_redundancy: 2 (-4)
+  float_precision_count: 0
+  gdt_unanchored: 0
+  intent_metrics_applicable: True
+  iso_hidden_count: 0
+  linear_binding_mismatch: 0
+  note_convention: 0
+  note_semantic_mismatch: N/A
+  notes_overflow: False
+  overflow_count: 0
+  required_presence_miss: 0
+  required_presence_rate: 100
+  stroke_violations: 0
+  text_overlap_pairs: 1 (-2)
+  value_inconsistency: 0
+  view_coverage: False
+  virtual_pcd_present: N/A
+  Report: output/ks-gh-001/rev_b/KS-GH-001_drawing_qa.json
+  QA diff: 29 → 63 (+34)
+  QA issues: output/ks-gh-001/rev_b/KS-GH-001_drawing_qa_issues.json
+  Drawing quality: output/ks-gh-001/rev_b/KS-GH-001_drawing_quality.json
+  Drawing quality status: pass (score=63)
+  Run log: output/ks-gh-001/rev_b/KS-GH-001_run_log.json
+Manifest: output/ks-gh-001/rev_b/KS-GH-001_drawing_artifact-manifest.json
+
+[exit 0]
+
+$ fcad inspect output/ks-gh-001/rev_b/KS-GH-001.step --manifest-out output/ks-gh-001/rev_b/inspect.json
+[freecad] Inspecting: output/ks-gh-001/rev_b/KS-GH-001.step
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+
+Inspecting: output/ks-gh-001/rev_b/KS-GH-001.step
+
+Model metadata:
+  Format: step
+  Volume: 1307548.73 mm³
+  Area: 111480.01 mm²
+  Faces: 37, Edges: 79, Vertices: 50
+  Bounding box: [0,0,0] → [160,120,80]
+  Manifest: output/ks-gh-001/rev_b/inspect.json
+
+[exit 0]
+
+$ fcad review-context --model output/ks-gh-001/rev_b/KS-GH-001.step --part-name KS-GH-001 --part-id KS-GH-001 --revision B --material FC250 --process machining --out output/ks-gh-001/rev_b/import.json
+[freecad] Inspecting: output/ks-gh-001/rev_b/KS-GH-001.step
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+
+Context JSON: output/ks-gh-001/rev_b/import_context.json
+Geometry intelligence: output/ks-gh-001/rev_b/import_geometry_intelligence.json
+Review priorities: output/ks-gh-001/rev_b/import_review_priorities.json
+Review pack JSON: output/ks-gh-001/rev_b/import.json
+Review pack Markdown: output/ks-gh-001/rev_b/import_review_pack.md
+Review pack PDF: output/ks-gh-001/rev_b/import_review_pack.pdf
+Manifest: output/ks-gh-001/rev_b/import_artifact-manifest.json
+
+[exit 0]
+
+$ fcad review-context --context output/ks-gh-001/rev_b/context.json --drawing-intent docs/examples/ks-gh-001/rev_b-intent.json --out output/ks-gh-001/rev_b/review.json
+[freecad] Inspecting: output/ks-gh-001/rev_b/KS-GH-001.step
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+
+Context JSON: output/ks-gh-001/rev_b/review_context.json
+Geometry intelligence: output/ks-gh-001/rev_b/review_geometry_intelligence.json
+Review priorities: output/ks-gh-001/rev_b/review_review_priorities.json
+Review pack JSON: output/ks-gh-001/rev_b/review.json
+Review pack Markdown: output/ks-gh-001/rev_b/review_review_pack.md
+Review pack PDF: output/ks-gh-001/rev_b/review_review_pack.pdf
+Manifest: output/ks-gh-001/rev_b/review_artifact-manifest.json
+
+[exit 0]
+
+$ fcad dfm configs/examples/ks_gear_housing_rev_b.toml
+
+Loading config: configs/examples/ks_gear_housing_rev_b.toml
+DFM Analysis: KS-GH-001 (process: machining)
+
+=== DFM Report (machining) ===
+
+  [FAIL] DFM-02 (critical): Hole 'drain' edge distance 5.0mm < required 10.0mm (1x dia 10.0mm) in box 'housing'
+         actual=5 mm, required=10 mm, delta=-5 mm
+         fix: Move hole 'drain' at least 5.0 mm away from the nearest box edge in 'housing', or widen the local flange so the edge distance reaches 10.0 mm.
+  [WARN] DFM-04 (minor): Fillet/chamfer operations are present, but internal corner relief is unverified
+         fix: Inspect the selected final geometry at the cut features and verify relief on each risky internal corner; where needed, add a fillet with R >= 0.5 mm or a suitable chamfer. Operation presence alone does not establish that those corners were relieved.
+  [WARN] DFM-05 (major): Drill ratio 8.2:1 for 'mount1' exceeds max 5:1 (depth=90.0mm, dia=11.0mm)
+         actual=8.182 ratio, required=5 ratio, delta=3.182 ratio
+         fix: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount1' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 8.2:1 for 'mount2' exceeds max 5:1 (depth=90.0mm, dia=11.0mm)
+         actual=8.182 ratio, required=5 ratio, delta=3.182 ratio
+         fix: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount2' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 8.2:1 for 'mount3' exceeds max 5:1 (depth=90.0mm, dia=11.0mm)
+         actual=8.182 ratio, required=5 ratio, delta=3.182 ratio
+         fix: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount3' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 8.2:1 for 'mount4' exceeds max 5:1 (depth=90.0mm, dia=11.0mm)
+         actual=8.182 ratio, required=5 ratio, delta=3.182 ratio
+         fix: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount4' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 9.0:1 for 'drain' exceeds max 5:1 (depth=90.0mm, dia=10.0mm)
+         actual=9 ratio, required=5 ratio, delta=4 ratio
+         fix: Reduce hole depth by at least 40.0 mm, or increase the diameter by at least 8.0 mm so hole 'drain' meets the 5:1 drill ratio limit.
+  [INFO] DFM-06 (info): Counterbore: coaxial holes 'bore1' (R=30mm) and 'shaft_hole1' (R=15mm) form internal step (tool_approach=axial)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
+  [INFO] DFM-06 (info): Counterbore: coaxial holes 'bore2' (R=25mm) and 'shaft_hole2' (R=12mm) form internal step (tool_approach=axial)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
+  [INFO] DFM-06 (info): Counterbore: coaxial holes 'counterbore1' (R=9mm) and 'mount1' (R=5.5mm) form internal step (tool_approach=axial)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
+  [INFO] DFM-06 (info): Counterbore: coaxial holes 'counterbore2' (R=9mm) and 'mount2' (R=5.5mm) form internal step (tool_approach=axial)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
+  [INFO] DFM-06 (info): Counterbore: coaxial holes 'counterbore3' (R=9mm) and 'mount3' (R=5.5mm) form internal step (tool_approach=axial)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
+  [INFO] DFM-06 (info): Counterbore: coaxial holes 'counterbore4' (R=9mm) and 'mount4' (R=5.5mm) form internal step (tool_approach=axial)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
+
+Summary: 1 errors, 6 warnings, 6 info
+Severity: 1 critical, 5 major, 1 minor, 6 info
+Top fixes:
+  - DFM-02: Move hole 'drain' at least 5.0 mm away from the nearest box edge in 'housing', or widen the local flange so the edge distance reaches 10.0 mm.
+  - DFM-05: Reduce hole depth by at least 40.0 mm, or increase the diameter by at least 8.0 mm so hole 'drain' meets the 5:1 drill ratio limit.
+  - DFM-05: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount1' meets the 5:1 drill ratio limit.
+DFM Score: 55/100
+
+[exit 1]
+
+$ fcad create configs/examples/ks_gear_housing_untracked.toml --strict-quality
+[freecad] Creating model: KS-GH-001
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad]   Shape 'housing' created (box)
+[freecad]   Shape 'bore1' created (cylinder)
+[freecad]   Shape 'bore2' created (cylinder)
+[freecad]   Shape 'shaft_hole1' created (cylinder)
+[freecad]   Shape 'shaft_hole2' created (cylinder)
+[freecad]   Shape 'mount1' created (cylinder)
+[freecad]   Shape 'counterbore1' created (cylinder)
+[freecad]   Shape 'mount2' created (cylinder)
+[freecad]   Shape 'counterbore2' created (cylinder)
+[freecad]   Shape 'mount3' created (cylinder)
+[freecad]   Shape 'counterbore3' created (cylinder)
+[freecad]   Shape 'mount4' created (cylinder)
+[freecad]   Shape 'counterbore4' created (cylinder)
+[freecad]   Shape 'drain' created (cylinder)
+[freecad]   Fillet r=3 → 'body'
+[freecad]   Chamfer s=1.5 → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Boolean 'cut' → 'body'
+[freecad]   Exported 2 format(s) to output/ks-gh-001/untracked
+[freecad] Inspecting: output/ks-gh-001/untracked/KS-GH-001.step
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad] Inspecting: output/ks-gh-001/untracked/KS-GH-001.stl
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+
+Loading config: configs/examples/ks_gear_housing_untracked.toml
+Creating model: KS-GH-001
+  Shapes: 14
+  Operations: 15
+
+Model created successfully!
+  Volume: 1307548.73 mm³
+  Faces: 37, Edges: 79
+  Bounding box: 160 × 120 × 80 mm
+  Exports:
+    step: output/ks-gh-001/untracked/KS-GH-001.step (40824 bytes)
+    stl: output/ks-gh-001/untracked/KS-GH-001.stl (386484 bytes)
+  Create quality: pass
+  Create quality report: output/ks-gh-001/untracked/KS-GH-001_create_quality.json
+  Manifest: output/ks-gh-001/untracked/KS-GH-001_artifact-manifest.json
+
+[exit 0]
+
+$ fcad draw configs/examples/ks_gear_housing_untracked.toml
+[freecad] Generating drawing: KS-GH-001
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad]   Single part: body
+[freecad]   BBox: 160.0 x 120.0 x 80.0 mm
+[freecad]   Scale: 0.5
+[freecad]   Features: 15 detected, 1 groups
+[freecad]   Dimension strategy: ordinate
+[freecad]   View 'front': 112 edges
+[freecad]   View 'top': 58 edges
+[freecad]   View 'iso': 174 edges
+[freecad]   View fit clamp pass-1: iso overflow → scale 0.500 → 0.466
+[freecad]   Section 'A-A': 22 edges
+[freecad]   Surface finish: annotations added
+[freecad]   Ordinate dimensions: added to front
+[freecad]   Auto GD&T disabled: Drawing Quality v2 requires explicit GD&T/tolerance evidence
+[freecad]   SVG: output/ks-gh-001/untracked/KS-GH-001_drawing.svg (131728 bytes)
+
+Loading config: configs/examples/ks_gear_housing_untracked.toml
+  Plan: generic template applied
+Generating drawing: KS-GH-001
+  Views: front, top, iso
+
+Drawing generated!
+  Scale: 1:2.147815
+  Views: front, top, iso, section
+  SVG: output/ks-gh-001/untracked/KS-GH-001_drawing.svg (131728 bytes)
+
+Post-processing SVG...
+Post-processing: output/ks-gh-001/untracked/KS-GH-001_drawing.svg
+  remove_iso_hidden: OK (0ms)
+  normalize_strokes: OK (0ms)
+  inject_bolt_note: OK (0ms)
+  rebuild_notes: OK (0ms)
+  deoverlap_text: OK (2ms)
+  repair_overflow_scale: OK (0ms)
+  inject_pcd_circle: OK (0ms)
+  round_coords: OK (2ms)
+  simplify_iso: OK (0ms)
+  gdt_audit: OK (0ms)
+  counts: removed=0 moved=10 strokes=5 rounded=21
+  risks: 1 warning(s)
+  info: 1 note(s)
+  Report saved: output/ks-gh-001/untracked/KS-GH-001_drawing_repair_report.json
+  Output: output/ks-gh-001/untracked/KS-GH-001_drawing.svg
+
+QA Scoring...
+QA Score: 63/100  [KS-GH-001_drawing.svg]
+  datum_coherence: True (-3)
+  dense_iso: False
+  dfm_error_count: 1 (-10)
+  dfm_score: 55
+  dfm_warning_count: 6 (-18)
+  dim_completeness: 0
+  dim_overlap_pairs: 0
+  dim_redundancy: 2 (-4)
+  float_precision_count: 0
+  gdt_unanchored: 0
+  intent_metrics_applicable: True
+  iso_hidden_count: 0
+  linear_binding_mismatch: 0
+  note_convention: 0
+  note_semantic_mismatch: N/A
+  notes_overflow: False
+  overflow_count: 0
+  required_presence_miss: 0
+  required_presence_rate: 100
+  stroke_violations: 0
+  text_overlap_pairs: 1 (-2)
+  value_inconsistency: 0
+  view_coverage: False
+  virtual_pcd_present: N/A
+  Report: output/ks-gh-001/untracked/KS-GH-001_drawing_qa.json
+  QA diff: 29 → 63 (+34)
+  QA issues: output/ks-gh-001/untracked/KS-GH-001_drawing_qa_issues.json
+  Drawing quality: output/ks-gh-001/untracked/KS-GH-001_drawing_quality.json
+  Drawing quality status: pass (score=63)
+  Run log: output/ks-gh-001/untracked/KS-GH-001_run_log.json
+Manifest: output/ks-gh-001/untracked/KS-GH-001_drawing_artifact-manifest.json
+
+[exit 0]
+
+$ fcad inspect output/ks-gh-001/untracked/KS-GH-001.step --manifest-out output/ks-gh-001/untracked/inspect.json
+[freecad] Inspecting: output/ks-gh-001/untracked/KS-GH-001.step
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+
+Inspecting: output/ks-gh-001/untracked/KS-GH-001.step
+
+Model metadata:
+  Format: step
+  Volume: 1307548.73 mm³
+  Area: 111480.01 mm²
+  Faces: 37, Edges: 79, Vertices: 50
+  Bounding box: [0,0,0] → [160,120,80]
+  Manifest: output/ks-gh-001/untracked/inspect.json
+
+[exit 0]
+
+$ fcad review-context --model output/ks-gh-001/untracked/KS-GH-001.step --part-name KS-GH-001 --part-id KS-GH-001 --revision A --material FC250 --process machining --out output/ks-gh-001/untracked/import.json
+[freecad] Inspecting: output/ks-gh-001/untracked/KS-GH-001.step
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+
+Context JSON: output/ks-gh-001/untracked/import_context.json
+Geometry intelligence: output/ks-gh-001/untracked/import_geometry_intelligence.json
+Review priorities: output/ks-gh-001/untracked/import_review_priorities.json
+Review pack JSON: output/ks-gh-001/untracked/import.json
+Review pack Markdown: output/ks-gh-001/untracked/import_review_pack.md
+Review pack PDF: output/ks-gh-001/untracked/import_review_pack.pdf
+Manifest: output/ks-gh-001/untracked/import_artifact-manifest.json
+
+[exit 0]
+
+$ fcad review-context --context output/ks-gh-001/untracked/context.json --drawing-intent docs/examples/ks-gh-001/untracked-intent.json --out output/ks-gh-001/untracked/review.json
+[freecad] Inspecting: output/ks-gh-001/untracked/KS-GH-001.step
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+
+Context JSON: output/ks-gh-001/untracked/review_context.json
+Geometry intelligence: output/ks-gh-001/untracked/review_geometry_intelligence.json
+Review priorities: output/ks-gh-001/untracked/review_review_priorities.json
+Review pack JSON: output/ks-gh-001/untracked/review.json
+Review pack Markdown: output/ks-gh-001/untracked/review_review_pack.md
+Review pack PDF: output/ks-gh-001/untracked/review_review_pack.pdf
+Manifest: output/ks-gh-001/untracked/review_artifact-manifest.json
+
+[exit 0]
+
+$ fcad compare-rev output/ks-gh-001/rev_a/review.json output/ks-gh-001/rev_a/review.json --out output/ks-gh-001/unchanged-comparison.json --impact-out output/ks-gh-001/unchanged.json
+
+Revision comparison: output/ks-gh-001/unchanged-comparison.json
+Revision impact report: output/ks-gh-001/unchanged.json
+Revision impact Markdown: output/ks-gh-001/unchanged.md
+Manifest: output/ks-gh-001/unchanged-comparison_artifact-manifest.json
+
+[exit 0]
+
+$ fcad compare-rev output/ks-gh-001/rev_a/review.json output/ks-gh-001/rev_b/review.json --out output/ks-gh-001/revision-impact-ks-gh-001-comparison.json --impact-out output/ks-gh-001/revision-impact-ks-gh-001.json
+
+Revision comparison: output/ks-gh-001/revision-impact-ks-gh-001-comparison.json
+Revision impact report: output/ks-gh-001/revision-impact-ks-gh-001.json
+Revision impact Markdown: output/ks-gh-001/revision-impact-ks-gh-001.md
+Manifest: output/ks-gh-001/revision-impact-ks-gh-001-comparison_artifact-manifest.json
+
+[exit 0]
+
+$ fcad compare-rev output/ks-gh-001/rev_a/review.json output/ks-gh-001/untracked/review.json --out output/ks-gh-001/untracked-comparison.json --impact-out output/ks-gh-001/untracked.json
+
+Revision comparison: output/ks-gh-001/untracked-comparison.json
+Revision impact report: output/ks-gh-001/untracked.json
+Revision impact Markdown: output/ks-gh-001/untracked.md
+Manifest: output/ks-gh-001/untracked-comparison_artifact-manifest.json
+
+[exit 0]
+
+$ fcad inspection-plan --review-pack output/ks-gh-001/rev_b/review.json --revision-impact output/ks-gh-001/revision-impact-ks-gh-001.json --scope delta --requirements output/ks-gh-001/requirements.json --out output/ks-gh-001/inspection-plan.json --checksheet-out output/ks-gh-001/inspection_checksheet.csv
+
+Inspection plan: output/ks-gh-001/inspection-plan.json
+Checksheet: output/ks-gh-001/inspection_checksheet.csv
+Manifest: output/ks-gh-001/inspection-plan_artifact-manifest.json
+  Status: review_required
+  Human release required: yes
+
+[exit 0]

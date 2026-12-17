@@ -1,0 +1,52 @@
+{
+  "analysis": {
+    "anomaly_pixels": 542,
+    "anomaly_score": 0.00083642,
+    "config_hash": "0a6d7cdf32feeed5aa54b16018af5519adb4a2fa9188f86c259969b88b5129b8",
+    "dominant_feature": "CHAR.BORE1_DIA",
+    "feature_scores": [
+      {
+        "anomaly_fraction": 0.00602222,
+        "anomaly_pixels": 542,
+        "feature_id": "CHAR.BORE1_DIA",
+        "region_pixels": 90000
+      }
+    ],
+    "interface_version": "mvs.vision-model/v1",
+    "mask_sha256": "24f1c15b6c622f3cf652add800d411cce4331d89a0543863ee6486edb339d3d6",
+    "model_name": "registered-absolute-difference",
+    "model_version": "1.0.0",
+    "pipeline_id": "registered-difference",
+    "pipeline_version": "1.0.0",
+    "registered_sha256": "38f8d34fd83c6fa011bea993b80c612447d43862dcaddfbdad176523a4410dd6",
+    "registration": {
+      "dx": 0,
+      "dy": 0,
+      "mean_absolute_error": 0.10502882
+    },
+    "source_hashes": {
+      "inspection_pixel_sha256": "7df69f91827d48fc55ba4322a698998c3cb344587a0c52055054c63aee642547",
+      "inspection_sha256": "f45881b7f70a0b726674baf269cbbd1e38b8aa6c9391f5610ec24a1cb34c5817",
+      "reference_pixel_sha256": "2e15e2076075d2f41aa66e83f0a55cdc4d2b77389c4ee87b324cdf89ea41be25",
+      "reference_sha256": "b675df696e8ac8d743c59ce12154785359463b672c55b17b6a8584758d2f4d09"
+    },
+    "total_pixels": 648000
+  },
+  "cad_revision": "B",
+  "control_anomaly_pixels": 0,
+  "feature_regions": {
+    "CHAR.BORE1_DIA": [
+      0.16666666666666666,
+      0.2916666666666667,
+      0.5,
+      0.7083333333333334
+    ]
+  },
+  "inspection_plan_measurement": false,
+  "part_id": "KS-GH-001",
+  "review_status": "needs_review",
+  "scope": "CAD render pair, explicit feature window. Software comparison only.",
+  "step_sha256": "2e9060d13dd1ea100f9ff930bcf6b29348266fc0795cf80cd54efb611b7e350d",
+  "stl_sha256": "ea895ae7561eefdff05db09205d7ef4a110d47cfa1f92cc9f40ada1820f4f54e",
+  "synthetic": true
+}

@@ -1,0 +1,52 @@
+
+Loading config: configs/examples/ks_gear_housing_rev_b.toml
+DFM Analysis: KS-GH-001 (process: machining)
+
+=== DFM Report (machining) ===
+
+  [FAIL] DFM-02 (critical): Hole 'drain' edge distance 5.0mm < required 10.0mm (1x dia 10.0mm) in box 'housing'
+         actual=5 mm, required=10 mm, delta=-5 mm
+         fix: Move hole 'drain' at least 5.0 mm away from the nearest box edge in 'housing', or widen the local flange so the edge distance reaches 10.0 mm.
+  [WARN] DFM-04 (minor): Fillet/chamfer operations are present, but internal corner relief is unverified
+         fix: Inspect the selected final geometry at the cut features and verify relief on each risky internal corner; where needed, add a fillet with R >= 0.5 mm or a suitable chamfer. Operation presence alone does not establish that those corners were relieved.
+  [WARN] DFM-05 (major): Drill ratio 8.2:1 for 'mount1' exceeds max 5:1 (depth=90.0mm, dia=11.0mm)
+         actual=8.182 ratio, required=5 ratio, delta=3.182 ratio
+         fix: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount1' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 8.2:1 for 'mount2' exceeds max 5:1 (depth=90.0mm, dia=11.0mm)
+         actual=8.182 ratio, required=5 ratio, delta=3.182 ratio
+         fix: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount2' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 8.2:1 for 'mount3' exceeds max 5:1 (depth=90.0mm, dia=11.0mm)
+         actual=8.182 ratio, required=5 ratio, delta=3.182 ratio
+         fix: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount3' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 8.2:1 for 'mount4' exceeds max 5:1 (depth=90.0mm, dia=11.0mm)
+         actual=8.182 ratio, required=5 ratio, delta=3.182 ratio
+         fix: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount4' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 9.0:1 for 'drain' exceeds max 5:1 (depth=90.0mm, dia=10.0mm)
+         actual=9 ratio, required=5 ratio, delta=4 ratio
+         fix: Reduce hole depth by at least 40.0 mm, or increase the diameter by at least 8.0 mm so hole 'drain' meets the 5:1 drill ratio limit.
+  [INFO] DFM-06 (info): Counterbore: coaxial holes 'bore1' (R=30mm) and 'shaft_hole1' (R=15mm) form internal step (tool_approach=axial)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
+  [INFO] DFM-06 (info): Counterbore: coaxial holes 'bore2' (R=25mm) and 'shaft_hole2' (R=12mm) form internal step (tool_approach=axial)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
+  [INFO] DFM-06 (info): Counterbore: coaxial holes 'counterbore1' (R=9mm) and 'mount1' (R=5.5mm) form internal step (tool_approach=axial)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
+  [INFO] DFM-06 (info): Counterbore: coaxial holes 'counterbore2' (R=9mm) and 'mount2' (R=5.5mm) form internal step (tool_approach=axial)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
+  [INFO] DFM-06 (info): Counterbore: coaxial holes 'counterbore3' (R=9mm) and 'mount3' (R=5.5mm) form internal step (tool_approach=axial)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
+  [INFO] DFM-06 (info): Counterbore: coaxial holes 'counterbore4' (R=9mm) and 'mount4' (R=5.5mm) form internal step (tool_approach=axial)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
+
+Summary: 1 errors, 6 warnings, 6 info
+Severity: 1 critical, 5 major, 1 minor, 6 info
+Top fixes:
+  - DFM-02: Move hole 'drain' at least 5.0 mm away from the nearest box edge in 'housing', or widen the local flange so the edge distance reaches 10.0 mm.
+  - DFM-05: Reduce hole depth by at least 40.0 mm, or increase the diameter by at least 8.0 mm so hole 'drain' meets the 5:1 drill ratio limit.
+  - DFM-05: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount1' meets the 5:1 drill ratio limit.
+DFM Score: 55/100

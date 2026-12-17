@@ -1,0 +1,15 @@
+{
+  "format": "portfolio-review-v1",
+  "sha256": {
+    "KS-GH-001.step": "2e9060d13dd1ea100f9ff930bcf6b29348266fc0795cf80cd54efb611b7e350d",
+    "inspection.png": "f45881b7f70a0b726674baf269cbbd1e38b8aa6c9391f5610ec24a1cb34c5817",
+    "mask.png": "24f1c15b6c622f3cf652add800d411cce4331d89a0543863ee6486edb339d3d6",
+    "reference.png": "b675df696e8ac8d743c59ce12154785359463b672c55b17b6a8584758d2f4d09",
+    "registered.png": "38f8d34fd83c6fa011bea993b80c612447d43862dcaddfbdad176523a4410dd6",
+    "result.json": "e2ceac51267adc2af3070d964ccc62baac8585a57ca4a32d02ac5789222f1903",
+    "seat-binding.json": "a5875143e95725b6ea9b0c745fcec713e01d83db9da7b744938b9ea3ea652e78"
+  },
+  "verified": true,
+  "verified_files": 7,
+  "zip_sha256": "3c7bded1bb2bf7b7a31a00740340d29305ffdd24982bc0b00556e71c9fe272f5"
+}

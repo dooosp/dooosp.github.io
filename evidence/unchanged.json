@@ -2,15 +2,15 @@
   "artifact_type": "revision_impact_report",
   "baseline": {
     "artifact_refs": [
-      "tests/fixtures/revision-impact/unchanged-drawing-intent.json",
-      "tests/fixtures/revision-impact/unchanged-review-pack.json"
+      "docs/examples/ks-gh-001/rev_a-intent.json",
+      "input/bf0e1362dd8ebbb9/review.json"
     ],
-    "package_slug": "fixture-bracket",
-    "part_id": "FIXTURE-BRACKET-100",
+    "package_slug": "ks-gh-001",
+    "part_id": "KS-GH-001",
     "revision": "A",
     "source_hashes": {
-      "drawing_intent": "0b65607c4da1c1a51c1a7de23ce53ebfd68f009cfe0ed4f134773410f3a887d9",
-      "review_pack": "8fcd625ff2fac2f0611ea51ec2ce78425ece70942d5f6d5cb96b40ac0d778c85"
+      "drawing_intent": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
+      "review_pack": "bf0e1362dd8ebbb98593ed3efe41f4f018771ce6ff123982b4a62a1ca766c42b"
     }
   },
   "boundaries": {
@@ -25,15 +25,15 @@
   },
   "candidate": {
     "artifact_refs": [
-      "tests/fixtures/revision-impact/unchanged-drawing-intent.json",
-      "tests/fixtures/revision-impact/unchanged-review-pack.json"
+      "docs/examples/ks-gh-001/rev_a-intent.json",
+      "input/bf0e1362dd8ebbb9/review.json"
     ],
-    "package_slug": "fixture-bracket",
-    "part_id": "FIXTURE-BRACKET-100",
+    "package_slug": "ks-gh-001",
+    "part_id": "KS-GH-001",
     "revision": "A",
     "source_hashes": {
-      "drawing_intent": "0b65607c4da1c1a51c1a7de23ce53ebfd68f009cfe0ed4f134773410f3a887d9",
-      "review_pack": "8fcd625ff2fac2f0611ea51ec2ce78425ece70942d5f6d5cb96b40ac0d778c85"
+      "drawing_intent": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
+      "review_pack": "bf0e1362dd8ebbb98593ed3efe41f4f018771ce6ff123982b4a62a1ca766c42b"
     }
   },
   "changes": [],
@@ -41,11 +41,50 @@
     "assessments": [
       {
         "applicability_status": "unaffected",
-        "assessment_id": "assessment_b1708189ddc0efeb43a62753272c58ae3d5e36dfa88b1ba112ad3442e3cf4563",
+        "assessment_id": "assessment_018ba03518ec9f1336b910a6a65f94c0d96805dbfdf56eabefba9b399bfe8240",
         "authoritative_evidence_state_changed": false,
         "baseline_package_revision": "A",
         "candidate_package_revision": "A",
-        "evidence_or_characteristic_id": "CHAR.HOLE_DIAMETER",
+        "evidence_or_characteristic_id": "CHAR.DATUM_REF",
+        "human_decision_required": false,
+        "rationale": "No normalized engineering change is linked to this stable characteristic.",
+        "reinspection_action": null,
+        "related_change_ids": [],
+        "source_envelope_or_receipt_ref": null
+      },
+      {
+        "applicability_status": "unaffected",
+        "assessment_id": "assessment_81c9ceac39dddbdb2c1880d48201e9397c9dee96822053f2173db5a65f888e90",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "A",
+        "evidence_or_characteristic_id": "CHAR.BORE1_DIA",
+        "human_decision_required": false,
+        "rationale": "No normalized engineering change is linked to this stable characteristic.",
+        "reinspection_action": null,
+        "related_change_ids": [],
+        "source_envelope_or_receipt_ref": null
+      },
+      {
+        "applicability_status": "unaffected",
+        "assessment_id": "assessment_bab3de41556622509c295c14c2cbd1f23c666aa5f448daafe489186c0c6d58b4",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "A",
+        "evidence_or_characteristic_id": "CHAR.CENTER_DIST",
+        "human_decision_required": false,
+        "rationale": "No normalized engineering change is linked to this stable characteristic.",
+        "reinspection_action": null,
+        "related_change_ids": [],
+        "source_envelope_or_receipt_ref": null
+      },
+      {
+        "applicability_status": "unaffected",
+        "assessment_id": "assessment_e74c0a675fb6a831cee87d8e868b46d24277b19bcedf3fd55fb155f9112b1161",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "A",
+        "evidence_or_characteristic_id": "CHAR.HOUSING_WIDTH",
         "human_decision_required": false,
         "rationale": "No normalized engineering change is linked to this stable characteristic.",
         "reinspection_action": null,
@@ -55,7 +94,7 @@
     ],
     "authoritative_evidence_state_changed": false
   },
-  "generated_at": "2026-12-16T12:27:34.116Z",
+  "generated_at": "2026-12-17T05:59:19.150Z",
   "reinspection_plan": {
     "human_authorization_required": true,
     "items": [],

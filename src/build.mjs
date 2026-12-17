@@ -1,13 +1,11 @@
+import {images} from './engineering.mjs'
+import './rfq.mjs'
 import {readFileSync as read, writeFileSync as write} from 'node:fs'
 import {cases, profile, github, linkedin, email, home, malmo} from './content.mjs'
 
 const load = path=>JSON.parse(read('evidence/'+path,'utf8'))
-const revs = load('demo-excerpt.json').revisions
+const revs = load('rfq-results.json').revisions
 const qa = load('wonhwa-excerpt.json')
-const vision = load('bundle-verification.json')
-const disp = load('disposition.json')
-const [header, line] = read('evidence/inspection_checksheet.csv','utf8').trim().split(/\r?\n/).map(row=>row.split(','))
-const cad = Object.fromEntries(header.map((k,i)=>[k,line[i]]))
 const icons={
   mark:'M12 1 22 6.5 12 12 2 6.5ZM2 6.5V17.5L12 23V12M12 23 22 17.5V6.5M7 9.5v5L12 17.5l5-3v-5',
   arrow:'M4 12h16m-7-7 7 7-7 7', outbound:'M5 19 19 5M6 5h13v13', down:'M12 3v16M5 12l7 7 7-7',
@@ -39,16 +37,13 @@ const cadArt=`<div class="model">
 </defs>
 <g stroke="#70becc" fill="none" stroke-width="1" mask="url(#fade)" opacity=".36">
 ${Array.from({length:26},(_,i)=>`<path d="M-20 ${i*45-290}l1050 318M-20 ${i*75+38}l1050 -935"/>`).join('')}
-</g><g stroke="#71bbbf" stroke-width="1.4" stroke-dasharray="7 8" fill="none" opacity=".68">
-<path d="M121 560V254L333 65 879 231V537L667 726V420L121 254M667 420L879 231M333 65V371L879 537"/>
 </g></svg>
-<img class="model-img" src="mount.webp" width="1900" height="1520" alt="CNC motor mount bracket · FreeCAD STL" fetchpriority="high">
+<img class="model-img" src="assets/gear.webp" width="1850" height="1480" alt="KS-GH-001 · Gear housing · Rev B" fetchpriority="high">
 <svg viewBox="0 0 1000 800" class="dims" aria-hidden="true" fill="none" stroke="#82eed4" stroke-width="1.65">
-<path d="M109 254H37M109 560H37M57 254v125m0 56v125M50 262l14-16M50 568l14-16"/>
-<path d="m113 568-64 57m609 108-64 57M62 613l233 71m76 23 237 71M62 605v16m546 149v16"/>
-<path d="M748 500l146-130h75M742 500h12M748 494v12"/>
-<ellipse cx="748" cy="500" rx="36" ry="19"/><ellipse cx="615" cy="618" rx="36" ry="19" opacity=".65"/>
-<g fill="#93fae1" stroke="none" font-family="Plex,monospace" font-size="28" text-anchor="middle"><text x="57" y="417">68</text><text transform="translate(333 704)rotate(16.9)">120</text><text x="926" y="352">Ø9</text></g>
+<path d="M139 347H51M139 551H51M68 347v74m0 55v75M60 355l16-16M60 559l16-16"/>
+<path d="M144 562l-45 68M664 730l-45 68M110 614l227 73m66 22 228 74M110 605v18m521 151v18"/>
+<path d="M851 238l61-94h65M854 217l-10 15 17 8"/>
+<g fill="#93fae1" stroke="none" font-family="Plex,monospace" font-size="27" text-anchor="middle"><text x="68" y="458">80</text><text transform="translate(367 704)rotate(17.9)">160</text><text x="938" y="131">R3</text></g>
 </svg>
 </div>`
 
@@ -70,15 +65,15 @@ ${top('Engineering portfolio &nbsp; / &nbsp; 2026')}
 <div class="pitch">
 <div class="eyebrow"><span class="signal"></span>${t('기계공학 · AI 제품 개발','Mechanical engineering &nbsp; / &nbsp; AI development')}</div>
 <h1>AI Builder &amp; <br><em>CAD Automation</em></h1>
-<p>${t('AI로 실무 도구와 웹서비스를 만들고, 사용자가 판단의 근거를 직접 확인할 수 있게 합니다. 도면의 공차가 바뀌면 재검사할 항목과 이유를 함께 보여줍니다.', 'I use AI to build tools and web apps that show the evidence behind a decision. When a tolerance changes, my software shows what to inspect again and why.')}</p>
+<p>${t('AI로 실무 도구와 웹서비스를 만들고, 사용자가 판단의 근거를 직접 확인할 수 있게 합니다. 기어 하우징의 설계 변경부터 재검사 항목과 사진 속 흠집까지 한 부품으로 추적했습니다.', 'I use AI to build tools and web apps that show the evidence behind a decision. Follow one gear housing from a design change to a reinspection checklist and a marked image.')}</p>
 <div class="actions screen"><a class="btn mint" href="#work">${t('프로젝트 살펴보기','Explore projects')} ${icon('down')}</a>
 <button class="btn outline" data-movie="CAD">${icon('play')} ${t('30초 시연','30s demo')}</button></div>
 </div>
 <div class="hero-art">
-<div class="art-frame">${cadArt}<img src="plan.webp" alt="${t('모터 브래킷 평면도','Top view of motor bracket')}" class="alt-view" hidden>
-<img src="assets/motor-mount.svg" alt="${t('모터 브래킷 4면도','Four-view motor bracket drawing')}" class="alt-view" hidden></div>
-<div class="view-nav screen" role="group" aria-label="${t('브래킷 보기','Bracket view')}">${[t('입체도','3D'),t('평면도','Top view'),t('도면','Drawing')].map((v,i)=>`<button aria-pressed="${!i}" data-view="${i}">${v}</button>`).join('')}</div>
-<div class="art-id print mono">CNC MOTOR MOUNT &nbsp; / &nbsp; REV A &nbsp; / &nbsp; mm</div></div>
+<div class="art-frame">${cadArt}<img src="assets/aa-B.svg" alt="${t('기어 하우징 단면도 A-A','Gear housing section A-A')}" class="alt-view" hidden>
+<img src="assets/ks-gh-001-B.svg" alt="${t('기어 하우징 4면도','Gear housing drawing')}" class="alt-view" hidden></div>
+<div class="view-nav screen" role="group" aria-label="${t('기어 하우징 보기','Gear housing view')}">${[t('입체도','3D'),t('단면도 A-A','Section A-A'),t('4면도','Four views')].map((v,i)=>`<button aria-pressed="${!i}" data-view="${i}">${v}</button>`).join('')}</div>
+<div class="art-id print mono">KS-GH-001 &nbsp; / &nbsp; REV B &nbsp; / &nbsp; mm</div></div>
 </div>
 <nav class="ribbon" aria-label="${jump}">${cases.map((p,i)=>`<a href="#${p.key}"><small class="mono">${n(i+1)}</small><span>${p.short}</span>${icon('outbound')}</a>`).join('')}</nav>
 ${bot(1,ext(home,'dooosp.github.io')+ext(github,'github.com/dooosp')+ext(linkedin,'linkedin.com/in/taeho-jang'))}
@@ -87,11 +82,11 @@ ${bot(1,ext(home,'dooosp.github.io')+ext(github,'github.com/dooosp')+ext(linkedi
 const availability=t('2027년 1월 정규직 합류 가능','Available full-time from January 2027')
 const city=t('서울 · 경기 · 인천','Seoul · Gyeonggi · Incheon')
 const bentoMedia=[
-  `<div class="thumb thumb-cad"><img src="plan.webp" alt=""><div class="chip">${star} 7 &nbsp; GitHub</div></div>`,
-  `<div class="thumb thumb-vision"><img src="inspection.webp" alt=""></div>`,
+  `<div class="thumb thumb-cad"><img src="assets/aa-B.svg" alt=""><div class="chip">${star} 7 &nbsp; GitHub</div></div>`,
+  `<div class="thumb thumb-vision"><img src="assets/gear-inspection.jpg" alt=""></div>`,
   `<div class="thumb thumb-video"><img src="late.webp" alt=""><span class="mono">+0.25 s</span></div>`,
   `<div class="thumb thumb-malmo"><img src="assets/malmo-${lang}.webp" alt=""></div>`,
-  `<div class="thumb thumb-b2b">${revs.map(r=>`<div><span class="mono">${r.id}</span><b>${r.fit.result}</b></div>`).join('')}</div>`
+  `<div class="thumb thumb-b2b">${revs.map(r=>`<div><span class="mono">${r.id}</span><b>${r.result}</b></div>`).join('')}</div>`
 ]
 const overview=`<section class="page overview" id="work"><div class="wrap">
 ${top('Selected work &nbsp; / &nbsp; 2026')}
@@ -107,45 +102,17 @@ ${top('Selected work &nbsp; / &nbsp; 2026')}
 </div><div class="toolkit"><b>Python &nbsp;·&nbsp; Node.js &nbsp;·&nbsp; Next.js</b><span>FreeCAD &nbsp; / &nbsp; Blender &nbsp; / &nbsp; ${t('생성형 AI','Generative AI')}</span></div></a>
 </div>${bot(2)}</div></section>`
 
-const code=(entries)=>`<div class="json mono">${entries.map(([k,v])=>`<div><span>"${k}"</span><i>: </i><b>${typeof v==='string'?'&quot;'+v+'&quot;':v}</b></div>`).join('')}</div>`
+const code=(entries)=>`<div class="json mono">${entries.map(([k,v])=>`<div><span>"${k}"</span><i>: </i><b>${JSON.stringify(v)}</b></div>`).join('')}</div>`
 const cap=(a,b)=>`<div class="cap"><span>${a}</span><span>${b}</span></div>`
 const badge=(s)=>`<span class="badge">${s}</span>`
 const wins=(a,b)=>`<div class="win"><strong>${a}</strong><span>${b}</span></div>`
-const csv=`<div class="sheet-box">
-${cap('inspection_checksheet.csv',badge(t('재검사 1건','1 item')))}
-<div class="sheet-row">
-<div class="sheet-key">${icon('target')}<div><b>${t('구멍 지름','Hole diameter')} · Ø${cad.nominal_value} mm</b><span>${cad.characteristic_id}</span></div></div>
-<div><small>${t('하한','Lower')}</small><b>${cad.lower_limit} mm</b></div>
-<div><small>${t('상한','Upper')}</small><b>${cad.upper_limit} mm</b></div>
-<div><small>${t('측정 방식','Method')}</small><b>${cad.required_method}</b></div></div>
-</div>`
 const fileLink = (p)=>p.file?ext(p.file,L(p.fileLabel),'text-link'):''
 const source = p=>ext(p.url,p.key==='malmo'?t('말모 열기','Try MALMO'):p.key==='wonhwa'?t('영상 비교','Compare clips'):t('코드 보기','Source code'),'text-link')
 const compareButton=(type,index,label,active=0)=>`<button type="button" data-${type}="${index}" aria-pressed="${index===active}">${label}</button>`
 const won=qa['report.json'], normal=won.normal.contacts.tile_B.first,late=won.fault.contacts.tile_B.first
-const cellLabels=[[t('22.9 kV 확인','22.9 kV'),t('다른 요건 검토','Check other specs')],[t('최신 자료 없음','No current source'),t('최신 도면 요청','Request drawing')],[t('33 kV 확인','33 kV'),t('다른 후보 검토','Change candidate')]]
-const shot=(r,i)=>`<div class="shot" data-record="${i}" ${i===1?'':'hidden'}>
-${cap('demo.json &nbsp; / &nbsp; '+r.id+' &nbsp; / &nbsp; fit',t('필드 발췌','Selected fields'))}
-${code([['result',r.fit.result],['code',r.fit.reasons[0].code],['state',r.fit.requirementResults[0].state]])}
-<span class="mobile-next">${t('다음 조치','Next step')} &nbsp;→&nbsp; ${cellLabels[i][1]}</span>
-</div>`
 const figures={
-cad:`<div class="visual drawing-plate">
-${cap('CNC MOTOR MOUNT &nbsp; / &nbsp; 4 VIEWS',`<span class="star">${star} GitHub &nbsp;7 <i>·</i> 2026.12.16</span>`)}
-<div class="printsheet"><img src="assets/motor-mount.svg" alt="${t('모터 브래킷의 평면도, 등각도, 정면도, 우측면도','Motor mount in top, isometric, front and right views')}"></div>
-<div class="label-delta">${t('별도 시험 부품','Separate test fixture')} &nbsp;/&nbsp; FIXTURE-BRACKET &nbsp;·&nbsp; REV B</div>
-${csv}<div class="empty-csv" hidden>${cap('unchanged.json','0')}<span class="mono">no_material_change</span><strong>${t('재검사 항목 없음','No reinspection required')}</strong></div>
-</div>`,
-vision:`<div class="visual vision-plate">
-${cap(t('검사 화면 &nbsp;/&nbsp; 합성 이미지','WORKBENCH &nbsp;/&nbsp; SYNTHETIC'),badge('MVS-DEMO-001 &nbsp;·&nbsp; rev-A'))}
-<div class="vision-screen"><img src="assets/workbench-${lang}.webp" alt="${t('실행 화면에서 원본과 오른쪽 구멍 위에 선이 있는 검사 이미지를 비교한 결과','Workbench showing reference and inspection images, with a mark above the right hole')}"></div>
-<div class="vision-pair" hidden>${['reference','inspection','mask'].map((key,i)=>`<div><img src="assets/${key}.png" alt="${key}"><span>${L([['기준','검사','차이 마스크'],['Reference','Inspection','Mask']])[i]}</span></div>`).join('')}</div>
-<div class="vision-record">
-<div class="record-dock">${cap('disposition.json',t('판정 발췌','Excerpt'))}
-${code([['part_id',disp.part_identity.part_id],['cad_revision',disp.part_identity.cad_revision],['decision',disp.decision]])}</div>
-<div class="zip-result">${icon('archive')}<strong>${vision.artifact_count} / ${vision.artifact_count}</strong><span>${t('파일 해시 일치','File hashes verified')}</span><small class="mono">SHA-256</small></div></div>
-</div>`,
-wonhwa:`<div class="visual video-plate">
+ ...images(t,cap,badge,code,icon),
+ wonhwa:`<div class="visual video-plate">
 ${cap(t('기와 B &nbsp;/&nbsp; 73프레임에서 비교','TILE B &nbsp;/&nbsp; BOTH AT FRAME 73'),badge('S03 &nbsp;·&nbsp; 24 fps'))}
 <div class="stills">${['normal','late'].map((key,i)=>`<figure><img src="${key}.webp" alt="${i?t('지연본의 오른쪽 기와가 떠 있는 모습','Right tile still airborne'):t('정상본의 기와 두 개가 받침에 닿은 모습','Both tiles on the base')}">
 <figcaption>${i?t('지연본 · 착지 전','Delayed · airborne'):t('정상본 · 착지','Original · landed')}</figcaption></figure>`).join('')}</div>
@@ -162,22 +129,22 @@ ${cap('taeho-malmo.netlify.app',badge('● &nbsp; LIVE'))}
 <div class="course">${wins('42',t('핵심 단원','Core units'))}${wins('TOPIK 1–6',t('한국어 급수','Levels covered'))}<div class="stack-label">Next.js</div></div>
 <div class="hint-legend">${icon('bulb')}<span data-hint-text>${t('힌트를 본 정답 · 자력 0/6','With hint · 0/6 unaided')}</span></div>
 </div>`,
-b2b:`<div class="visual b2b-plate">
-${cap('SYNTHETIC DC ALPHA',badge(t('고정 후보 &nbsp; 24 kV','CANDIDATE &nbsp; 24 kV')))}
-<table><thead><tr>${[t('개정','Rev.'),t('수전전압 근거','Voltage source'),t('판정','Result'),t('다음 조치','Next action')].map(k=>'<th>'+k+'</th>').join('')}</tr></thead>
-<tbody>${revs.map((r,i)=>`<tr class="state-${i}" data-row="${i}" ${i===1?'aria-current="true"':''}><th scope="row">${r.id}</th><td>${cellLabels[i][0]}</td><td><b>${r.fit.result}</b></td><td>${cellLabels[i][1]}</td></tr>`).join('')}</tbody></table>
-<div class="decision" aria-live="polite">${revs.map(shot).join('')}</div>
-</div>`
 }
 const figureControls={
-  cad:[t('공차 선택','Tolerance'),['±0.20 mm','±0.10 mm'],1],
-  vision:[t('증빙 보기','View'),[t('검사 화면','Workbench'),t('이미지와 마스크','Images & mask')]],
+  cad:[t('설계 비교','Scenario'),[t('Rev A 기준','Rev A'),t('Rev B 변경','Rev B · ECN'),t('리비전 미증가 차단','Blocked edit')],1],
+  vision:[t('검사 이미지','Inspection'),[t('기준과 비교','Compare'),t('차이 마스크','Mask')]],
   wonhwa:[t('73프레임','Frame 73'),[t('나란히 보기','Side by side'),t('밀어서 비교','Slider')]],
   malmo:[t('같은 정답','Same answer'),[t('힌트 사용','With hint'),t('혼자 풀기','No hint')]],
   b2b:[t('문서 선택','Revision'),['R1 · 22.9 kV',t('R2 · 누락','R2 · Missing'),'R3 · 33 kV'],1]
 }
 function interactive(p){
  const [label,options,defaultIndex=0]=figureControls[p.key]
+ const docs={
+   cad:[['evidence/gear/KS-GH-001-B.pdf',t('Rev B 도면','Rev B drawing')],['evidence/gear/KS-GH-001.step','STEP'],['evidence/revision-impact-ks-gh-001.json','ECN JSON'],['evidence/untracked.json',t('차단 JSON','Block JSON')],['evidence/commands.log',t('실행 로그','CLI log')],['evidence/gear/ks-gh-001.zip',t('재현 자료 ZIP','Reproduction ZIP')]],
+   vision:[['evidence/gear/result.json',t('분석 JSON','Result JSON')],['evidence/gear/verification.json','SHA-256']],
+   b2b:[['evidence/rfq.txt',t('가상 견적요청서 원문','Fictional RFQ')],['src/rfq.mjs',t('비교 규칙','Rules')]]
+ }
+ const links=docs[p.key]?`<div class="extra-links screen">${docs[p.key].map(([url,label])=>ext(url,label,'text-link')).join('')}</div>`:''
  const demo = p.key!=='malmo'?'':`<details class="practice screen"><summary>${t('한국어 한 문장 써 보기','Try writing a sentence')} ${icon('plus')}</summary>
  <form><label for="practice">${t('오늘 한 일을 한 문장으로 적어 보세요.','Write one sentence in Korean about your day.')}</label>
  <input id="practice" type="text" maxlength="180" placeholder="오늘은 …" autocomplete="off">
@@ -185,7 +152,7 @@ function interactive(p){
  <button class="btn" type="submit">${t('작성 마치기','Finish')}</button>
  <p class="example" hidden>오늘은 도서관에 갔어요.</p><output aria-live="polite"></output>
  <small>${t('체험용 문장입니다. 입력은 저장하거나 전송하지 않습니다.','Practice only. Your sentence stays on this page and is never saved.')}</small></form></details>`
- return `<div class="screen controls" role="group" aria-label="${label}"><b>${label}</b><div>${options.map((s,i)=>compareButton('option',i,s,defaultIndex)).join('')}</div></div>${demo}`
+ return `<div class="screen controls" role="group" aria-label="${label}"><b>${label}</b><div>${options.map((s,i)=>compareButton('option',i,s,defaultIndex)).join('')}</div></div>${p.key==="cad"?`<p class="scope-note screen">${t("제조성 검토 · 드레인홀 가장자리 여유 5 mm / 기준 10 mm","Drain edge clearance · 5 mm / 10 mm required by DFM rule")} <a href="evidence/dfm.log" rel="noopener" target="_blank">DFM-02 ↗</a></p>`:""}${links}${demo}`
 }
 function pipeline(p){
  const labels=L(p.flow)
@@ -202,7 +169,7 @@ function project(p,i){
  <dl class="roles"><div><dt>${t('직접 설계','My role')}</dt><dd>${L(p.own)}</dd></div>
  <div><dt>${t('AI 활용','AI support')}</dt><dd>${L(p.ai)}</dd></div></dl>
  <div class="validation"><h4>${icon('check')}${t('검증 결과','What I verified')}</h4><p>${L(p.proof)}</p></div>
- <div class="sources screen">${p.key==='wonhwa'?'':source(p)} ${fileLink(p)} ${p.movie?`<button data-movie="${p.movie}" class="text-link">${icon('play')} ${t('30초 시연','30s demo')}</button>`:''}</div>
+ <div class="sources screen">${p.key==='wonhwa'?'':source(p)} ${fileLink(p)} ${p.movie?`<button data-movie="${p.movie}" class="text-link">${icon('play')} ${p.key==='b2b'?t('전압 시연 30초','Voltage demo · 30s'):t('30초 시연','30s demo')}</button>`:''}</div>
  </div>
  <div class="illustration"><div class="canvas">${figures[p.key]}</div>${interactive(p)}</div></div>
  ${bot(i+3,ext(p.url,linkText)+`<span class="stack mono">${p.stack}</span>`)}

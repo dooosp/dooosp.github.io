@@ -1,0 +1,248 @@
+{
+  "artifact_type": "inspection_plan",
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T05:59:20.923Z",
+  "plan_id": "inspection-plan:6d65616688517f1d7a31c34c",
+  "status": "review_required",
+  "scope": "delta",
+  "package": {
+    "slug": "ks-gh-001",
+    "revision": "B",
+    "part_identifier": "KS-GH-001"
+  },
+  "source_snapshot": {
+    "review_pack": {
+      "artifact_type": "review_pack",
+      "path": "output/ks-gh-001/rev_b/review.json",
+      "sha256": "26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef"
+    },
+    "revision_impact": {
+      "artifact_type": "revision_impact_report",
+      "path": "output/ks-gh-001/revision-impact-ks-gh-001.json",
+      "sha256": "c5b9e4951877f35d052c2b9de0e206725d8ea89b3f6fd050f2d3953b3534af04"
+    },
+    "requirements": {
+      "artifact_type": "inspection_requirements",
+      "path": "output/ks-gh-001/requirements.json",
+      "sha256": "8de494a9f05c31931f092db91b2ca019454be421b1d03f1fe3f1bb940156b636"
+    }
+  },
+  "authority_summary": {
+    "authoritative_item_count": 0,
+    "advisory_item_count": 3,
+    "blocked_item_count": 0,
+    "human_release_required": true
+  },
+  "items": [
+    {
+      "plan_item_id": "ipi:9417ea40008cf3b16c2ee769",
+      "characteristic_id": "CHAR.CENTER_DIST",
+      "feature_id": "bore2",
+      "package_slug": "ks-gh-001",
+      "revision": "B",
+      "characteristic_name": "Shaft center distance",
+      "inspection_purpose": "Verify the revision-affected requirement.",
+      "revision_impact_change_ids": [
+        "change_c96b6f3a2e4827569e117ffdef623ff60a5a277f01f78fc0e27461868e7a39d5"
+      ],
+      "nominal_value": 62,
+      "lower_limit": 61.985,
+      "upper_limit": 62.015,
+      "unit": "mm",
+      "datum_reference": null,
+      "specification_reference": "KS-GH-001:CENTER_DIST",
+      "required_method": "CMM",
+      "suggested_method": null,
+      "required_equipment_class": null,
+      "suggested_equipment_class": null,
+      "required_sampling": null,
+      "suggested_sampling": null,
+      "acceptance_rule": "measured_value >= lower_limit and measured_value <= upper_limit",
+      "required_result_fields": [
+        "measured_value",
+        "measured_unit",
+        "result",
+        "completion_status",
+        "final_status"
+      ],
+      "required_provenance_fields": [
+        "inspector_reference",
+        "reviewer_reference",
+        "source_file_sha256"
+      ],
+      "source_artifact_refs": [
+        "inspection_requirements:8de494a9f05c31931f092db91b2ca019454be421b1d03f1fe3f1bb940156b636",
+        "review_pack:26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef",
+        "revision_impact_report:c5b9e4951877f35d052c2b9de0e206725d8ea89b3f6fd050f2d3953b3534af04"
+      ],
+      "field_authority": {
+        "nominal_value": "authoritative_released_requirement",
+        "lower_limit": "authoritative_released_requirement",
+        "upper_limit": "authoritative_released_requirement",
+        "unit": "authoritative_released_requirement",
+        "datum_reference": "unresolved",
+        "specification_reference": "authoritative_released_requirement",
+        "required_method": "authoritative_released_requirement",
+        "required_equipment_class": "unresolved",
+        "required_sampling": "unresolved",
+        "revision_impact_change_ids": "revision_impact_requirement"
+      },
+      "human_review_required": true,
+      "human_release_required": true,
+      "current_status": "not_started",
+      "evidence_state_changed": false
+    },
+    {
+      "plan_item_id": "ipi:9bfa19f144cc8d13ab834a52",
+      "characteristic_id": "CHAR.BORE1_DIA",
+      "feature_id": "bore1",
+      "package_slug": "ks-gh-001",
+      "revision": "B",
+      "characteristic_name": "Input bearing seat",
+      "inspection_purpose": "Verify the revision-affected requirement.",
+      "revision_impact_change_ids": [
+        "change_a9ca3ade497b65d0aef5495bd878c772a47f19256ac8f233cc842b99b63695f5"
+      ],
+      "nominal_value": 60,
+      "lower_limit": 59.985,
+      "upper_limit": 60.015,
+      "unit": "mm",
+      "datum_reference": null,
+      "specification_reference": "KS-GH-001:BORE1_DIA",
+      "required_method": "CMM",
+      "suggested_method": null,
+      "required_equipment_class": null,
+      "suggested_equipment_class": null,
+      "required_sampling": null,
+      "suggested_sampling": null,
+      "acceptance_rule": "measured_value >= lower_limit and measured_value <= upper_limit",
+      "required_result_fields": [
+        "measured_value",
+        "measured_unit",
+        "result",
+        "completion_status",
+        "final_status"
+      ],
+      "required_provenance_fields": [
+        "inspector_reference",
+        "reviewer_reference",
+        "source_file_sha256"
+      ],
+      "source_artifact_refs": [
+        "inspection_requirements:8de494a9f05c31931f092db91b2ca019454be421b1d03f1fe3f1bb940156b636",
+        "review_pack:26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef",
+        "revision_impact_report:c5b9e4951877f35d052c2b9de0e206725d8ea89b3f6fd050f2d3953b3534af04"
+      ],
+      "field_authority": {
+        "nominal_value": "authoritative_released_requirement",
+        "lower_limit": "authoritative_released_requirement",
+        "upper_limit": "authoritative_released_requirement",
+        "unit": "authoritative_released_requirement",
+        "datum_reference": "unresolved",
+        "specification_reference": "authoritative_released_requirement",
+        "required_method": "authoritative_released_requirement",
+        "required_equipment_class": "unresolved",
+        "required_sampling": "unresolved",
+        "revision_impact_change_ids": "revision_impact_requirement"
+      },
+      "human_review_required": true,
+      "human_release_required": true,
+      "current_status": "not_started",
+      "evidence_state_changed": false
+    },
+    {
+      "plan_item_id": "ipi:ee01509ea59f4f3453803f79",
+      "characteristic_id": "CHAR.DATUM_REF",
+      "feature_id": null,
+      "package_slug": "ks-gh-001",
+      "revision": "B",
+      "characteristic_name": "CHAR.DATUM_REF",
+      "inspection_purpose": "Resolve revision-affected or removed characteristic requirements.",
+      "revision_impact_change_ids": [
+        "change_648cb64f424aaa98f3895f1a7725db6eaed184e3a689009d581438e43b8d906d"
+      ],
+      "nominal_value": null,
+      "lower_limit": null,
+      "upper_limit": null,
+      "unit": null,
+      "datum_reference": null,
+      "specification_reference": null,
+      "required_method": null,
+      "suggested_method": null,
+      "required_equipment_class": null,
+      "suggested_equipment_class": null,
+      "required_sampling": null,
+      "suggested_sampling": null,
+      "acceptance_rule": null,
+      "required_result_fields": [
+        "measured_value",
+        "measured_unit",
+        "result",
+        "completion_status",
+        "final_status"
+      ],
+      "required_provenance_fields": [
+        "inspector_reference",
+        "reviewer_reference",
+        "source_file_sha256"
+      ],
+      "source_artifact_refs": [
+        "inspection_requirements:8de494a9f05c31931f092db91b2ca019454be421b1d03f1fe3f1bb940156b636",
+        "review_pack:26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef",
+        "revision_impact_report:c5b9e4951877f35d052c2b9de0e206725d8ea89b3f6fd050f2d3953b3534af04"
+      ],
+      "field_authority": {
+        "nominal_value": "unresolved",
+        "lower_limit": "unresolved",
+        "upper_limit": "unresolved",
+        "unit": "unresolved",
+        "datum_reference": "unresolved",
+        "specification_reference": "unresolved",
+        "required_method": "unresolved",
+        "required_equipment_class": "unresolved",
+        "required_sampling": "unresolved",
+        "revision_impact_change_ids": "revision_impact_requirement"
+      },
+      "human_review_required": true,
+      "human_release_required": true,
+      "current_status": "not_started",
+      "evidence_state_changed": false
+    }
+  ],
+  "unresolved_requirements": [
+    {
+      "code": "revision_impact_characteristic_unresolved",
+      "plan_item_id": "ipi:ee01509ea59f4f3453803f79",
+      "message": "CHAR.DATUM_REF: revision impact has no matching candidate requirement; removal or identity must be reviewed.",
+      "source_refs": [
+        "inspection_requirements:8de494a9f05c31931f092db91b2ca019454be421b1d03f1fe3f1bb940156b636",
+        "review_pack:26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef",
+        "revision_impact_report:c5b9e4951877f35d052c2b9de0e206725d8ea89b3f6fd050f2d3953b3534af04"
+      ]
+    }
+  ],
+  "derived_outputs": {
+    "checksheet": {
+      "artifact_type": "inspection_checksheet.csv",
+      "generated_control_artifact": true
+    },
+    "supplier_request": {
+      "artifact_type": "supplier_inspection_request.md",
+      "generated_control_artifact": true
+    },
+    "result_template": {
+      "artifact_type": "inspection_result_template.csv",
+      "generated_control_artifact": true
+    }
+  },
+  "boundaries": {
+    "generated_control_artifact": true,
+    "released_document": false,
+    "inspection_evidence": false,
+    "measured_results_present": false,
+    "evidence_attached": false,
+    "readiness_regenerated": false,
+    "canonical_artifacts_mutated": false,
+    "human_release_required": true
+  }
+}

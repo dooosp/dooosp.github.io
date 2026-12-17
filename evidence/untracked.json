@@ -1,0 +1,237 @@
+{
+  "artifact_type": "revision_impact_report",
+  "baseline": {
+    "artifact_refs": [
+      "docs/examples/ks-gh-001/rev_a-intent.json",
+      "input/bf0e1362dd8ebbb9/review.json"
+    ],
+    "package_slug": "ks-gh-001",
+    "part_id": "KS-GH-001",
+    "revision": "A",
+    "source_hashes": {
+      "drawing_intent": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
+      "review_pack": "bf0e1362dd8ebbb98593ed3efe41f4f018771ce6ff123982b4a62a1ca766c42b"
+    }
+  },
+  "boundaries": {
+    "canonical_artifacts_mutated": false,
+    "evidence_superseded": false,
+    "existing_evidence_mutated": false,
+    "generated_review_artifact": true,
+    "inspection_evidence_attached": false,
+    "measured_values_generated": false,
+    "readiness_regenerated": false,
+    "release_published": false
+  },
+  "candidate": {
+    "artifact_refs": [
+      "docs/examples/ks-gh-001/untracked-intent.json",
+      "input/8ca5408325b6c8cd/review.json"
+    ],
+    "package_slug": "ks-gh-001",
+    "part_id": "KS-GH-001",
+    "revision": "A",
+    "source_hashes": {
+      "drawing_intent": "a5e1625c9c830970009c751ef688309646daf1d6311358cab2a124f182ee21b5",
+      "review_pack": "8ca5408325b6c8cdd6fb9a237055d514d6e785f40e0e63626f925f3abced99b1"
+    }
+  },
+  "changes": [
+    {
+      "affected_entity_id": "package:revision_governance",
+      "after_value": {
+        "normalized_engineering_change": true,
+        "revision": "A"
+      },
+      "baseline_source_ref": "input/bf0e1362dd8ebbb9/review.json",
+      "before_value": {
+        "normalized_engineering_change": false,
+        "revision": "A"
+      },
+      "candidate_source_ref": "input/8ca5408325b6c8cd/review.json",
+      "change_id": "change_7ea3c445e474427c25edd2deb480857078fcc9f928a18ffc357b8866d5867520",
+      "change_type": "unresolved_identity_change",
+      "determinability": "unable_to_determine",
+      "rationale": "Normalized engineering content changed without an explicit revision increment.",
+      "required_action": "resolve_identity_or_inputs",
+      "severity": "blocking",
+      "source_hashes": {
+        "baseline": "bf0e1362dd8ebbb98593ed3efe41f4f018771ce6ff123982b4a62a1ca766c42b",
+        "candidate": "8ca5408325b6c8cdd6fb9a237055d514d6e785f40e0e63626f925f3abced99b1"
+      },
+      "unit": null
+    },
+    {
+      "affected_entity_id": "CHAR.BORE1_DIA",
+      "after_value": {
+        "lower": -0.015,
+        "unit": "mm",
+        "upper": 0.015
+      },
+      "baseline_source_ref": "docs/examples/ks-gh-001/rev_a-intent.json",
+      "before_value": {
+        "lower": -0.05,
+        "unit": "mm",
+        "upper": 0.05
+      },
+      "candidate_source_ref": "docs/examples/ks-gh-001/untracked-intent.json",
+      "change_id": "change_a9ca3ade497b65d0aef5495bd878c772a47f19256ac8f233cc842b99b63695f5",
+      "change_type": "tolerance_change",
+      "determinability": "determined",
+      "rationale": "Characteristic CHAR.BORE1_DIA tolerance was tightened; previous results are not automatically applicable.",
+      "required_action": "reinspect",
+      "severity": "high",
+      "source_hashes": {
+        "baseline": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
+        "candidate": "a5e1625c9c830970009c751ef688309646daf1d6311358cab2a124f182ee21b5"
+      },
+      "unit": "mm"
+    }
+  ],
+  "evidence_applicability": {
+    "assessments": [
+      {
+        "applicability_status": "unable_to_determine",
+        "assessment_id": "assessment_00360486785d8f714ffbde66bb661c9ae7c3cdcaeb26b8a85033205def185d9a",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "A",
+        "evidence_or_characteristic_id": "CHAR.CENTER_DIST",
+        "human_decision_required": true,
+        "rationale": "Applicability follows the explicit normalized changes linked to this stable characteristic.",
+        "reinspection_action": "Resolve stable identity or source-binding gaps before deciding evidence applicability.",
+        "related_change_ids": [
+          "change_7ea3c445e474427c25edd2deb480857078fcc9f928a18ffc357b8866d5867520"
+        ],
+        "source_envelope_or_receipt_ref": null
+      },
+      {
+        "applicability_status": "unable_to_determine",
+        "assessment_id": "assessment_64587d4c44f07b0a81e56ae07583dd7d03843d6ac5ad0e3713ff043652512d49",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "A",
+        "evidence_or_characteristic_id": "CHAR.BORE1_DIA",
+        "human_decision_required": true,
+        "rationale": "Applicability follows the explicit normalized changes linked to this stable characteristic.",
+        "reinspection_action": "Resolve stable identity or source-binding gaps before deciding evidence applicability.",
+        "related_change_ids": [
+          "change_7ea3c445e474427c25edd2deb480857078fcc9f928a18ffc357b8866d5867520",
+          "change_a9ca3ade497b65d0aef5495bd878c772a47f19256ac8f233cc842b99b63695f5"
+        ],
+        "source_envelope_or_receipt_ref": null
+      },
+      {
+        "applicability_status": "unable_to_determine",
+        "assessment_id": "assessment_9f1323b6392c9f768baaa5f1b7d209c6bc8a3bf16a86a97004ac5bda312568c3",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "A",
+        "evidence_or_characteristic_id": "CHAR.DATUM_REF",
+        "human_decision_required": true,
+        "rationale": "Applicability follows the explicit normalized changes linked to this stable characteristic.",
+        "reinspection_action": "Resolve stable identity or source-binding gaps before deciding evidence applicability.",
+        "related_change_ids": [
+          "change_7ea3c445e474427c25edd2deb480857078fcc9f928a18ffc357b8866d5867520"
+        ],
+        "source_envelope_or_receipt_ref": null
+      },
+      {
+        "applicability_status": "unable_to_determine",
+        "assessment_id": "assessment_b01a9678121b0fd8470d42f9901f7edc51a1e8f1aa776c7a5f762d3679a50ef9",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "A",
+        "evidence_or_characteristic_id": "CHAR.HOUSING_WIDTH",
+        "human_decision_required": true,
+        "rationale": "Applicability follows the explicit normalized changes linked to this stable characteristic.",
+        "reinspection_action": "Resolve stable identity or source-binding gaps before deciding evidence applicability.",
+        "related_change_ids": [
+          "change_7ea3c445e474427c25edd2deb480857078fcc9f928a18ffc357b8866d5867520"
+        ],
+        "source_envelope_or_receipt_ref": null
+      },
+      {
+        "applicability_status": "unable_to_determine",
+        "assessment_id": "assessment_bdc82424265237a7ed00f4cc0f9bf4fe8257fee7149123d2c55025d25496e3a1",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "A",
+        "evidence_or_characteristic_id": "package:revision_governance",
+        "human_decision_required": true,
+        "rationale": "Applicability follows the explicit normalized changes linked to this stable characteristic.",
+        "reinspection_action": "Resolve stable identity or source-binding gaps before deciding evidence applicability.",
+        "related_change_ids": [
+          "change_7ea3c445e474427c25edd2deb480857078fcc9f928a18ffc357b8866d5867520"
+        ],
+        "source_envelope_or_receipt_ref": null
+      },
+      {
+        "applicability_status": "unable_to_determine",
+        "assessment_id": "assessment_c12c9919dff589fb17db3a70f80d0f7e23df73dd49df60c9681ddd3184ad4ac2",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "A",
+        "evidence_or_characteristic_id": "identity_resolution",
+        "human_decision_required": true,
+        "rationale": "Applicability follows the explicit normalized changes linked to this stable characteristic.",
+        "reinspection_action": "Resolve stable identity or source-binding gaps before deciding evidence applicability.",
+        "related_change_ids": [
+          "change_7ea3c445e474427c25edd2deb480857078fcc9f928a18ffc357b8866d5867520"
+        ],
+        "source_envelope_or_receipt_ref": null
+      }
+    ],
+    "authoritative_evidence_state_changed": false
+  },
+  "generated_at": "2026-12-17T05:59:20.314Z",
+  "reinspection_plan": {
+    "human_authorization_required": true,
+    "items": [
+      {
+        "affected_entity_id": "CHAR.BORE1_DIA",
+        "attachment_authorization_required": true,
+        "candidate_revision": "A",
+        "execution_status": "not_started",
+        "human_reviewer_required": true,
+        "nominal_value": 60,
+        "package_slug": "ks-gh-001",
+        "plan_item_id": "plan_28ac716e04b62cd834dab3082d19026b72b7c146a5c7d69895253fd5059160c1",
+        "readiness_regeneration_required_later": true,
+        "reason": "One or more determined engineering changes require future reinspection; this item is not completed evidence.",
+        "recommended_inspection_scope": "Reinspect stable characteristic or feature CHAR.BORE1_DIA for the candidate revision.",
+        "related_change_ids": [
+          "change_a9ca3ade497b65d0aef5495bd878c772a47f19256ac8f233cc842b99b63695f5"
+        ],
+        "required_evidence_fields": [
+          "characteristic_id",
+          "measured_value",
+          "result",
+          "source_document_sha256",
+          "unit"
+        ],
+        "source_artifact_refs": [
+          "docs/examples/ks-gh-001/rev_a-intent.json",
+          "docs/examples/ks-gh-001/untracked-intent.json"
+        ],
+        "specification_ref": "KS-GH-001:BORE1_DIA",
+        "suggested_method": "CMM",
+        "tolerance": {
+          "lower": -0.015,
+          "unit": "mm",
+          "upper": 0.015
+        }
+      }
+    ],
+    "status": "blocked"
+  },
+  "schema_version": "1.0",
+  "summary": {
+    "decision": "blocked_insufficient_identity_or_inputs",
+    "material_change_count": 2,
+    "readiness_review_required": true,
+    "reinspection_required_count": 1,
+    "review_required_count": 0,
+    "unable_to_determine_count": 7
+  }
+}

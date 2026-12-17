@@ -1,0 +1,268 @@
+{
+  "artifact_type": "revision_impact_report",
+  "baseline": {
+    "artifact_refs": [
+      "docs/examples/ks-gh-001/rev_a-intent.json",
+      "input/bf0e1362dd8ebbb9/review.json"
+    ],
+    "package_slug": "ks-gh-001",
+    "part_id": "KS-GH-001",
+    "revision": "A",
+    "source_hashes": {
+      "drawing_intent": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
+      "review_pack": "bf0e1362dd8ebbb98593ed3efe41f4f018771ce6ff123982b4a62a1ca766c42b"
+    }
+  },
+  "boundaries": {
+    "canonical_artifacts_mutated": false,
+    "evidence_superseded": false,
+    "existing_evidence_mutated": false,
+    "generated_review_artifact": true,
+    "inspection_evidence_attached": false,
+    "measured_values_generated": false,
+    "readiness_regenerated": false,
+    "release_published": false
+  },
+  "candidate": {
+    "artifact_refs": [
+      "docs/examples/ks-gh-001/rev_b-intent.json",
+      "input/26b38ccdce29ff2b/review.json"
+    ],
+    "package_slug": "ks-gh-001",
+    "part_id": "KS-GH-001",
+    "revision": "B",
+    "source_hashes": {
+      "drawing_intent": "1f5884e50f3afa4c7a7ba95de562eee83bb5a83977c8d47120eec94273e36dc7",
+      "review_pack": "26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef"
+    }
+  },
+  "changes": [
+    {
+      "affected_entity_id": "CHAR.DATUM_REF",
+      "after_value": "A|B",
+      "baseline_source_ref": "docs/examples/ks-gh-001/rev_a-intent.json",
+      "before_value": "A",
+      "candidate_source_ref": "docs/examples/ks-gh-001/rev_b-intent.json",
+      "change_id": "change_648cb64f424aaa98f3895f1a7725db6eaed184e3a689009d581438e43b8d906d",
+      "change_type": "datum_or_reference_change",
+      "determinability": "determined",
+      "rationale": "Fixture reference CHAR.DATUM_REF changed. Review the setup before any measurements.",
+      "required_action": "human_review",
+      "severity": "high",
+      "source_hashes": {
+        "baseline": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
+        "candidate": "1f5884e50f3afa4c7a7ba95de562eee83bb5a83977c8d47120eec94273e36dc7"
+      },
+      "unit": null
+    },
+    {
+      "affected_entity_id": "CHAR.BORE1_DIA",
+      "after_value": {
+        "lower": -0.015,
+        "unit": "mm",
+        "upper": 0.015
+      },
+      "baseline_source_ref": "docs/examples/ks-gh-001/rev_a-intent.json",
+      "before_value": {
+        "lower": -0.05,
+        "unit": "mm",
+        "upper": 0.05
+      },
+      "candidate_source_ref": "docs/examples/ks-gh-001/rev_b-intent.json",
+      "change_id": "change_a9ca3ade497b65d0aef5495bd878c772a47f19256ac8f233cc842b99b63695f5",
+      "change_type": "tolerance_change",
+      "determinability": "determined",
+      "rationale": "Characteristic CHAR.BORE1_DIA tolerance was tightened; previous results are not automatically applicable.",
+      "required_action": "reinspect",
+      "severity": "high",
+      "source_hashes": {
+        "baseline": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
+        "candidate": "1f5884e50f3afa4c7a7ba95de562eee83bb5a83977c8d47120eec94273e36dc7"
+      },
+      "unit": "mm"
+    },
+    {
+      "affected_entity_id": "CHAR.CENTER_DIST",
+      "after_value": 62,
+      "baseline_source_ref": "docs/examples/ks-gh-001/rev_a-intent.json",
+      "before_value": 60,
+      "candidate_source_ref": "docs/examples/ks-gh-001/rev_b-intent.json",
+      "change_id": "change_c96b6f3a2e4827569e117ffdef623ff60a5a277f01f78fc0e27461868e7a39d5",
+      "change_type": "nominal_dimension_change",
+      "determinability": "determined",
+      "rationale": "Characteristic CHAR.CENTER_DIST has an exact normalized nominal change.",
+      "required_action": "reinspect",
+      "severity": "high",
+      "source_hashes": {
+        "baseline": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
+        "candidate": "1f5884e50f3afa4c7a7ba95de562eee83bb5a83977c8d47120eec94273e36dc7"
+      },
+      "unit": "mm"
+    },
+    {
+      "affected_entity_id": "package:revision",
+      "after_value": "B",
+      "baseline_source_ref": "input/bf0e1362dd8ebbb9/review.json",
+      "before_value": "A",
+      "candidate_source_ref": "input/26b38ccdce29ff2b/review.json",
+      "change_id": "change_def614ed0f16edd869def05241a571effc13d9821c90942a29ef5f094098e003",
+      "change_type": "revision_identity_change",
+      "determinability": "determined",
+      "rationale": "The explicit package revision identifier changed.",
+      "required_action": "human_review",
+      "severity": "informational",
+      "source_hashes": {
+        "baseline": "bf0e1362dd8ebbb98593ed3efe41f4f018771ce6ff123982b4a62a1ca766c42b",
+        "candidate": "26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef"
+      },
+      "unit": null
+    }
+  ],
+  "evidence_applicability": {
+    "assessments": [
+      {
+        "applicability_status": "reinspection_required",
+        "assessment_id": "assessment_4663edcdf18eb65c41afda9dc1815b71be5ca05c6bdc7303f8e28abd876b4dbe",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "B",
+        "evidence_or_characteristic_id": "CHAR.CENTER_DIST",
+        "human_decision_required": true,
+        "rationale": "Applicability follows the explicit normalized changes linked to this stable characteristic.",
+        "reinspection_action": "Perform a later authorized reinspection and attach genuine evidence through the separate onboarding workflow.",
+        "related_change_ids": [
+          "change_c96b6f3a2e4827569e117ffdef623ff60a5a277f01f78fc0e27461868e7a39d5"
+        ],
+        "source_envelope_or_receipt_ref": null
+      },
+      {
+        "applicability_status": "review_required",
+        "assessment_id": "assessment_8c7840fd3a029335328546d930f6ae44da2d56abfea3ddc85590ced639f9fd22",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "B",
+        "evidence_or_characteristic_id": "CHAR.DATUM_REF",
+        "human_decision_required": true,
+        "rationale": "Applicability follows the explicit normalized changes linked to this stable characteristic.",
+        "reinspection_action": "Review prior inspection applicability before any later readiness action.",
+        "related_change_ids": [
+          "change_648cb64f424aaa98f3895f1a7725db6eaed184e3a689009d581438e43b8d906d"
+        ],
+        "source_envelope_or_receipt_ref": null
+      },
+      {
+        "applicability_status": "reinspection_required",
+        "assessment_id": "assessment_a2dc336f2926029eb481ccecb3a6b7d0e93984ccb602fe83a5c13b2a30e68dcb",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "B",
+        "evidence_or_characteristic_id": "CHAR.BORE1_DIA",
+        "human_decision_required": true,
+        "rationale": "Applicability follows the explicit normalized changes linked to this stable characteristic.",
+        "reinspection_action": "Perform a later authorized reinspection and attach genuine evidence through the separate onboarding workflow.",
+        "related_change_ids": [
+          "change_a9ca3ade497b65d0aef5495bd878c772a47f19256ac8f233cc842b99b63695f5"
+        ],
+        "source_envelope_or_receipt_ref": null
+      },
+      {
+        "applicability_status": "unaffected",
+        "assessment_id": "assessment_b2358dcf22d4ae8309ad84cc86019829d084a3974ba9005dd4d0c2cb9f362873",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": "A",
+        "candidate_package_revision": "B",
+        "evidence_or_characteristic_id": "CHAR.HOUSING_WIDTH",
+        "human_decision_required": false,
+        "rationale": "No normalized engineering change is linked to this stable characteristic.",
+        "reinspection_action": null,
+        "related_change_ids": [],
+        "source_envelope_or_receipt_ref": null
+      }
+    ],
+    "authoritative_evidence_state_changed": false
+  },
+  "generated_at": "2026-12-17T05:59:19.716Z",
+  "reinspection_plan": {
+    "human_authorization_required": true,
+    "items": [
+      {
+        "affected_entity_id": "CHAR.CENTER_DIST",
+        "attachment_authorization_required": true,
+        "candidate_revision": "B",
+        "execution_status": "not_started",
+        "human_reviewer_required": true,
+        "nominal_value": 62,
+        "package_slug": "ks-gh-001",
+        "plan_item_id": "plan_a32776b02e48a6ff89047667c8c5a99971428e620520623abf44c67be485508c",
+        "readiness_regeneration_required_later": true,
+        "reason": "One or more determined engineering changes require future reinspection; this item is not completed evidence.",
+        "recommended_inspection_scope": "Reinspect stable characteristic or feature CHAR.CENTER_DIST for the candidate revision.",
+        "related_change_ids": [
+          "change_c96b6f3a2e4827569e117ffdef623ff60a5a277f01f78fc0e27461868e7a39d5"
+        ],
+        "required_evidence_fields": [
+          "characteristic_id",
+          "measured_value",
+          "result",
+          "source_document_sha256",
+          "unit"
+        ],
+        "source_artifact_refs": [
+          "docs/examples/ks-gh-001/rev_a-intent.json",
+          "docs/examples/ks-gh-001/rev_b-intent.json"
+        ],
+        "specification_ref": "KS-GH-001:CENTER_DIST",
+        "suggested_method": "CMM",
+        "tolerance": {
+          "lower": -0.015,
+          "unit": "mm",
+          "upper": 0.015
+        }
+      },
+      {
+        "affected_entity_id": "CHAR.BORE1_DIA",
+        "attachment_authorization_required": true,
+        "candidate_revision": "B",
+        "execution_status": "not_started",
+        "human_reviewer_required": true,
+        "nominal_value": 60,
+        "package_slug": "ks-gh-001",
+        "plan_item_id": "plan_e93bdc1122c7bb15581603578aa69c084595e34040032e3f6b90721198e6719f",
+        "readiness_regeneration_required_later": true,
+        "reason": "One or more determined engineering changes require future reinspection; this item is not completed evidence.",
+        "recommended_inspection_scope": "Reinspect stable characteristic or feature CHAR.BORE1_DIA for the candidate revision.",
+        "related_change_ids": [
+          "change_a9ca3ade497b65d0aef5495bd878c772a47f19256ac8f233cc842b99b63695f5"
+        ],
+        "required_evidence_fields": [
+          "characteristic_id",
+          "measured_value",
+          "result",
+          "source_document_sha256",
+          "unit"
+        ],
+        "source_artifact_refs": [
+          "docs/examples/ks-gh-001/rev_a-intent.json",
+          "docs/examples/ks-gh-001/rev_b-intent.json"
+        ],
+        "specification_ref": "KS-GH-001:BORE1_DIA",
+        "suggested_method": "CMM",
+        "tolerance": {
+          "lower": -0.015,
+          "unit": "mm",
+          "upper": 0.015
+        }
+      }
+    ],
+    "status": "planned"
+  },
+  "schema_version": "1.0",
+  "summary": {
+    "decision": "reinspection_required",
+    "material_change_count": 3,
+    "readiness_review_required": true,
+    "reinspection_required_count": 2,
+    "review_required_count": 3,
+    "unable_to_determine_count": 0
+  }
+}

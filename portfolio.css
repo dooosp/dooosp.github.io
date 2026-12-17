@@ -255,7 +255,7 @@ h1 em{color:var(--mint)}
 .b2b-plate td b{font-size:.94em;padding:.39em .49em;border-radius:.27em;color:#006554;background:#e3f6ef}
 .state-1 td b{background:#ffe8bf;color:#80500b}
 .state-2 td b{background:#fce4df;color:#a5392e}
-.b2b-plate tr[aria-current] th{box-shadow:inset .24em 0 #02947f}
+.b2b-plate tr[aria-current=true] th{box-shadow:inset .24em 0 #02947f}
 .decision{position:absolute;bottom:4.3em;left:4.3%;right:4.3%;background:var(--navy);padding:2.9em 3.65em;border-radius:1.15em}
 .mobile-next{display:none}
 .decision .json{font-size:2.83em;line-height:1.55}
@@ -600,4 +600,96 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
+}
+
+/* KS-GH-001 · each view and its annotations retain a consistent scale. */
+.alt-view{padding:1.5%;mix-blend-mode:normal;filter:none;background:white;border-radius:12px}
+.art-id{background:#0d2434ba;padding:.4em .6em;border-radius:3px}
+.thumb-cad img{height:178%;top:-33%;left:3%;width:65%;object-fit:contain}
+.thumb-vision img{object-position:50% 51%}
+.gear-plate{background-color:#dfeceb;background-image:linear-gradient(#58908e13 1px,transparent 1px),linear-gradient(90deg,#58908e13 1px,transparent 1px);background-size:4.25em 4.25em}
+.gear-plate>[data-case]{position:absolute;inset:0}
+.gear-title,.case-bar,.extra-links{display:flex;align-items:center;justify-content:space-between}
+.gear-title{position:absolute;top:3.5%;left:4.2%;right:4.2%;font:500 2.17em var(--mono);letter-spacing:.015em;color:#244b51}
+.gear-title span{font-family:var(--body);font-weight:640;letter-spacing:0}
+.cad-pair{position:absolute;top:10.3%;width:92%;height:40%;left:4%;display:grid;grid-template-columns:1.052fr 1fr;gap:1.66%;align-items:stretch}
+.cad-pair a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;border-radius:.6em;background:white;box-shadow:0 .3em .85em #203c4719}
+.cad-pair img{width:100%;height:100%;object-fit:contain}
+.gear-log{position:absolute;left:4%;width:92%;height:43.3%;bottom:3.8%;border-radius:1em;color:white;background:var(--navy);padding:1.85em 3em;box-shadow:0 .65em 1em #19333f18}
+.case-bar{font-size:2.16em;font-weight:620;color:var(--mint);letter-spacing:.005em}
+.case-bar strong{font-family:var(--mono);font-weight:500}
+.gear-log table{margin-top:1.05em;width:100%;text-align:left;border-spacing:0;border-collapse:collapse}
+.gear-log th,.gear-log td{height:1.72em;border-top:1px solid #3e5865;font-size:2.34em;font-weight:540;padding:0;line-height:1.18}
+.gear-log thead th{color:#bed2d7;font-size:2.02em;height:1.95em}
+.gear-log th:first-child{width:31%}
+.gear-log td:last-child,.gear-log th:last-child{text-align:right}
+.gear-log td:not(:last-child){font:500 2.17em var(--mono)}
+.gear-log .reinspection_required{color:var(--mint)}
+.gear-log .review_required,.blocked .case-bar,.stop{color:#ffcf94}
+.gear-log .unaffected{color:#cedee0}
+.csv-line.mono{font-size:2em;letter-spacing:0;color:#bed4dd;border-top:1px solid #3e5865;padding-top:.54em}
+.gear-log h4,.stop.mono{display:block;font-size:3em;margin:1.1em 0 .85em}
+.stop.mono{font-size:2.78em;letter-spacing:-.035em}
+.gear-log.blocked .json{font-size:2.37em}
+.gear-log.blocked p{font-size:2.06em;margin-top:.94em;color:#d5e6e6}
+.extra-links{gap:10px 17px;justify-content:flex-start;flex-wrap:wrap;margin-top:17px}
+.extra-links a{font-size:14px}
+.scope-note{font-size:14px;margin-top:14px;color:#66512d}
+.scope-note a{font-weight:660;text-decoration:underline;text-underline-offset:.2em}
+.gear-vision .photo-row{position:absolute;top:12.8%;left:4.25%;width:91.5%;height:52%;display:flex;justify-content:space-between;gap:1.6em}
+.gear-vision figure{flex:1;min-width:0;background:#1e4050;border:1px solid #476571;overflow:hidden;border-radius:1em}
+.image-cell{height:84.6%;overflow:hidden;position:relative}
+.image-cell img{width:100%;height:100%;object-fit:cover;object-position:51% 50%}
+.gear-vision figcaption{font-size:2.15em;padding:.68em 1em;color:#deefed}
+.crosshair{position:absolute;left:16.3%;top:29%;width:19%;height:41%;border:2px solid #fc943f;border-radius:.42em;box-shadow:0 0 0 1px #8e3c2487}
+.gear-vision .record-dock{padding:2em 2.7em}
+.gear-vision .record-dock .json{font-size:2.34em}
+.rfq-note{position:absolute;top:11.8%;left:4.3%;color:#365460;font-size:2.18em;font-weight:630}
+.rfq table{top:14em}
+.rfq table td,.rfq table th{padding:0 .48em;height:3.79em;font-size:2.12em}
+.rfq table thead th{height:3em}
+.rfq .decision .json{font-size:2.47em}
+.rfq .decision .shot .cap{font-size:2.1em}
+@media screen{
+  @container (width < 530px){
+    .gear-plate{aspect-ratio:100/93}
+    .gear-title{font-size:2.97em}
+    .cad-pair{height:33%;top:10%}
+    .gear-log{height:50%}
+    .gear-log th,.gear-log td{font-size:3.18em}
+    .gear-log thead th,.gear-log td:not(:last-child){font-size:2.98em}
+    .case-bar{font-size:2.97em}
+    .csv-line.mono{font-size:2.7em}
+    .gear-log h4{font-size:3.8em}
+    .stop.mono{font-size:3.28em;line-height:1.2}
+    .gear-log.blocked .json{font-size:2.93em;letter-spacing:-.04em}
+    .gear-log.blocked p{font-size:2.95em;margin-top:.76em}
+    .gear-vision .photo-row{height:45%}
+    .gear-vision figcaption{font-size:3em;padding:.33em .58em}
+    .gear-vision .record-dock{padding:1.75em}
+    .gear-vision .record-dock .json{font-size:2.94em;letter-spacing:-.041em}
+    .crosshair{border-width:1.4px}
+    .rfq .rfq-note{font-size:3.06em;top:10.5%}
+    .b2b-plate.rfq table{top:18em}
+    .rfq table tr td,.rfq table tr th{white-space:normal;padding:0 .36em;font-size:2.92em;height:4.72em}
+    .rfq table tr th:first-child{padding-left:.63em}
+    .rfq table tr th:last-child,.rfq table tr td:last-child{display:table-cell}
+    .rfq table td:last-child{width:33%}
+    .rfq table tr td b{display:inline-block;word-break:break-word;font-size:.91em;line-height:1.2}
+    .rfq table tr td:nth-child(2),.rfq table tr td:nth-child(3){width:15%;text-align:center}
+    .rfq .decision .json.mono{font-size:3.1em;letter-spacing:-.036em}
+    .rfq .decision .shot .cap{font-size:2.94em;gap:.5em;letter-spacing:-.025em;flex-wrap:wrap}
+    .rfq .decision{bottom:3.65em}
+  }
+}
+
+@media screen{
+  @container (width < 530px){
+    .b2b-plate.rfq{aspect-ratio:100/122}
+    .rfq .rfq-note{top:9.1%}
+    .rfq .decision{top:76em;bottom:3.8em}
+    .rfq table tr td b{font-size:.88em;word-break:normal;overflow-wrap:anywhere}
+    .rfq table tr td,.rfq table tr th{height:4.59em}
+    .gear-vision .record-dock .json{line-height:1.5}
+  }
 }

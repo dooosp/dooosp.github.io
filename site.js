@@ -28,15 +28,10 @@ toggleGroup('[data-view]', i => {
 // Each control selects a captured state of the corresponding project.
 const controls = {
   cad(i) {
-    one('.label-delta').textContent = i
-      ? text('별도 시험 부품','Separate test fixture')+' / FIXTURE-BRACKET · REV B'
-      : text('별도 시험 부품 / 변경 없음','Separate test fixture / Unchanged')
-    one('.sheet-box').hidden = !i
-    one('.empty-csv').hidden = !!i
+    all('[data-case]').forEach((panel,index)=>panel.hidden=index!==i)
   },
   vision(i) {
-    one('.vision-screen').hidden=!!i
-    one('.vision-pair').hidden=!i
+    all('[data-panel]').forEach((panel,index)=>panel.hidden=i===0?index===2:index===0)
   },
   wonhwa(i) {
     one('.stills').hidden=!!i
@@ -81,19 +76,22 @@ field.addEventListener('input',()=>{
 })
 
 const modal=one('dialog'), video=one('video',modal)
-const titles={CAD:'FreeCAD Automation + Vision Studio',B2B:'B2B Lead Agent',WONHWA:'WONHWA STUDIO'}
+const titles={CAD:'KS-GH-001 · FreeCAD Automation',B2B:text('B2B Lead Agent · 전압 검토','B2B Lead Agent · Voltage check'),WONHWA:'WONHWA STUDIO'}
 all('[data-movie]').forEach(btn=>btn.addEventListener('click',()=>{
   const key=btn.dataset.movie
   one('#film-title').textContent=titles[key]
   video.poster=key+'.webp'
   video.src=key+'_30s.mp4'
-  const track=document.createElement('track')
-  track.src=key+'.vtt'
-  track.kind='subtitles'
-  track.srclang='en'
-  track.label='English'
-  track.default=en
-  video.replaceChildren(track)
+  video.replaceChildren()
+  for(const locale of key==='CAD'?['ko','en']:['en']){
+    const track=document.createElement('track')
+    track.src=key+(locale==='ko'?'.ko':'')+'.vtt'
+    track.kind='subtitles'
+    track.srclang=locale
+    track.label=locale==='ko'?'한국어':'English'
+    track.default=locale===(en?'en':'ko')
+    video.append(track)
+  }
   modal.showModal()
   video.play().catch(()=>{}) // Playback remains available via native controls.
 }))
