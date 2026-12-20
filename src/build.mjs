@@ -1,10 +1,8 @@
 import {images} from './engineering.mjs'
-import './rfq.mjs'
 import {readFileSync as read, writeFileSync as write} from 'node:fs'
-import {cases, profile, github, linkedin, email, home, malmo} from './content.mjs'
+import {benchmarkCopy, cases, profile, github, linkedin, email, home, malmo} from './content.mjs'
 
 const load = path=>JSON.parse(read('evidence/'+path,'utf8'))
-const revs = load('rfq-results.json').revisions
 const qa = load('wonhwa-excerpt.json')
 const icons={
   mark:'M12 1 22 6.5 12 12 2 6.5ZM2 6.5V17.5L12 23V12M12 23 22 17.5V6.5M7 9.5v5L12 17.5l5-3v-5',
@@ -29,7 +27,6 @@ const icons={
 const icon=(name,cls='')=>`<svg class="ic ${cls}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`
 const n=i=>String(i).padStart(2,'0')
 const ext=(url,label,cls='')=>`<a class="${cls}" href="${url}" target="_blank" rel="noopener">${label} ${icon('outbound')}</a>`
-const star=`<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.7l3.1 6.55L22.5 9.4l-5.3 5.12 1.3 7.34L12 18.4l-6.5 3.46 1.3-7.34L1.5 9.4l7.4-1.15Z"/></svg>`
 const cadArt=`<div class="model">
 <svg viewBox="0 0 1000 800" class="guides" aria-hidden="true"><defs>
 <radialGradient id="falloff"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
@@ -54,18 +51,20 @@ const name=t('장태호','Tae Ho Jang')
 const brand=`<a class="brand" href="#top">${icon('mark')}${name}<span>${t('Tae Ho Jang','장태호')}</span></a>`
 const jump=t('프로젝트','Projects'),about=t('소개','About'),contact=t('연락처','Contact')
 const top=(line)=>`<div class="folio print">${brand}<span>${line}</span></div>`
-const bot=(i,fn='')=>`<footer class="folio base print"><div>${fn||ext(home,'dooosp.github.io')}</div><span>${n(i)} <i>/</i> 08</span></footer>`
+const bot=(i,fn='')=>`<footer class="folio base print"><div>${fn||ext(home,'dooosp.github.io')}</div><span>${n(i)} <i>/</i> 07</span></footer>`
 const nav=`<header class="screen"><nav class="wrap" aria-label="${t('주 메뉴','Main menu')}">${brand}
 <div class="nav-items"><a href="#work">${jump}</a><a href="#about">${about}</a><a href="#contact">${contact}</a></div>
+<details class="menu-small"><summary aria-label="${t('메뉴','Menu')}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></summary>
+<div><a href="#work">${jump}</a>${cases.map(p=>`<a href="#${p.key}">${p.short}</a>`).join('')}<a href="#benchmark">MVTec AD</a><a href="#about">${about}</a><a href="#contact">${contact}</a></div></details>
 <a class="switch" href="${t('en.html','index.html')}" lang="${t('en','ko')}" hreflang="${t('en','ko')}">${t('EN','한국어')}</a>
 <a class="btn mint get-pdf" href="${pdf}" download>PDF ${icon('pdf')}</a></nav></header>`
 const cover=`<section class="cover dark page" id="top"><div class="wrap">
 ${top('Engineering portfolio &nbsp; / &nbsp; 2026')}
 <div class="hero">
 <div class="pitch">
-<div class="eyebrow"><span class="signal"></span>${t('기계공학 · AI 제품 개발','Mechanical engineering &nbsp; / &nbsp; AI development')}</div>
-<h1>AI Builder &amp; <br><em>CAD Automation</em></h1>
-<p>${t('AI로 실무 도구와 웹서비스를 만들고, 사용자가 판단의 근거를 직접 확인할 수 있게 합니다. 기어 하우징의 설계 변경부터 재검사 항목과 사진 속 흠집까지 한 부품으로 추적했습니다.', 'I use AI to build tools and web apps that show the evidence behind a decision. Follow one gear housing from a design change to a reinspection checklist and a marked image.')}</p>
+<div class="eyebrow"><span class="signal"></span>${t('기계공학 · 제조 소프트웨어','Mechanical engineering &nbsp; / &nbsp; Manufacturing software')}</div>
+<h1>CAD Automation<br><em>&amp; Machine Vision</em></h1>
+<p>${t('설계가 바뀌면 어떤 치수를 다시 재야 할까요? 사진은 언제 사람이 직접 확인해야 할까요? 두 질문에 답하기 위해 설계 파일과 검사 영상을 분석하는 도구를 만들었습니다.', 'Which dimensions need rechecking after a design change? When should a person review a photograph? I built tools to answer both questions from CAD geometry and inspection images.')}</p>
 <div class="actions screen"><a class="btn mint" href="#work">${t('프로젝트 살펴보기','Explore projects')} ${icon('down')}</a>
 <button class="btn outline" data-movie="CAD">${icon('play')} ${t('30초 시연','30s demo')}</button></div>
 </div>
@@ -82,11 +81,9 @@ ${bot(1,ext(home,'dooosp.github.io')+ext(github,'github.com/dooosp')+ext(linkedi
 const availability=t('2027년 1월 정규직 합류 가능','Available full-time from January 2027')
 const city=t('서울 · 경기 · 인천','Seoul · Gyeonggi · Incheon')
 const bentoMedia=[
-  `<div class="thumb thumb-cad"><img src="assets/aa-B.svg" alt=""><div class="chip">${star} 7 &nbsp; GitHub</div></div>`,
+  `<div class="thumb thumb-cad"><img src="assets/aa-B.svg" alt=""><div class="chip">14 / 17 &nbsp; STEP</div></div>`,
   `<div class="thumb thumb-vision"><img src="assets/gear-inspection.jpg" alt=""></div>`,
   `<div class="thumb thumb-video"><img src="late.webp" alt=""><span class="mono">+0.25 s</span></div>`,
-  `<div class="thumb thumb-malmo"><img src="assets/malmo-${lang}.webp" alt=""></div>`,
-  `<div class="thumb thumb-b2b">${revs.map(r=>`<div><span class="mono">${r.id}</span><b>${r.result}</b></div>`).join('')}</div>`
 ]
 const overview=`<section class="page overview" id="work"><div class="wrap">
 ${top('Selected work &nbsp; / &nbsp; 2026')}
@@ -107,7 +104,7 @@ const cap=(a,b)=>`<div class="cap"><span>${a}</span><span>${b}</span></div>`
 const badge=(s)=>`<span class="badge">${s}</span>`
 const wins=(a,b)=>`<div class="win"><strong>${a}</strong><span>${b}</span></div>`
 const fileLink = (p)=>p.file?ext(p.file,L(p.fileLabel),'text-link'):''
-const source = p=>ext(p.url,p.key==='malmo'?t('말모 열기','Try MALMO'):p.key==='wonhwa'?t('영상 비교','Compare clips'):t('코드 보기','Source code'),'text-link')
+const source = p=>ext(p.url,t('코드 보기','Source code'),'text-link')
 const compareButton=(type,index,label,active=0)=>`<button type="button" data-${type}="${index}" aria-pressed="${index===active}">${label}</button>`
 const won=qa['report.json'], normal=won.normal.contacts.tile_B.first,late=won.fault.contacts.tile_B.first
 const figures={
@@ -122,37 +119,20 @@ ${cap(t('기와 B &nbsp;/&nbsp; 73프레임에서 비교','TILE B &nbsp;/&nbsp; 
 <div class="elapsed mono"><div></div><span>+6 frames &nbsp;/&nbsp; 0.25 s</span><div></div></div></div>
 <div class="numbers">${wins(normal+' → '+late,t('기와 B 착지 프레임','Tile B landing frame'))}${wins(qa['decode.json'].decoded+' MP4',t('전체 재생 검사','Decoded to the end'))}${wins(qa['restore.json'].checked.toLocaleString('en-US'),t('복원 파일 해시 대조','Restored files verified'))}</div>
 </div>`,
-malmo:`<div class="visual app-plate">
-${cap('taeho-malmo.netlify.app',badge('● &nbsp; LIVE'))}
-<div class="desktop"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/malmo-${lang}.webp" alt="${t('배포된 말모 홈 화면','Live MALMO home page')}"></div>
-<div class="mobile"><img src="assets/hint.webp" alt="${t('영어 도움을 본 1급 문제의 자력 정답 수 0/6','Level 1 answer with a hint, 0/6 unaided')}" data-hint-img></div>
-<div class="course">${wins('42',t('핵심 단원','Core units'))}${wins('TOPIK 1–6',t('한국어 급수','Levels covered'))}<div class="stack-label">Next.js</div></div>
-<div class="hint-legend">${icon('bulb')}<span data-hint-text>${t('힌트를 본 정답 · 자력 0/6','With hint · 0/6 unaided')}</span></div>
-</div>`,
 }
 const figureControls={
   cad:[t('설계 비교','Scenario'),[t('Rev A 기준','Rev A'),t('Rev B 변경','Rev B · ECN'),t('리비전 미증가 차단','Blocked edit')],1],
   vision:[t('검사 이미지','Inspection'),[t('기준과 비교','Compare'),t('차이 마스크','Mask')]],
   wonhwa:[t('73프레임','Frame 73'),[t('나란히 보기','Side by side'),t('밀어서 비교','Slider')]],
-  malmo:[t('같은 정답','Same answer'),[t('힌트 사용','With hint'),t('혼자 풀기','No hint')]],
-  b2b:[t('문서 선택','Revision'),['R1 · 22.9 kV',t('R2 · 누락','R2 · Missing'),'R3 · 33 kV'],1]
 }
 function interactive(p){
  const [label,options,defaultIndex=0]=figureControls[p.key]
  const docs={
-   cad:[['evidence/gear/KS-GH-001-B.pdf',t('Rev B 도면','Rev B drawing')],['evidence/gear/KS-GH-001.step','STEP'],['evidence/revision-impact-ks-gh-001.json','ECN JSON'],['evidence/untracked.json',t('차단 JSON','Block JSON')],['evidence/commands.log',t('실행 로그','CLI log')],['evidence/gear/ks-gh-001.zip',t('재현 자료 ZIP','Reproduction ZIP')]],
-   vision:[['evidence/gear/result.json',t('분석 JSON','Result JSON')],['evidence/gear/verification.json','SHA-256']],
-   b2b:[['evidence/rfq.txt',t('가상 견적요청서 원문','Fictional RFQ')],['src/rfq.mjs',t('비교 규칙','Rules')]]
+   cad:[['evidence/external-step.json',t('외부 STEP 17개','17 STEP models')],['evidence/gear/KS-GH-001-B.pdf',t('Rev B 도면','Rev B drawing')],['evidence/gear/KS-GH-001.step','STEP'],['evidence/direct-ab.json','STEP Δ'],['evidence/direct-ab-impact.json',t('형상 영향','STEP impact')],['evidence/revision-impact-ks-gh-001.json','ECN JSON'],['evidence/untracked.json',t('차단 JSON','Block JSON')],['evidence/commands.log',t('실행 로그','CLI log')],['evidence/gear/ks-gh-001.zip',t('재현 자료 ZIP','Reproduction ZIP')]],
+   vision:[['#benchmark',t('실데이터 평가','Benchmark')],['evidence/gear/result.json',t('분석 JSON','Result JSON')],['evidence/gear/verification.json','SHA-256']],
  }
- const links=docs[p.key]?`<div class="extra-links screen">${docs[p.key].map(([url,label])=>ext(url,label,'text-link')).join('')}</div>`:''
- const demo = p.key!=='malmo'?'':`<details class="practice screen"><summary>${t('한국어 한 문장 써 보기','Try writing a sentence')} ${icon('plus')}</summary>
- <form><label for="practice">${t('오늘 한 일을 한 문장으로 적어 보세요.','Write one sentence in Korean about your day.')}</label>
- <input id="practice" type="text" maxlength="180" placeholder="오늘은 …" autocomplete="off">
- <button class="btn" type="button" data-tip>${t('예문 보기','Show example')}</button>
- <button class="btn" type="submit">${t('작성 마치기','Finish')}</button>
- <p class="example" hidden>오늘은 도서관에 갔어요.</p><output aria-live="polite"></output>
- <small>${t('체험용 문장입니다. 입력은 저장하거나 전송하지 않습니다.','Practice only. Your sentence stays on this page and is never saved.')}</small></form></details>`
- return `<div class="screen controls" role="group" aria-label="${label}"><b>${label}</b><div>${options.map((s,i)=>compareButton('option',i,s,defaultIndex)).join('')}</div></div>${p.key==="cad"?`<p class="scope-note screen">${t("제조성 검토 · 드레인홀 가장자리 여유 5 mm / 기준 10 mm","Drain edge clearance · 5 mm / 10 mm required by DFM rule")} <a href="evidence/dfm.log" rel="noopener" target="_blank">DFM-02 ↗</a></p>`:""}${links}${demo}`
+ const links=docs[p.key]?`<div class="extra-links screen">${docs[p.key].map(([url,label])=>url.startsWith('#')?`<a class="text-link" href="${url}">${label} ↓</a>`:ext(url,label,'text-link')).join('')}</div>`:''
+ return `<div class="screen controls" role="group" aria-label="${label}"><b>${label}</b><div>${options.map((s,i)=>compareButton('option',i,s,defaultIndex)).join('')}</div></div>${p.key==="cad"?`<p class="scope-note screen">${t("제조성 검토 · 드레인홀 가장자리 여유 5 mm / 기준 10 mm","Drain edge clearance · 5 mm / 10 mm required by DFM rule")} <a href="evidence/dfm.log" rel="noopener" target="_blank">DFM-02 ↗</a></p>`:""}${links}`
 }
 function pipeline(p){
  const labels=L(p.flow)
@@ -169,13 +149,39 @@ function project(p,i){
  <dl class="roles"><div><dt>${t('직접 설계','My role')}</dt><dd>${L(p.own)}</dd></div>
  <div><dt>${t('AI 활용','AI support')}</dt><dd>${L(p.ai)}</dd></div></dl>
  <div class="validation"><h4>${icon('check')}${t('검증 결과','What I verified')}</h4><p>${L(p.proof)}</p></div>
- <div class="sources screen">${p.key==='wonhwa'?'':source(p)} ${fileLink(p)} ${p.movie?`<button data-movie="${p.movie}" class="text-link">${icon('play')} ${p.key==='b2b'?t('전압 시연 30초','Voltage demo · 30s'):t('30초 시연','30s demo')}</button>`:''}</div>
+ <div class="sources screen">${p.key==='wonhwa'?'':source(p)} ${fileLink(p)} ${p.movie?`<button data-movie="${p.movie}" class="text-link">${icon('play')} ${t('30초 시연','30s demo')}</button>`:''}</div>
  </div>
  <div class="illustration"><div class="canvas">${figures[p.key]}</div>${interactive(p)}</div></div>
- ${bot(i+3,ext(p.url,linkText)+`<span class="stack mono">${p.stack}</span>`)}
+ ${bot(i===2?6:i+3,ext(p.url,linkText)+`<span class="stack mono">${p.stack}</span>`)}
  </div></section>`
 }
 
+const study=load('vision-benchmark.json')
+const metric=x=>x===null?'—':x.toFixed(3)
+const toPct=x=>(100*x).toFixed(1)+'%'
+const studyRows=study.categories.map((row,i)=>{
+  const auto=row.n-row.v2.review
+  return `<article class="sample">
+    <div class="sample-head"><h3>${L(benchmarkCopy.rows)[i]}</h3><span class="mono">n = ${row.n}</span></div>
+    <div class="coverage"><b>${auto}</b><span>${t('자동 판정','automatic')} · ${row.v2.review}${t('장 검토',' for review')}</span></div>
+    <div class="rail" aria-hidden="true"><i style="width:${100*auto/row.n}%"></i></div>
+    <table><thead><tr><th scope="col">${t('평가 항목','Metric')}</th><th scope="col">v1</th><th scope="col">v2</th></tr></thead>
+    <tbody>${[[t('점수 산출','Images scored'),'scored',String],['Image AUROC','image_auroc',metric],['Pixel F1','pixel_f1',metric],[t('검토율','Review rate'),'review',x=>toPct(x/row.n)]].map(([name,key,fmt])=>
+      `<tr><th scope="row">${name}</th><td>${fmt(row.v1[key])}</td><td>${fmt(row.v2[key])}</td></tr>`).join('')}</tbody></table></article>`
+}).join('')
+const costs=Object.entries(study.costs).map(([v,x])=>
+  `<tr><th scope="row">${v}</th>${['10','100'].map(k=>`<td>${x[k].fn} / ${x[k].fp}</td><td>${x[k].automatic_cost_per_request.toFixed(3)}</td>`).join('')}</tr>`).join('')
+const studyPage=`<section id="benchmark" class="page study"><div class="wrap">${top('02 &nbsp;/&nbsp; Manufacturing Vision Studio')}
+<div class="study-head"><div class="eyebrow">MVTec AD &nbsp; / &nbsp; ${t('실데이터 평가','Benchmark')} &nbsp; · &nbsp; v2</div>
+<h2>${L(benchmarkCopy.title)}</h2><p>${L(benchmarkCopy.lead)}</p></div>
+<div class="samples">${studyRows}</div>
+<div class="study-end">
+<div><h3>${t('321장에 검토가 필요했던 이유','Why 321 images needed review')}</h3><p>${L(benchmarkCopy.limit)}</p></div>
+<div class="costs"><table><thead><tr><th>${t('모델','Model')}</th>${['10','100'].map(n=>`<th>${n}× FN / FP</th><th>${t('비용','Cost')}</th>`).join('')}</tr></thead><tbody>${costs}</tbody></table><p>${L(benchmarkCopy.cost)}</p></div></div>
+<div class="credit">${ext('https://www.mvtec.com/research-teaching/datasets/mvtec-ad','MVTec AD')} · © 2019 MVTec Software GmbH · ${ext('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}
+${ext('evidence/vision-benchmark.json',t('집계 JSON','Aggregate JSON'),'text-link screen')}</div>
+${bot(5,ext(home+'#benchmark','dooosp.github.io/#benchmark')+`<span class="stack mono">Bergmann et al. &nbsp; / &nbsp; CVPR 2019</span>`)}
+</div></section>`
 
 const close=`<section class="page dark about" id="about"><div class="wrap">${top('Background &nbsp; / &nbsp; Contact')}
 <div class="bio-grid"><div><div class="eyebrow screen">Background</div><h2>${t('경험과 개발 방식','Experience & approach')}</h2>
@@ -185,12 +191,12 @@ const close=`<section class="page dark about" id="about"><div class="wrap">${top
 <a class="mail" href="mailto:${email}">${email} ${icon('outbound')}</a>
 <div class="contact-bottom"><div>${ext(home,'dooosp.github.io') }${ext(github,'github.com/dooosp') }${ext(linkedin,'linkedin.com/in/taeho-jang')}</div>
 <a class="qr" href="${home}"><img src="assets/portfolio-qr.svg" alt="${t('포트폴리오 웹사이트 QR 코드','Portfolio website QR code')}"></a></div>
-<div class="pdfs screen"><a href="TaeHo_Portfolio_KO.pdf" download>한국어 PDF ${icon('pdf')}</a><a href="TaeHo_Portfolio_EN.pdf" download>English PDF ${icon('pdf')}</a></div>
-</div></div>${bot(8,`<span>AI Builder &amp; CAD Automation</span>`)}
+<div class="side-links screen">${t('기타 프로젝트','Other side projects')} &nbsp; <a id="b2b" href="${github}/b2b-lead-agent">B2B Lead Agent</a> · <a id="malmo" href="${malmo}">MALMO</a></div><div class="pdfs screen"><a href="TaeHo_Portfolio_KO.pdf" download>한국어 PDF ${icon('pdf')}</a><a href="TaeHo_Portfolio_EN.pdf" download>English PDF ${icon('pdf')}</a></div>
+</div></div>${bot(7,`<span>CAD Automation &amp; Machine Vision</span>`)}
 <div class="end screen"><span>© 2026 Tae Ho Jang</span><a href="#top">${t('처음으로','Back to top')} ${icon('down')}</a></div>
 </div></section>`
-const title=name+' · AI Builder & CAD Automation'
-const description=t('장태호의 기술 포트폴리오. 설계 변경과 재검사, 이미지 검사, 영상 품질 관리, 한국어 학습, 기술영업 사례를 직접 확인하세요.', 'Tae Ho Jang’s engineering portfolio. Explore CAD revision checks, inspection evidence, video QA, a live Korean learning app and technical sales tools.')
+const title=name+' · CAD Automation & Machine Vision'
+const description=t('장태호의 기계공학 포트폴리오. 외부 STEP 17개와 검사 영상 353장으로 설계 변경과 자동 판정의 한계를 검증했습니다.', 'Tae Ho Jang’s engineering portfolio. CAD revision checks on 17 external STEP models, visual inspection on 353 images and a film timing test.')
 write(en?'en.html':'index.html',`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}">
@@ -204,7 +210,7 @@ ${en?'':'<link rel="preload" href="fonts/kr-500.woff2" as="font" crossorigin>'}
 <script>if(new URLSearchParams(location.search).get("lang")==="${en?'ko':'en'}")location.replace("${en?'index.html':'en.html'}"+location.hash)</script>
 <link rel="stylesheet" href="portfolio.css"><script defer src="site.js"></script></head>
 <body><a class="skip screen" href="#work">${t('프로젝트로 건너뛰기','Skip to projects')}</a>${nav}
-<main>${cover}${overview}${cases.map(project).join('\n')}${close}</main>
+<main>${cover}${overview}${project(cases[0],0)}${project(cases[1],1)}${studyPage}${project(cases[2],2)}${close}</main>
 <dialog class="screen" aria-labelledby="film-title"><div><h2 id="film-title"></h2><button aria-label="${t('닫기','Close')}" data-close>${icon('x')}</button></div>
 <video controls playsinline preload="none"></video></dialog>
 </body></html>

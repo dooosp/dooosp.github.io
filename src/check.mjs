@@ -7,8 +7,14 @@ const json=name=>JSON.parse(read('evidence/'+name+'.json'))
 for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
   const html=read(file)
   assert(html.includes('lang="'+lang+'"'))
-  assert.equal(html.match(/class="[^"]*\bpage\b[^"]*"/g).length,8)
-  assert.equal(html.match(/class="flow"/g).length,5)
+  assert.equal(html.match(/class="[^"]*\bpage\b[^"]*"/g).length,7)
+  assert.equal(html.match(/class="flow"/g).length,3)
+  const projects=[...html.matchAll(/<section class="page project" id="([^"]+)"/g)].map(m=>m[1])
+  assert.deepEqual(projects,['cad','vision','wonhwa'])
+  assert.deepEqual([...html.matchAll(/<section [^>]*id="([^"]+)"/g)].map(m=>m[1]),
+    ['top','work','cad','vision','benchmark','wonhwa','about'])
+  for(const id of ['malmo','b2b'])assert(html.includes('<a id="'+id+'" href="'))
+  for(const value of ['14 / 17','98.81%','87.78%','542','321','353','0.25 s'])assert(html.includes(value),value)
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(new Set(ids).size,ids.length)
   for(const url of [github,linkedin,home,malmo,'mailto:'+email,...cases.map(c=>c.url)])
@@ -21,6 +27,8 @@ for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
     for(const suffix of ['.vtt','.webp','_30s.mp4'])assert(existsSync(movie+suffix))
   }
   const pdf=readFileSync('TaeHo_Portfolio_'+lang.toUpperCase()+'.pdf')
+  assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,7)
+  assert(!pdf.includes('localhost')&&!pdf.includes('127.0.0.1'))
   assert.equal(pdf.subarray(0,5).toString(),'%PDF-')
 }
 for(const [,font] of read('portfolio.css').matchAll(/url\((fonts\/[^)]+)\)/g))assert(existsSync(font),font)
@@ -67,7 +75,7 @@ const [numerator,denominator]=shot.normal.media.fps.split('/').map(Number)
 assert.equal(numerator/denominator,24)
 assert.equal((shot.fault.contacts.tile_B.first-shot.normal.contacts.tile_B.first)*denominator/numerator,0.25)
 assert.deepEqual(json('demo-excerpt').revisions.map(r=>r.fit.result),['FIT','INSUFFICIENT_EVIDENCE','NOT_FIT'])
-console.log('Verified local files, links, section IDs and project evidence in both languages.')
+
 
 // Direct STEP measurements carry no package identity or tolerance authority.
 const sameStep=json('direct-aa'), changedStep=json('direct-ab')
@@ -92,3 +100,36 @@ assert(!dfm.includes('depth=90.0mm'))
 assert.equal((log.match(/^\[exit 1\]$/gm)||[]).length,2)
 assert.equal((log.match(/^\$ node bin\/fcad.js/gm)||[]).length,17)
 assert(!log.includes('/Users/'))
+
+for(const [side,key] of [['baseline','rev_a'],['candidate','rev_b']]){
+  const original=json('step-review')[key]
+  assert.equal(json('direct-ab-impact')[side].source_hashes.step,original.step_sha256)
+}
+const benchmark=json('external-step')
+assert.equal(benchmark.models.length,17)
+assert.equal(new Set(benchmark.models.map(m=>m.observed_sha256)).size,17)
+assert(benchmark.models.every(m=>m.observed_sha256===m.expected_sha256))
+assert.equal(benchmark.models.filter(m=>m.evaluation.verdict==='match').length,14)
+assert.equal(benchmark.models.filter(m=>m.evaluation.verdict==='partial').length,3)
+const comparison=json('vision-benchmark')
+assert.deepEqual(comparison.categories.map(c=>[c.name,c.n,c.v2.scored,c.v2.review]),[
+  ['metal_nut',115,14,101],['screw',160,18,142],['grid',78,1,78]])
+assert.equal(comparison.categories[2].v2.image_auroc,null)
+for(const file of ['index.html','en.html']){
+  const html=read(file)
+  for(const {v1,v2,n} of comparison.categories){
+    for(const v of [v1,v2]){
+      assert(html.includes((v.review/n*100).toFixed(1)+'%'))
+      for(const num of [v.image_auroc,v.pixel_f1])assert(html.includes(num===null?'—':num.toFixed(3)))
+    }
+  }
+  for(const [v,points] of Object.entries(comparison.costs)){
+    for(const [cost,p] of Object.entries(points)){
+      assert.equal(p.needs_review,comparison.categories.reduce((a,c)=>a+c[v].review,0))
+      assert.equal((p.fn*Number(cost)+p.fp)/353,p.automatic_cost_per_request)
+      assert(html.includes(p.fn+' / '+p.fp))
+      assert(html.includes(p.automatic_cost_per_request.toFixed(3)))
+    }
+  }
+}
+console.log('Verified 3 projects, 7 pages per language, STEP and package bindings, and benchmark coverage.')

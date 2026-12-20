@@ -1,0 +1,106 @@
+{
+  "source": "MVTec AD · © 2019 MVTec Software GmbH · CC BY-NC-SA 4.0",
+  "report_sha256": "30477ed3a8571997f54e8503128751152f4fc5ff051c3f0f11e6d532c2c9ddf6",
+  "categories": [
+    {
+      "name": "metal_nut",
+      "n": 115,
+      "v1": {
+        "scored": 115,
+        "image_auroc": 0.3142717497556207,
+        "pixel_auroc": 0.7469251833509957,
+        "pixel_f1": 0.31682577438878223,
+        "fpr95": 1.0,
+        "review": 0,
+        "median_ms": 30.646000057458878
+      },
+      "v2": {
+        "scored": 14,
+        "image_auroc": 0.8787878787878788,
+        "pixel_auroc": 0.7986635075020881,
+        "pixel_f1": 0.1418025585667361,
+        "fpr95": 1.0,
+        "review": 101,
+        "median_ms": 271.4113330002874
+      }
+    },
+    {
+      "name": "screw",
+      "n": 160,
+      "v1": {
+        "scored": 160,
+        "image_auroc": 0.3912687026029924,
+        "pixel_auroc": 0.7749893207407268,
+        "pixel_f1": 0.013797922648635613,
+        "fpr95": 0.926829268292683,
+        "review": 0,
+        "median_ms": 61.761896358802915
+      },
+      "v2": {
+        "scored": 18,
+        "image_auroc": 0.9107142857142857,
+        "pixel_auroc": 0.932117076657615,
+        "pixel_f1": 0.09112157152641134,
+        "fpr95": 0.25,
+        "review": 142,
+        "median_ms": 297.9507294949144
+      }
+    },
+    {
+      "name": "grid",
+      "n": 78,
+      "v1": {
+        "scored": 78,
+        "image_auroc": 0.6432748538011696,
+        "pixel_auroc": 0.5595480381269817,
+        "pixel_f1": 0.015999891544603816,
+        "fpr95": 0.9047619047619048,
+        "review": 0,
+        "median_ms": 62.434833496809006
+      },
+      "v2": {
+        "scored": 1,
+        "image_auroc": null,
+        "pixel_auroc": 0.7899894188055238,
+        "pixel_f1": 0.3737559896793218,
+        "fpr95": null,
+        "review": 78,
+        "median_ms": 60.914812493138015
+      }
+    }
+  ],
+  "costs": {
+    "v1": {
+      "10": {
+        "fp": 12,
+        "fn": 257,
+        "automatic_cost_per_request": 7.314447592067989,
+        "needs_review": 0,
+        "needs_review_rate": 0.0
+      },
+      "100": {
+        "fp": 19,
+        "fn": 236,
+        "automatic_cost_per_request": 66.90934844192634,
+        "needs_review": 0,
+        "needs_review_rate": 0.0
+      }
+    },
+    "v2": {
+      "10": {
+        "fp": 1,
+        "fn": 14,
+        "automatic_cost_per_request": 0.39943342776203966,
+        "needs_review": 321,
+        "needs_review_rate": 0.9093484419263456
+      },
+      "100": {
+        "fp": 1,
+        "fn": 13,
+        "automatic_cost_per_request": 3.685552407932011,
+        "needs_review": 321,
+        "needs_review_rate": 0.9093484419263456
+      }
+    }
+  }
+}

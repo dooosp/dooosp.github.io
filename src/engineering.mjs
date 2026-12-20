@@ -13,7 +13,6 @@ const count=type=>Object.values(states).filter(state=>state===type).length
 const governance=error.changes.find(c=>c.affected_entity_id==='package:revision_governance')
 const vision=json('gear/result')
 const verified=json('gear/verification')
-const rfq=json('rfq-results')
 
 export function images(t,cap,badge,code,icon){
   const ids=['BORE1_DIA','CENTER_DIST','DATUM_REF','HOUSING_WIDTH'].map(v=>'CHAR.'+v)
@@ -27,9 +26,9 @@ export function images(t,cap,badge,code,icon){
   }
   const stats=t(`4개 특성 &nbsp; / &nbsp; 재검사 ${count('reinspection_required')} · 검토 ${count('review_required')} · 생략 ${count('unaffected')}`,
     `4 features &nbsp; / &nbsp; ${count('reinspection_required')} rechecks · ${count('review_required')} review · ${count('unaffected')} skip`)
-  const drawings=(r)=>`<div class="cad-pair"><a href="https://dooosp.github.io/evidence/gear/KS-GH-001-${r}.pdf" target="_blank" rel="noopener">
+  const drawings=(r)=>`<div class="cad-pair"><a href="evidence/gear/KS-GH-001-${r}.pdf" target="_blank" rel="noopener">
   <img src="assets/ks-gh-001-${r}.svg" alt="KS-GH-001 · Rev ${r} · A3 PDF"></a>
-  <a href="https://dooosp.github.io/assets/aa-${r}.svg" target="_blank" rel="noopener"><img src="assets/aa-${r}.svg" alt="XZ · Section A-A · Rev ${r}"></a></div>`
+  <a href="assets/aa-${r}.svg" target="_blank" rel="noopener"><img src="assets/aa-${r}.svg" alt="XZ · Section A-A · Rev ${r}"></a></div>`
   const sheet=`<div class="gear-log"><div class="case-bar"><strong>REV A → B</strong><span>${stats}</span></div>
   <table><thead><tr><th>${t('항목','Feature')} · mm</th><th>Rev A</th><th>Rev B</th><th>${t('조치','Action')}</th></tr></thead>
   <tbody>${ids.map((id,i)=>`<tr><th>${labels[i]}</th><td>${value('rev_a',id)}</td><td>${value('rev_b',id)}</td><td class="${states[id]}">${action[states[id]]}</td></tr>`).join('')}</tbody></table>
@@ -58,15 +57,5 @@ export function images(t,cap,badge,code,icon){
     ${code([['dominant_feature',analysis.dominant_feature],['anomaly_pixels',analysis.anomaly_pixels],['review_status',vision.review_status]])}
     </div><div class="zip-result">${icon('archive')}<strong>${verified.verified_files} / ${Object.keys(verified.sha256).length}</strong><span>${t('파일 해시 일치','File hashes verified')}</span><small class="mono">SHA-256</small></div></div>
   </div>`
-  const actions=[t('다른 필수 사양 확인','Check other requirements'),t('최신 도면과 성적서 요청','Request drawing and report'),t('다른 후보 검토','Consider another candidate')]
-  const missing=t('누락','Missing')
-  const b2b=`<div class="visual b2b-plate rfq">
-  ${cap('DC ALPHA &nbsp;/&nbsp; RFQ',badge('24 kV &nbsp;·&nbsp; 2,000 kVA'))}
-  <div class="rfq-note">${t('가상 시험성적서','Fictional test report')} &nbsp;·&nbsp; ${rfq.candidate.report}</div>
-  <table><thead><tr>${['Rev.',t('전압','Voltage'),t('용량','Capacity'),t('성적서','Report'),t('종합 판정','Result')].map(k=>'<th>'+k+'</th>').join('')}</tr></thead>
-  <tbody>${rfq.revisions.map((r,i)=>`<tr class="state-${i}" data-row="${i}" aria-current="${i===1}"><th scope="row">${r.id}</th><td>${r.voltage_kV?r.voltage_kV+' kV':missing}</td><td>${r.capacity_kVA.toLocaleString('en-US')} kVA</td><td>${r.certificate??missing}</td><td><b>${r.result}</b></td></tr>`).join('')}</tbody></table>
-  <div class="decision" aria-live="polite">${rfq.revisions.map((r,i)=>`<div class="shot" data-record="${i}" ${i===1?'':'hidden'}>
-  ${cap('rfq-results.json &nbsp; / &nbsp; '+r.id,actions[i])}
-  ${code([['result',r.result],['missing',r.missing],['mismatch',r.mismatch]])}</div>`).join('')}</div></div>`
-  return {cad,vision:booth,b2b}
+  return {cad,vision:booth}
 }
