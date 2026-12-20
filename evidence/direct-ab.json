@@ -1,0 +1,990 @@
+{
+  "success": true,
+  "analysis_source": "step_brep_diff",
+  "unit_check": {
+    "baseline_unit": "mm",
+    "candidate_unit": "mm",
+    "consistent": true,
+    "kernel_unit": "mm"
+  },
+  "coordinate_frame_check": {
+    "status": "consistent",
+    "auto_aligned": false,
+    "bbox_center_shift_mm": 0,
+    "bbox_size_max_delta_mm": 0,
+    "principal_axis_rotation_deg": 0.0573,
+    "reasons": []
+  },
+  "baseline": {
+    "bounding_box": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        160,
+        120,
+        80
+      ],
+      "size": [
+        160,
+        120,
+        80
+      ],
+      "center": [
+        80,
+        60,
+        40
+      ]
+    },
+    "volume_mm3": 1307548.7282,
+    "surface_area_mm2": 111480.0123,
+    "center_of_mass": [
+      80.9,
+      60.2403,
+      37.8954
+    ],
+    "face_count": 37,
+    "solid_count": 1,
+    "hole_axis_count": 7,
+    "boss_axis_count": 0,
+    "bolt_pattern_count": 0,
+    "surface_types": {
+      "Plane": 16,
+      "Cylinder": 17,
+      "Cone": 4
+    },
+    "hole_axes": [
+      {
+        "id": "geom:hole_axis_1",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          50,
+          60,
+          40
+        ],
+        "axis_anchor": [
+          50,
+          60,
+          0
+        ],
+        "max_diameter_mm": 60,
+        "min_diameter_mm": 30,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 2,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 60,
+            "depth_mm": 26,
+            "axial_range_mm": [
+              54,
+              80
+            ]
+          },
+          {
+            "diameter_mm": 30,
+            "depth_mm": 54,
+            "axial_range_mm": [
+              0,
+              54
+            ]
+          }
+        ]
+      },
+      {
+        "id": "geom:hole_axis_2",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          110,
+          60,
+          40
+        ],
+        "axis_anchor": [
+          110,
+          60,
+          0
+        ],
+        "max_diameter_mm": 50,
+        "min_diameter_mm": 24,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 2,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 50,
+            "depth_mm": 24,
+            "axial_range_mm": [
+              56,
+              80
+            ]
+          },
+          {
+            "diameter_mm": 24,
+            "depth_mm": 56,
+            "axial_range_mm": [
+              0,
+              56
+            ]
+          }
+        ]
+      },
+      {
+        "id": "geom:hole_axis_3",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          20,
+          20,
+          40
+        ],
+        "axis_anchor": [
+          20,
+          20,
+          0
+        ],
+        "max_diameter_mm": 18,
+        "min_diameter_mm": 11,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 2,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 18,
+            "depth_mm": 10,
+            "axial_range_mm": [
+              70,
+              80
+            ]
+          },
+          {
+            "diameter_mm": 11,
+            "depth_mm": 70,
+            "axial_range_mm": [
+              0,
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "id": "geom:hole_axis_4",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          20,
+          100,
+          40
+        ],
+        "axis_anchor": [
+          20,
+          100,
+          0
+        ],
+        "max_diameter_mm": 18,
+        "min_diameter_mm": 11,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 2,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 18,
+            "depth_mm": 10,
+            "axial_range_mm": [
+              70,
+              80
+            ]
+          },
+          {
+            "diameter_mm": 11,
+            "depth_mm": 70,
+            "axial_range_mm": [
+              0,
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "id": "geom:hole_axis_5",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          140,
+          20,
+          40
+        ],
+        "axis_anchor": [
+          140,
+          20,
+          0
+        ],
+        "max_diameter_mm": 18,
+        "min_diameter_mm": 11,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 2,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 18,
+            "depth_mm": 10,
+            "axial_range_mm": [
+              70,
+              80
+            ]
+          },
+          {
+            "diameter_mm": 11,
+            "depth_mm": 70,
+            "axial_range_mm": [
+              0,
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "id": "geom:hole_axis_6",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          140,
+          100,
+          40
+        ],
+        "axis_anchor": [
+          140,
+          100,
+          0
+        ],
+        "max_diameter_mm": 18,
+        "min_diameter_mm": 11,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 2,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 18,
+            "depth_mm": 10,
+            "axial_range_mm": [
+              70,
+              80
+            ]
+          },
+          {
+            "diameter_mm": 11,
+            "depth_mm": 70,
+            "axial_range_mm": [
+              0,
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "id": "geom:hole_axis_7",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          80,
+          10,
+          40
+        ],
+        "axis_anchor": [
+          80,
+          10,
+          0
+        ],
+        "max_diameter_mm": 10,
+        "min_diameter_mm": 10,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 1,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 10,
+            "depth_mm": 80,
+            "axial_range_mm": [
+              0,
+              80
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "bounding_box": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        160,
+        120,
+        80
+      ],
+      "size": [
+        160,
+        120,
+        80
+      ],
+      "center": [
+        80,
+        60,
+        40
+      ]
+    },
+    "volume_mm3": 1307548.7282,
+    "surface_area_mm2": 111480.0123,
+    "center_of_mass": [
+      80.7892,
+      60.2403,
+      37.8954
+    ],
+    "face_count": 37,
+    "solid_count": 1,
+    "hole_axis_count": 7,
+    "boss_axis_count": 0,
+    "bolt_pattern_count": 0,
+    "surface_types": {
+      "Plane": 16,
+      "Cylinder": 17,
+      "Cone": 4
+    },
+    "hole_axes": [
+      {
+        "id": "geom:hole_axis_1",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          50,
+          60,
+          40
+        ],
+        "axis_anchor": [
+          50,
+          60,
+          0
+        ],
+        "max_diameter_mm": 60,
+        "min_diameter_mm": 30,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 2,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 60,
+            "depth_mm": 26,
+            "axial_range_mm": [
+              54,
+              80
+            ]
+          },
+          {
+            "diameter_mm": 30,
+            "depth_mm": 54,
+            "axial_range_mm": [
+              0,
+              54
+            ]
+          }
+        ]
+      },
+      {
+        "id": "geom:hole_axis_2",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          112,
+          60,
+          40
+        ],
+        "axis_anchor": [
+          112,
+          60,
+          0
+        ],
+        "max_diameter_mm": 50,
+        "min_diameter_mm": 24,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 2,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 50,
+            "depth_mm": 24,
+            "axial_range_mm": [
+              56,
+              80
+            ]
+          },
+          {
+            "diameter_mm": 24,
+            "depth_mm": 56,
+            "axial_range_mm": [
+              0,
+              56
+            ]
+          }
+        ]
+      },
+      {
+        "id": "geom:hole_axis_3",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          20,
+          20,
+          40
+        ],
+        "axis_anchor": [
+          20,
+          20,
+          0
+        ],
+        "max_diameter_mm": 18,
+        "min_diameter_mm": 11,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 2,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 18,
+            "depth_mm": 10,
+            "axial_range_mm": [
+              70,
+              80
+            ]
+          },
+          {
+            "diameter_mm": 11,
+            "depth_mm": 70,
+            "axial_range_mm": [
+              0,
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "id": "geom:hole_axis_4",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          20,
+          100,
+          40
+        ],
+        "axis_anchor": [
+          20,
+          100,
+          0
+        ],
+        "max_diameter_mm": 18,
+        "min_diameter_mm": 11,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 2,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 18,
+            "depth_mm": 10,
+            "axial_range_mm": [
+              70,
+              80
+            ]
+          },
+          {
+            "diameter_mm": 11,
+            "depth_mm": 70,
+            "axial_range_mm": [
+              0,
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "id": "geom:hole_axis_5",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          140,
+          20,
+          40
+        ],
+        "axis_anchor": [
+          140,
+          20,
+          0
+        ],
+        "max_diameter_mm": 18,
+        "min_diameter_mm": 11,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 2,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 18,
+            "depth_mm": 10,
+            "axial_range_mm": [
+              70,
+              80
+            ]
+          },
+          {
+            "diameter_mm": 11,
+            "depth_mm": 70,
+            "axial_range_mm": [
+              0,
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "id": "geom:hole_axis_6",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          140,
+          100,
+          40
+        ],
+        "axis_anchor": [
+          140,
+          100,
+          0
+        ],
+        "max_diameter_mm": 18,
+        "min_diameter_mm": 11,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 2,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 18,
+            "depth_mm": 10,
+            "axial_range_mm": [
+              70,
+              80
+            ]
+          },
+          {
+            "diameter_mm": 11,
+            "depth_mm": 70,
+            "axial_range_mm": [
+              0,
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "id": "geom:hole_axis_7",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "center": [
+          80,
+          10,
+          40
+        ],
+        "axis_anchor": [
+          80,
+          10,
+          0
+        ],
+        "max_diameter_mm": 10,
+        "min_diameter_mm": 10,
+        "total_depth_mm": 80,
+        "axial_range_mm": [
+          0,
+          80
+        ],
+        "segment_count": 1,
+        "coaxial_segments": [
+          {
+            "diameter_mm": 10,
+            "depth_mm": 80,
+            "axial_range_mm": [
+              0,
+              80
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "deltas": {
+    "volume_mm3": 0,
+    "surface_area_mm2": 0,
+    "face_count": 0,
+    "solid_count": 0,
+    "bounding_box_min_mm": [
+      0,
+      0,
+      0
+    ],
+    "bounding_box_max_mm": [
+      0,
+      0,
+      0
+    ],
+    "bounding_box_size_mm": [
+      0,
+      0,
+      0
+    ],
+    "bounding_box_center_mm": [
+      0,
+      0,
+      0
+    ],
+    "center_of_mass_mm": [
+      -0.1108,
+      0,
+      0
+    ],
+    "center_of_mass_shift_mm": 0.1108
+  },
+  "events": [
+    {
+      "event_type": "hole_position_changed",
+      "feature_id": "geom:hole_axis_2",
+      "candidate_feature_id": "geom:hole_axis_2",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "before_center": [
+        110,
+        60,
+        40
+      ],
+      "after_center": [
+        112,
+        60,
+        40
+      ],
+      "before_axis_anchor": [
+        110,
+        60,
+        0
+      ],
+      "after_axis_anchor": [
+        112,
+        60,
+        0
+      ],
+      "displacement_vector_mm": [
+        2,
+        0,
+        0
+      ],
+      "center_delta_mm": 2,
+      "lateral_delta_mm": 2,
+      "axial_moves": [],
+      "axis_angle_delta_deg": 0,
+      "coaxial_segments": [
+        {
+          "diameter_mm": 50,
+          "depth_mm": 24,
+          "axial_range_mm": [
+            56,
+            80
+          ]
+        },
+        {
+          "diameter_mm": 24,
+          "depth_mm": 56,
+          "axial_range_mm": [
+            0,
+            56
+          ]
+        }
+      ]
+    }
+  ],
+  "center_distance_changes": [
+    {
+      "pair_id": "geom:axis_pair_1_2",
+      "axis_a_id": "geom:hole_axis_1",
+      "axis_b_id": "geom:hole_axis_2",
+      "axis_a_max_diameter_mm": 60,
+      "axis_b_max_diameter_mm": 50,
+      "axis_direction": [
+        0,
+        0,
+        1
+      ],
+      "before_distance_mm": 60,
+      "after_distance_mm": 62,
+      "delta_mm": 2,
+      "is_primary_bore_pair": true
+    },
+    {
+      "pair_id": "geom:axis_pair_2_3",
+      "axis_a_id": "geom:hole_axis_2",
+      "axis_b_id": "geom:hole_axis_3",
+      "axis_a_max_diameter_mm": 50,
+      "axis_b_max_diameter_mm": 18,
+      "axis_direction": [
+        0,
+        0,
+        1
+      ],
+      "before_distance_mm": 98.4886,
+      "after_distance_mm": 100.3195,
+      "delta_mm": 1.8309,
+      "is_primary_bore_pair": false
+    },
+    {
+      "pair_id": "geom:axis_pair_2_4",
+      "axis_a_id": "geom:hole_axis_2",
+      "axis_b_id": "geom:hole_axis_4",
+      "axis_a_max_diameter_mm": 50,
+      "axis_b_max_diameter_mm": 18,
+      "axis_direction": [
+        0,
+        0,
+        1
+      ],
+      "before_distance_mm": 98.4886,
+      "after_distance_mm": 100.3195,
+      "delta_mm": 1.8309,
+      "is_primary_bore_pair": false
+    },
+    {
+      "pair_id": "geom:axis_pair_2_5",
+      "axis_a_id": "geom:hole_axis_2",
+      "axis_b_id": "geom:hole_axis_5",
+      "axis_a_max_diameter_mm": 50,
+      "axis_b_max_diameter_mm": 18,
+      "axis_direction": [
+        0,
+        0,
+        1
+      ],
+      "before_distance_mm": 50,
+      "after_distance_mm": 48.8262,
+      "delta_mm": -1.1738,
+      "is_primary_bore_pair": false
+    },
+    {
+      "pair_id": "geom:axis_pair_2_6",
+      "axis_a_id": "geom:hole_axis_2",
+      "axis_b_id": "geom:hole_axis_6",
+      "axis_a_max_diameter_mm": 50,
+      "axis_b_max_diameter_mm": 18,
+      "axis_direction": [
+        0,
+        0,
+        1
+      ],
+      "before_distance_mm": 50,
+      "after_distance_mm": 48.8262,
+      "delta_mm": -1.1738,
+      "is_primary_bore_pair": false
+    },
+    {
+      "pair_id": "geom:axis_pair_2_7",
+      "axis_a_id": "geom:hole_axis_2",
+      "axis_b_id": "geom:hole_axis_7",
+      "axis_a_max_diameter_mm": 50,
+      "axis_b_max_diameter_mm": 10,
+      "axis_direction": [
+        0,
+        0,
+        1
+      ],
+      "before_distance_mm": 58.3095,
+      "after_distance_mm": 59.3633,
+      "delta_mm": 1.0538,
+      "is_primary_bore_pair": false
+    }
+  ],
+  "geometry_change_count": 1,
+  "reinspection_required": true,
+  "reinspection_candidates": [
+    {
+      "candidate_id": "reinsp:center_distance:1",
+      "category": "bore_center_distance",
+      "affected_entity_id": "geom:axis_pair_1_2",
+      "description": "Verify center distance between geom:hole_axis_1 and geom:hole_axis_2: 60.0 -> 62.0 mm (delta +2.0000 mm).",
+      "before_value": 60,
+      "after_value": 62,
+      "delta": 2,
+      "unit": "mm",
+      "suggested_method": "CMM coordinate bore-axis distance measurement",
+      "tolerance": null,
+      "datum_reference": null,
+      "specification_ref": null,
+      "approval_blocked": true
+    },
+    {
+      "candidate_id": "reinsp:hole_position_changed:1",
+      "category": "hole_position_changed",
+      "affected_entity_id": "geom:hole_axis_2",
+      "description": "Verify lateral position of geom:hole_axis_2 (3D shift 2.0 mm).",
+      "before_value": [
+        110,
+        60,
+        40
+      ],
+      "after_value": [
+        112,
+        60,
+        40
+      ],
+      "delta": 2,
+      "unit": "mm",
+      "suggested_method": "CMM true-position / axis coordinate check",
+      "tolerance": null,
+      "datum_reference": null,
+      "specification_ref": null,
+      "approval_blocked": true
+    }
+  ],
+  "checklist": [
+    {
+      "item_id": "chk:reinsp:center_distance:1",
+      "candidate_id": "reinsp:center_distance:1",
+      "affected_entity_id": "geom:axis_pair_1_2",
+      "check": "Measure center distance between geom:hole_axis_1 and geom:hole_axis_2 (nominal 62.0 mm)",
+      "unit": "mm",
+      "nominal_value": 62,
+      "tolerance": null,
+      "datum_reference": null,
+      "status": "blocked_pending_identity_and_tolerance",
+      "auto_pass_allowed": false
+    },
+    {
+      "item_id": "chk:reinsp:hole_position_changed:1",
+      "candidate_id": "reinsp:hole_position_changed:1",
+      "affected_entity_id": "geom:hole_axis_2",
+      "check": "Verify lateral position of geom:hole_axis_2 (3D shift 2.0 mm).",
+      "unit": "mm",
+      "nominal_value": null,
+      "tolerance": null,
+      "datum_reference": null,
+      "status": "blocked_pending_identity_and_tolerance",
+      "auto_pass_allowed": false
+    }
+  ],
+  "approval_blocked": true,
+  "auto_pass_blocked": true,
+  "blocking_reasons": [
+    "part_identity_not_present_in_step_geometry",
+    "revision_identity_not_present_in_step_geometry",
+    "tolerance_and_datum_authority_not_present_in_step_geometry"
+  ],
+  "warnings": [],
+  "generated_at": "2026-12-20T07:11:40.225Z",
+  "source_hashes": {
+    "baseline_step": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8",
+    "candidate_step": "2e9060d13dd1ea100f9ff930bcf6b29348266fc0795cf80cd54efb611b7e350d"
+  },
+  "revision_impact_summary": {
+    "decision": "blocked_insufficient_identity_or_inputs",
+    "material_change_count": 3,
+    "review_required_count": 0,
+    "reinspection_required_count": 2,
+    "unable_to_determine_count": 1,
+    "readiness_review_required": true
+  },
+  "inspection_plan_summary": {
+    "plan_id": "inspection-plan:1e380ae53f05be7363461852",
+    "status": "blocked",
+    "scope": "delta",
+    "item_count": 2,
+    "blocked_item_count": 3,
+    "human_release_required": true
+  }
+}

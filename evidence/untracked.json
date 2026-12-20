@@ -3,14 +3,14 @@
   "baseline": {
     "artifact_refs": [
       "docs/examples/ks-gh-001/rev_a-intent.json",
-      "input/bf0e1362dd8ebbb9/review.json"
+      "input/02674c580450a0d5/review.json"
     ],
     "package_slug": "ks-gh-001",
     "part_id": "KS-GH-001",
     "revision": "A",
     "source_hashes": {
       "drawing_intent": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
-      "review_pack": "bf0e1362dd8ebbb98593ed3efe41f4f018771ce6ff123982b4a62a1ca766c42b"
+      "review_pack": "02674c580450a0d5de4ea97c4b58b70a0ff2bbb1007a36ddbd29246c349a4b69"
     }
   },
   "boundaries": {
@@ -26,14 +26,14 @@
   "candidate": {
     "artifact_refs": [
       "docs/examples/ks-gh-001/untracked-intent.json",
-      "input/8ca5408325b6c8cd/review.json"
+      "input/7b1dfeeeabfed8aa/review.json"
     ],
     "package_slug": "ks-gh-001",
     "part_id": "KS-GH-001",
     "revision": "A",
     "source_hashes": {
       "drawing_intent": "a5e1625c9c830970009c751ef688309646daf1d6311358cab2a124f182ee21b5",
-      "review_pack": "8ca5408325b6c8cdd6fb9a237055d514d6e785f40e0e63626f925f3abced99b1"
+      "review_pack": "7b1dfeeeabfed8aaa48edc3852a87bdc552fb056ec76fd625d0cd7c20e14939b"
     }
   },
   "changes": [
@@ -43,12 +43,12 @@
         "normalized_engineering_change": true,
         "revision": "A"
       },
-      "baseline_source_ref": "input/bf0e1362dd8ebbb9/review.json",
+      "baseline_source_ref": "input/02674c580450a0d5/review.json",
       "before_value": {
         "normalized_engineering_change": false,
         "revision": "A"
       },
-      "candidate_source_ref": "input/8ca5408325b6c8cd/review.json",
+      "candidate_source_ref": "input/7b1dfeeeabfed8aa/review.json",
       "change_id": "change_7ea3c445e474427c25edd2deb480857078fcc9f928a18ffc357b8866d5867520",
       "change_type": "unresolved_identity_change",
       "determinability": "unable_to_determine",
@@ -56,8 +56,8 @@
       "required_action": "resolve_identity_or_inputs",
       "severity": "blocking",
       "source_hashes": {
-        "baseline": "bf0e1362dd8ebbb98593ed3efe41f4f018771ce6ff123982b4a62a1ca766c42b",
-        "candidate": "8ca5408325b6c8cdd6fb9a237055d514d6e785f40e0e63626f925f3abced99b1"
+        "baseline": "02674c580450a0d5de4ea97c4b58b70a0ff2bbb1007a36ddbd29246c349a4b69",
+        "candidate": "7b1dfeeeabfed8aaa48edc3852a87bdc552fb056ec76fd625d0cd7c20e14939b"
       },
       "unit": null
     },
@@ -184,7 +184,7 @@
     ],
     "authoritative_evidence_state_changed": false
   },
-  "generated_at": "2026-12-17T05:59:20.314Z",
+  "generated_at": "2026-12-20T07:12:24.530Z",
   "reinspection_plan": {
     "human_authorization_required": true,
     "items": [
