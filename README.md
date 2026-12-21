@@ -38,6 +38,8 @@ The [v2.6 study](evidence/vision-relief.json) compares crests and dark grooves. 
 
 M2 source and modifications. Prastio and Indrawan, [M2 screw defect detection dataset V2](https://doi.org/10.17632/2y6mcsyrpy.2), 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Local feature extraction, simulated lighting and blur, separate model fitting and aggregate reporting only.
 
+The [v2.7 M2 comparison](evidence/vision-m2.json) adds shoulder and groove measurements and compensates for camera roll. On the same 1,000 photos, hits rose from 295 to 357 of 500 defects and false alerts fell from 24 to eight of 500 good screws. One defective image still went to review. Test failures informed design. Both metrics improved in 16 of 18 simulations. Bright motion raised false alarms from two to three. With −4° roll and blur, hits fell from 423 to 358 and false alarms from 212 to seven. These are repeated tests on known photos. The MVTec AD pipeline remained unchanged.
+
 ## Editing and verification
 
 The site uses static HTML, CSS and JavaScript. GitHub Pages serves the repository root on `main`. The existing `?lang=en` URL and project anchors remain supported. The older MALMO and B2B anchors lead to secondary links in the contact section.

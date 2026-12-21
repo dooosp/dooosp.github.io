@@ -14,7 +14,7 @@ for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
   assert.deepEqual([...html.matchAll(/<section [^>]*id="([^"]+)"/g)].map(m=>m[1]),
     ['top','work','cad','vision','benchmark','wonhwa','about'])
   for(const id of ['malmo','b2b'])assert(html.includes('<a id="'+id+'" href="'))
-  for(const value of ['14 / 17','98.81%','87.78%','542','334','353','94.62%','18 / 23','20 / 23','38 / 46','43','v2.6','295/500','24/500','10%','0.25 s'])assert(html.includes(value),value)
+  for(const value of ['14 / 17','98.81%','87.78%','542','334','353','94.62%','18 / 23','20 / 23','38 / 46','43','v2.6','295/500','24/500','v2.7','357/500','8/500','999/1000','16','18','10%','0.25 s'])assert(html.includes(value),value)
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(new Set(ids).size,ids.length)
   for(const url of [github,linkedin,home,malmo,'mailto:'+email,...cases.map(c=>c.url)])
@@ -253,5 +253,38 @@ for(const file of ['index.html','en.html']){
       assert(html.includes('<td>'+stats.tp+' / '+(stats.fp??0)+'</td>'))
     }
   }
+}
+{
+const transfer=json('vision-m2')
+const m27=transfer.m2
+assert.deepEqual(transfer.mvtec_replay.all,all26)
+assert.deepEqual(transfer.mvtec_replay.thread,{defects:46,alerts:43,located:38})
+assert.equal(m27.overlap_pixels_exact,0)
+assert.deepEqual(m27.conditions.original.v26,m2)
+for(const [k,v] of Object.entries(relief.m2.probes))assert.deepEqual(m27.conditions[k].v26,v)
+const current=m27.conditions.original
+assert.deepEqual([current.recovered,current.lost,current.corrected,current.introduced],[76,14,19,3])
+const views={...m27.conditions,...m27.follow_up.mixed}
+assert.equal(Object.keys(views).length,19)
+const exceptions=[]
+for(const [mode,r] of Object.entries(views)){
+  const a=r.v26,b=r.v27
+  assert.equal(b.tp,a.tp+r.recovered-r.lost)
+  assert.equal(b.fp,a.fp-r.corrected+r.introduced)
+  if(b.tp<=a.tp || b.fp>=a.fp)exceptions.push(mode)
+  for(const c of [a,b]){
+    assert.equal(c.automatic,999)
+    assert.equal(c.tp+c.fn+c.review_ng,500)
+    assert.equal(c.tn+c.fp+c.review_ok,500)
+  }
+}
+assert.deepEqual(exceptions.sort(),['bright_motion','negative_soft'])
+for(const file of ['index.html','en.html']){
+  const html=read(file).split('id="benchmark"')[1]
+  assert(html.includes('evidence/vision-m2.json') && html.includes(m27.doi))
+  for(const r of [current.v26,current.v27]){
+    for(const [k,n] of [['tp',500],['fp',500],['automatic',1000]])assert(html.includes('<td>'+r[k]+'/'+n+'</td>'))
+  }
+}
 }
 console.log('Verified both seven-page portfolios, project evidence, automatic decisions and screw detection results.')

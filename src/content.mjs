@@ -56,11 +56,13 @@ export const profile=[
 ]
 export const benchmarkCopy = {
   title:['나사산 결함 46건 중 43건 검출, 38건 위치 일치','43 of 46 thread defects detected, 38 located'],
-  lead:['나사산의 돌출부와 홈의 명암을 정상 사진과 비교했습니다. 두 버전 모두 같은 353장 중 334장(94.62%)을 자동 판정하고 19장을 검토로 넘겼습니다.',
-    'I checked crest shape and groove contrast against normal screws. Both versions automated 334 of the same 353 decisions (94.62%) and deferred 19.'],
-  limit:['미탐 8건 중 5건을 찾아 3건의 위치를 맞혔습니다. 기존 위치 오류 9건 중 6건을 고쳤습니다. 같은 자료에서 위치 규칙을 수정했고, 최종 경보 중 5건은 손상 밖을 가리켰습니다.',
-    'I recovered five misses, located three of them and fixed six earlier points. I revised the rule on these images. Five alerts still pointed outside the damage.'],
-  cost:['초점 흐림(σ 0.8px)과 세로 구도의 M2 사진 1,000장은 모두 검토로 넘겼습니다. M2 전용 모델은 결함 295/500건을 검출했고 정상 24/500건에 오탐했습니다.',
-    'Both deferred all images at σ 0.8 px blur and all 1,000 upright M2 photos. A separate M2 model detected 295/500 defects and flagged 24/500 good screws.'],
+  lead:['같은 사진 353장 중 334장(94.62%)을 자동 판정했습니다. 경보가 가리킨 한 점이 손상 안에 있는지 확인했고, 같은 자료로 위치 규칙을 수정했습니다.',
+    'Both versions automated 334 of 353 decisions (94.62%). I checked one point per alert against the damage mask and revised the rule on these images.'],
+  limit:['몸통과 머리가 만나는 부분까지 측정하고 받침대로 카메라 기울기를 보정했습니다. 같은 사진에서 미탐 76건을 찾고 14건을 새로 놓쳤습니다. 오탐은 19건을 고치고 3건이 새로 생겼습니다.',
+    'I measured the screw shoulders and corrected camera roll using the fixture. On reused photos, I recovered 76 misses and lost 14 hits. I cleared 19 false alarms and added three.'],
+  cost:['모의 조건 18개 중 16개에서 두 지표가 개선됐습니다. M2에는 결함 위치 정답이 없습니다.',
+    'Both metrics improved in 16 of 18 simulations. M2 has no location labels.'],
+  caveat:['밝기 110%와 가로 흔들림에서는 오탐이 2건에서 3건으로 늘었습니다. −4° 회전과 흐림에서는 검출이 423건에서 358건으로, 오탐은 212건에서 7건으로 줄었습니다. 사진 1,000장을 반복해 시험했으며 별도의 신규 촬영 검증은 남았습니다.',
+    'At 110% brightness with horizontal motion, false alarms rose from two to three. With −4° roll and blur, hits fell from 423 to 358 and false alarms from 212 to seven. All simulations reuse the same 1,000 photographs. Independent capture validation is pending.'],
   rows:[['나사산 측면','나사산 상단','나사산 전체'],['Thread side','Thread top','All threads']],
 }
