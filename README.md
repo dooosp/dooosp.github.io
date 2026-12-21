@@ -1,16 +1,17 @@
-# Tae Ho Jang · 장태호
+# Tae Ho Jang · 장태호 | AI Product Builder
 
 [한국어 웹 포트폴리오](https://dooosp.github.io/) · [English site](https://dooosp.github.io/en.html) · [한국어 PDF](TaeHo_Portfolio_KO.pdf) · [English PDF](TaeHo_Portfolio_EN.pdf)
 
-I build software for CAD revision checks and visual inspection. A short Blender case shows how I tested a timing check with a deliberately delayed clip.
+I build video review tools, a Korean learning app and engineering automation software with generative AI. I define what to measure, then test the output against known examples.
 
 ## Project evidence
 
 | Project | Experiment | Files |
 | --- | --- | --- |
+| WONHWA STUDIO | At 24 fps the right tile first landed on frame 73 in the original and 79 in a delayed copy. This is a controlled test. | [Selected QA fields](evidence/wonhwa-excerpt.json) · [30-second video](WONHWA_30s.mp4) |
+| [MALMO](https://taeho-malmo.netlify.app/) | A short exercise illustrates how a correct answer with translation differs from an independent answer. The example runs locally and does not save answers. | [Try the example](https://dooosp.github.io/en.html#malmo) |
 | [FreeCAD Automation](https://github.com/dooosp/freecad-automation) | 14 of 17 external STEP models met all scored criteria. The remaining three matched partly. In KS-GH-001, one axis moved 2 mm. | [External results](evidence/external-step.json) · [STEP A→A](evidence/direct-aa.json) · [STEP A→B](evidence/direct-ab.json) · [STEP impact](evidence/direct-ab-impact.json) · [DFM log](evidence/dfm.log) |
 | [Manufacturing Vision Studio](https://github.com/dooosp/manufacturing-vision-studio) | v2.5 and v2.6 both decided 334 of 353 images automatically. Thread detections rose from 38 to 43 of 46. Correct locations rose from 29 to 38. The separate synthetic housing example maps a scratch to the revised seat. | [v2.6 camera study](evidence/vision-relief.json) · [v2.5 thread study](evidence/vision-thread.json) · [v2.4 lighting study](evidence/vision-lighting.json) · [v2.3 scratch study](evidence/vision-scratches.json) · [v2.1 and v2.2 results](evidence/vision-comparison.json) · [v1 and v2 baseline](evidence/vision-benchmark.json) · [Synthetic result](evidence/gear/result.json) · [Review ZIP](evidence/gear/vision-review.zip) · [Checksums](evidence/gear/verification.json) |
-| WONHWA STUDIO | At 24 fps the right tile first landed on frame 73 in the original and 79 in a delayed copy. This is a controlled test. | [Selected QA fields](evidence/wonhwa-excerpt.json) · [30-second video](WONHWA_30s.mp4) |
 
 The [reproduction ZIP](evidence/gear/ks-gh-001.zip) contains the inputs, two replay scripts and SHA-256 checksums. [Commands and exit codes](evidence/commands.log) identify each run. Direct geometry used FreeCAD Automation revision `553e73d`. The historical review-pack replay used `4ee57f4` and only the archived revision-impact rules. The historical adapter reads the package slug and treats a datum-only setup change as a human review. [Reimport summary](evidence/step-review.json) · [Package impact](evidence/revision-impact-ks-gh-001.json) · [Blocked revision](evidence/untracked.json) · [Checksheet](evidence/inspection_checksheet.csv) · [Rev A](evidence/gear/KS-GH-001-A.pdf) · [Rev B](evidence/gear/KS-GH-001-B.pdf)
 
@@ -42,11 +43,11 @@ The [v2.7 M2 comparison](evidence/vision-m2.json) adds shoulder and groove measu
 
 ## Editing and verification
 
-The site uses static HTML, CSS and JavaScript. GitHub Pages serves the repository root on `main`. The existing `?lang=en` URL and project anchors remain supported. The older MALMO and B2B anchors lead to secondary links in the contact section.
+The site uses static HTML, CSS and JavaScript. GitHub Pages serves the repository root on `main`. The existing `?lang=en` URL and project anchors remain supported. The MALMO anchor opens the learning example. The B2B link remains in the contact section.
 
 1. Edit `src/content.mjs` for both languages and `src/build.mjs` for the templates.
 2. Run `node src/build.mjs` and `node src/check.mjs`. The generator has no third-party dependencies.
 3. Run `python3 -m http.server 8080 --bind 127.0.0.1` and preview `index.html` and `en.html`.
-4. The print stylesheet defines seven 1920 × 1080 CSS pixel pages per language. Print the default state with background graphics enabled, CSS page size, no margins and no browser headers or footers. Verify each PDF with `pdfinfo` and render at `pdftoppm -scale-to 1920 -png` for review.
+4. The print stylesheet defines eight 1920 × 1080 CSS pixel pages per language. Print the default state with background graphics enabled, CSS page size, no margins and no browser headers or footers. Verify each PDF with `pdfinfo` and render at `pdftoppm -scale-to 1920 -png` for review.
 
-The website uses [Manrope](fonts/Manrope-LICENSE.txt), [IBM Plex Mono](fonts/Plex-LICENSE.txt) and [Korean glyph subsets derived from Pretendard](fonts/Pretendard-LICENSE.txt). The subsets are named PortfolioSansKR and include the new Korean glyphs from Pretendard 1.3.9. Check glyph coverage when adding new Korean text. The source licenses for the [FreeCAD examples](assets/FreeCAD-Automation-LICENSE.txt) and [Vision Studio](assets/Vision-Studio-LICENSE.txt) are bundled with their assets.
+The website uses [Manrope](fonts/Manrope-LICENSE.txt), [IBM Plex Mono](fonts/Plex-LICENSE.txt) and [Korean glyph subsets derived from Pretendard](fonts/Pretendard-LICENSE.txt). The subsets are named PortfolioSansKR and include the new Korean glyphs from Pretendard 1.3.9. A small [Noto Sans CJK KR subset](fonts/Supplement-LICENSE.txt) covers additional Hangul syllables. Check glyph coverage when adding new Korean text. The source licenses for the [FreeCAD examples](assets/FreeCAD-Automation-LICENSE.txt) and [Vision Studio](assets/Vision-Studio-LICENSE.txt) are bundled with their assets.
