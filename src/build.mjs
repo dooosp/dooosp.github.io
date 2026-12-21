@@ -156,26 +156,20 @@ function project(p,i){
  </div></section>`
 }
 
-const study=load('vision-lighting.json')
+const study=load('vision-thread.json')
 const screw=study.categories.find(row=>row.name==='screw')
-const versions=['v2.3','v2.4']
-const grouped=[
-  ['scratch_head','scratch_neck'],['thread_side','thread_top'],['manipulated_front']
-]
-const studyRows=grouped.map((keys,i)=>{
-  const cases=keys.map(k=>screw.by_kind['10'][k])
-  const total=field=>cases.reduce((n,row)=>n+row[field],0)
-  const n=total('requested')
-  const hits=[total('old_alerts'),total('alerts')]
+const versions=['v2.4','v2.5']
+const studyRows=['thread_side','thread_top','thread_all'].map((key,i)=>{
+  const {defects:n,old_alerts,alerts,old_located,located}=screw.locations[key].counts
   const rows=[
-    [t('결함 검출','Detected'),...hits],
-    [t('미탐','Missed'),...hits.map(tp=>n-tp)],
-    [t('검출률','Recall'),...hits.map(tp=>(100*tp/n).toFixed(1)+'%')],
+    [t('결함 검출','Detected'),old_alerts,alerts],
+    [t('위치 일치','On target'),old_located,located],
+    [t('미탐','Missed'),n-old_alerts,n-alerts],
   ]
   return `<article class="sample">
     <div class="sample-head"><h3>${L(benchmarkCopy.rows)[i]}</h3><span class="mono">n = ${n}</span></div>
-    <div class="coverage"><b>${hits[1]} / ${n}</b><span>${t('검출','detected')}</span></div>
-    <div class="rail" aria-hidden="true"><i style="width:${100*hits[1]/n}%"></i></div>
+    <div class="coverage"><b>${located} / ${n}</b><span>${t('위치 일치','located')}</span></div>
+    <div class="rail" aria-hidden="true"><i style="width:${100*located/n}%"></i></div>
     <table><thead><tr><th scope="col">${t('평가 항목','Metric')}</th>${versions.map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(([name,a,b])=>
       `<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></article>`
@@ -185,14 +179,14 @@ const lightingRows=[['original',t('원본','Original')],['90','−10%'],['110','
   return `<tr><th scope="row">${label}</th>${versions.map(v=>`<td>${sample[v].tp} / ${sample[v].fp??0}</td>`).join('')}</tr>`
 }).join('')
 const studyPage=`<section id="benchmark" class="page study"><div class="wrap">${top('02 &nbsp;/&nbsp; Manufacturing Vision Studio')}
-<div class="study-head"><div class="eyebrow">MVTec AD &nbsp; / &nbsp; ${t('반복 평가','Regression study')} &nbsp; · &nbsp; v2.3 → v2.4</div>
+<div class="study-head"><div class="eyebrow">MVTec AD &nbsp; / &nbsp; ${t('반복 평가','Regression study')} &nbsp; · &nbsp; v2.4 → v2.5</div>
 <h2>${L(benchmarkCopy.title)}</h2><p>${L(benchmarkCopy.lead)}</p></div>
 <div class="samples">${studyRows}</div>
 <div class="study-end">
-<div><h3>${t('경보 위치까지 확인한 결과','Where the new alerts peaked')}</h3><p>${L(benchmarkCopy.limit)}</p></div>
-<div class="costs"><table><thead><tr><th>${t('밝기','Brightness')}</th>${versions.map(v=>`<th>${v} ${t('검출 / 오탐','Hits / FP')}</th>`).join('')}</tr></thead><tbody>${lightingRows}</tbody></table><p>${L(benchmarkCopy.cost)}</p></div></div>
+<div><h3>${t('경보가 가리킨 한 점을 검증했습니다','Checking one point per alert')}</h3><p>${L(benchmarkCopy.limit)}</p></div>
+<div class="costs"><table><thead><tr><th>${t('나사 160장','160 screws')}</th>${versions.map(v=>`<th>${v} ${t('검출 / 오탐','Hits / FP')}</th>`).join('')}</tr></thead><tbody>${lightingRows}</tbody></table><p>${L(benchmarkCopy.cost)}</p></div></div>
 <div class="credit">${ext('https://www.mvtec.com/research-teaching/datasets/mvtec-ad','MVTec AD')} · © 2019 MVTec Software GmbH · ${ext('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}
-${ext('evidence/vision-lighting.json',t('집계 JSON','Aggregate JSON'),'text-link screen')}</div>
+${ext('evidence/vision-thread.json',t('집계 JSON','Aggregate JSON'),'text-link screen')}</div>
 ${bot(5,ext(home+'#benchmark','dooosp.github.io/#benchmark')+`<span class="stack mono">Bergmann et al. &nbsp; / &nbsp; CVPR 2019</span>`)}
 </div></section>`
 
