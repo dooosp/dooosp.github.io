@@ -156,39 +156,43 @@ function project(p,i){
  </div></section>`
 }
 
-const study=load('vision-comparison.json')
-const studyRows=study.categories.map((row,i)=>{
-  const versions=[row['v2.1'],row['v2.2']]
-  const points=versions.map(v=>v.operating['10'])
-  const {tp,defects}=points[1]
+const study=load('vision-scratches.json')
+const screw=study.categories.find(row=>row.name==='screw')
+const versions=['v2.2','v2.3']
+const grouped=[
+  ['scratch_head'],['scratch_neck'],['thread_side','thread_top','manipulated_front']
+]
+const studyRows=grouped.map((keys,i)=>{
+  const cases=keys.map(k=>screw.by_kind['10'][k])
+  const total=field=>cases.reduce((n,row)=>n+row[field],0)
+  const n=total('requested')
+  const hits=[total('old_alerts'),total('alerts')]
   const rows=[
-    [t('결함 검출','Detected'),...points.map(p=>p.tp)],
-    [t('정상 오탐','False alarms'),...points.map(p=>p.fp)],
-    [t('검토 이관','For review'),...points.map(p=>p.review)],
-    ['Image AUROC',...versions.map(v=>v.scored.image.auroc.toFixed(3))],
+    [t('결함 검출','Detected'),...hits],
+    [t('미탐','Missed'),...hits.map(tp=>n-tp)],
+    [t('검출률','Recall'),...hits.map(tp=>(100*tp/n).toFixed(1)+'%')],
   ]
   return `<article class="sample">
-    <div class="sample-head"><h3>${L(benchmarkCopy.rows)[i]}</h3><span class="mono">n = ${row.n}</span></div>
-    <div class="coverage"><b>${tp} / ${defects}</b><span>${t('결함 검출','detected')}</span></div>
-    <div class="rail" aria-hidden="true"><i style="width:${100*tp/defects}%"></i></div>
-    <table><thead><tr><th scope="col">${t('평가 항목','Metric')}</th><th scope="col">v2.1</th><th scope="col">v2.2</th></tr></thead>
+    <div class="sample-head"><h3>${L(benchmarkCopy.rows)[i]}</h3><span class="mono">n = ${n}</span></div>
+    <div class="coverage"><b>${hits[1]} / ${n}</b><span>${t('검출','detected')}</span></div>
+    <div class="rail" aria-hidden="true"><i style="width:${100*hits[1]/n}%"></i></div>
+    <table><thead><tr><th scope="col">${t('평가 항목','Metric')}</th>${versions.map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(([name,a,b])=>
       `<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></article>`
 }).join('')
-const screw=study.categories.find(row=>row.name==='screw')['v2.2']
-const costs=[['q95','10'],['q90','100']].map(([label,key])=>{
-  const {tp,fn,fp,requested}=screw.operating[key]
-  return `<tr><th scope="row">${label}</th><td>${tp}</td><td>${fn}</td><td>${fp}</td><td>${((10*fn+fp)/requested).toFixed(3)}</td></tr>`
+const costs=versions.map(label=>{
+  const {tp,fn,fp,cost_per_request_excluding_review:cost}=screw[label].operating['10']
+  return `<tr><th scope="row">${label}</th><td>${tp}</td><td>${fn}</td><td>${fp}</td><td>${cost.toFixed(3)}</td></tr>`
 }).join('')
 const studyPage=`<section id="benchmark" class="page study"><div class="wrap">${top('02 &nbsp;/&nbsp; Manufacturing Vision Studio')}
-<div class="study-head"><div class="eyebrow">MVTec AD &nbsp; / &nbsp; ${t('반복 평가','Regression study')} &nbsp; · &nbsp; v2.1 → v2.2</div>
+<div class="study-head"><div class="eyebrow">MVTec AD &nbsp; / &nbsp; ${t('반복 평가','Regression study')} &nbsp; · &nbsp; v2.2 → v2.3</div>
 <h2>${L(benchmarkCopy.title)}</h2><p>${L(benchmarkCopy.lead)}</p></div>
 <div class="samples">${studyRows}</div>
 <div class="study-end">
-<div><h3>${t('기본 모델로 채택하지 않은 이유','Why I kept v2.2 experimental')}</h3><p>${L(benchmarkCopy.limit)}</p></div>
+<div><h3>${t('조명이 달라지면 오탐도 달라집니다','How lighting affected false alarms')}</h3><p>${L(benchmarkCopy.limit)}</p></div>
 <div class="costs"><table><thead><tr><th>${t('나사','Screw')}</th><th>${t('검출','Hits')}</th><th>${t('미탐','Misses')}</th><th>${t('오탐','False alarms')}</th><th>${t('비용','Cost')}</th></tr></thead><tbody>${costs}</tbody></table><p>${L(benchmarkCopy.cost)}</p></div></div>
 <div class="credit">${ext('https://www.mvtec.com/research-teaching/datasets/mvtec-ad','MVTec AD')} · © 2019 MVTec Software GmbH · ${ext('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}
-${ext('evidence/vision-comparison.json',t('집계 JSON','Aggregate JSON'),'text-link screen')}</div>
+${ext('evidence/vision-scratches.json',t('집계 JSON','Aggregate JSON'),'text-link screen')}</div>
 ${bot(5,ext(home+'#benchmark','dooosp.github.io/#benchmark')+`<span class="stack mono">Bergmann et al. &nbsp; / &nbsp; CVPR 2019</span>`)}
 </div></section>`
 
