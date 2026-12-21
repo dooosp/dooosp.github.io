@@ -31,7 +31,7 @@ export const cases = [
     own:['합성 하우징에서는 흠집 위치를 도면의 시트 ID에 연결했습니다.', 'I linked a synthetic scratch to its seat ID on the drawing.'],
     ai:['이미지 비교와 증빙 파일 검증 코드를 작성했습니다.', 'Image comparison and file integrity checks.'],
     proof:['합성 시험에서 3 px 흠집 재현율은 v1 0%에서 v2 98.81%로, 최대 배경 오탐률은 87.78%에서 0%로 바뀌었습니다. 하우징의 542픽셀 예시는 별도 합성 사례입니다.', 'On synthetic plates, 3 px scratch recall rose from 0% to 98.81%. Peak background error fell from 87.78% to 0%. The 542-pixel housing example is a separate simulation.'],
-    mini:['나사 결함 검출을 3건에서 44건으로 늘리고, 여전히 놓치는 흠집을 추적했습니다.', 'I traced which defects were still missed after screw detections rose from 3 to 44.'],
+    mini:['머리와 목을 따로 검사해 나사 결함 검출을 44건에서 76건으로 늘렸습니다.', 'Checking head and neck scratches raised screw detections from 44 to 76.'],
     url:github+'/manufacturing-vision-studio',file:'evidence/gear/vision-review.zip',fileLabel:['증빙 ZIP','Review ZIP']
   },
   {
@@ -55,12 +55,12 @@ export const profile=[
   ['code', ['AI와 함께 개발하는 방식','How I work with AI'],['판정 기준과 예외를 먼저 정합니다. AI의 도움을 받아 코드와 테스트를 작성하고, 입력을 바꿔 가며 결과가 기준과 일치하는지 직접 확인합니다.', 'I set the rules and edge cases, use AI to help write code and tests, then vary the inputs and check the outputs myself.']]
 ]
 export const benchmarkCopy = {
-  title:['나사 결함 119건 중 검출 건수는 3건에서 44건으로','Regional checks caught 44 of 119 screw defects, up from 3'],
-  lead:['나사를 축에 맞춰 정렬하고 부위별로 검사했습니다. 너트와 격자 검사법은 유지했습니다. 두 버전 모두 같은 353장 중 334장(94.62%)을 자동 판정하고 19장을 검토로 넘겼습니다.',
-    'Only screw inspection changed. Both versions made 334 automatic decisions on the same 353 images (94.62%) and deferred 19.'],
-  limit:['q95에서 나사 끝 19건과 나사산 25건을 찾았지만, 머리·목 흠집 49건과 기존 검출 3건을 모두 놓쳤습니다. q90은 오탐 허용치 2건을 넘었습니다.',
-    'q95 missed all 49 head and neck scratches and lost all three prior hits. At q90, false alarms exceeded the limit of two.'],
-  cost:['q95와 q90은 정상 보정 점수의 95·90백분위입니다. 위 비교는 q95 기준입니다. 장당 비용은 미탐 10, 오탐 1로 계산했고 검토 비용은 제외했습니다.',
-    'Cards use the 95th percentile of normal scores. Cost per image counts 10 per miss and 1 per false alarm, excluding review.'],
-  rows:[['금속 너트','나사','격자'],['Metal nut','Screw','Grid']],
+  title:['나사 결함 119건 중 76건 검출, 오탐 1건 유지','76 of 119 screw defects found, with one false alarm'],
+  lead:['머리와 목의 줄무늬 방향과 밝기를 함께 검사해 놓쳤던 흠집 49건 중 32건을 찾았습니다. 두 버전 모두 같은 353장 중 334장(94.62%)을 자동 판정하고 19장을 검토로 넘겼습니다.',
+    'Checking streak direction and brightness recovered 32 of 49 missed scratches. Both versions decided 334 of the same 353 images automatically (94.62%) and deferred 19.'],
+  limit:['정상 나사 41장 중 오탐은 1건이었습니다. 같은 사진을 10% 어둡게 만들자 두 버전 모두 19건을 잘못 표시했습니다. 새 촬영 조건에서 별도 검증이 필요합니다.',
+    'Both versions flagged 1 of 41 good screws. After I darkened the same images by 10%, both flagged 19. The method needs independent testing under varied lighting.'],
+  cost:['나사 160장에 기존 판정 기준을 유지하고 흠집 검사를 추가했습니다. 장당 비용은 미탐 10, 오탐 1로 계산한 상대값입니다.',
+    'I kept the original threshold and added a scratch check. Cost per image across 160 screws counts 10 units per miss and 1 per false alarm.'],
+  rows:[['머리 흠집','목 흠집','나사산·끝단'],['Head scratches','Neck scratches','Threads and tip']],
 }
