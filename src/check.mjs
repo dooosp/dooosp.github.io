@@ -14,7 +14,7 @@ for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
   assert.deepEqual([...html.matchAll(/<section [^>]*id="([^"]+)"/g)].map(m=>m[1]),
     ['top','work','cad','vision','benchmark','wonhwa','about'])
   for(const id of ['malmo','b2b'])assert(html.includes('<a id="'+id+'" href="'))
-  for(const value of ['14 / 17','98.81%','87.78%','542','334','353','94.62%','46 / 49','28 / 46','22 / 24','96','v2.4','10%','0.25 s'])assert(html.includes(value),value)
+  for(const value of ['14 / 17','98.81%','87.78%','542','334','353','94.62%','14 / 23','15 / 23','29 / 46','38','v2.5','10%','0.25 s'])assert(html.includes(value),value)
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(new Set(ids).size,ids.length)
   for(const url of [github,linkedin,home,malmo,'mailto:'+email,...cases.map(c=>c.url)])
@@ -169,16 +169,49 @@ for(const version of ['v2.3','v2.4']){
   assert.equal(p.tp,version==='v2.3'?76:96)
   assert.equal(test.sensitivity.views.original[version].tp,p.tp)
 }
+const study=json('vision-thread')
+const screw25=study.categories[1]
+assert(study.all.primary_gate.met && screw25.primary_gate.met && screw25.thread_improved)
+assert.equal(screw25.transitions['10'].tp_to_tp,96)
+assert.equal(screw25.transitions['10'].fn_to_tp,10)
+assert.equal(screw25.locations.v24_context_only.counts.misplaced_fixed,3)
+assert.equal(screw25.locations.previous_misses.counts.added_on_target,8)
+assert.equal(screw25.locations.thread_all.counts.lost_locations,0)
+assert.equal(screw25.locations.other_defects.counts.lost_locations,0)
+for(const [i,c] of study.categories.entries()){
+  assert.deepEqual(c['v2.4'].operating,lighting.categories[i]['v2.4'].operating)
+  if(c.name!=='screw')assert.deepEqual(c['v2.4'],c['v2.5'])
+}
+const expectedThreads={thread_side:[23,12,19,7,14],thread_top:[23,16,19,11,15],thread_all:[46,28,38,18,29]}
+for(const [key,values] of Object.entries(expectedThreads)){
+  const c=screw25.locations[key].counts
+  assert.deepEqual([c.defects,c.old_alerts,c.alerts,c.old_located,c.located],values)
+}
+const modes=screw25.sensitivity.views
+assert.equal(Object.keys(modes).length,12)
+for(const [mode,row] of Object.entries(modes)){
+  assert.deepEqual(row['v2.4'],test.sensitivity.views[mode]['v2.4'])
+  assert.equal(row['v2.4'].fp??0,row['v2.5'].fp??0)
+  assert.equal(row['v2.5'].review??0,0)
+  assert(row.thread.located>row.thread.old_located && row.thread.alerts>row.thread.old_alerts)
+  assert.equal(row.thread.lost_locations,0)
+  assert.equal(row.other_defects.lost_locations,0)
+  assert.equal(row.paired.tn_to_fp??0,0)
+  assert.equal(row.paired.tp_to_fn??0,0)
+}
+for(const version of ['v2.4','v2.5']){
+  const all=study.all[version].operating['10'],p=screw25[version].operating['10']
+  assert.deepEqual([all.requested,all.automatic,all.review,all.fp],[353,334,19,3])
+  assert.deepEqual([p.automatic,p.normal,p.defects,p.fp],[160,41,119,1])
+  assert.equal(p.tp,version==='v2.4'?96:106)
+}
 for(const file of ['index.html','en.html']){
   const html=read(file).split('id="benchmark"')[1]
-  assert(html.includes('evidence/vision-lighting.json'))
-  for(const [n,before,after] of target){
-    assert(html.includes(after+' / '+n))
-    for(const hits of [before,after])assert(html.includes((100*hits/n).toFixed(1)+'%'))
-  }
+  assert(html.includes('evidence/vision-thread.json'))
+  for(const [n,,,,located] of Object.values(expectedThreads))assert(html.includes(located+' / '+n))
   for(const key of ['original','90','110']){
-    for(const version of ['v2.3','v2.4']){
-      const stats=test.sensitivity.views[key][version]
+    for(const version of ['v2.4','v2.5']){
+      const stats=modes[key][version]
       assert(html.includes('<td>'+stats.tp+' / '+(stats.fp??0)+'</td>'))
     }
   }
