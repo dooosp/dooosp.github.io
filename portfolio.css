@@ -720,6 +720,10 @@ body:has(dialog[open]){overflow:hidden}
 .study tbody tr{border-top:1px solid #e0eae8}
 .sample td:last-child{color:var(--deep)}
 .study-end{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:5%;background:#102c3a;color:white;border-radius:18px;padding:27px 32px}
+.study-notes{margin-top:15px;line-height:1.55;color:var(--muted)}
+.study-notes summary{cursor:pointer;color:var(--deep);font-weight:700}
+.study-notes p{max-width:86ch;margin:16px 0}
+.study-notes table{max-width:660px}
 .study-end h3{color:#9ef6df;margin-bottom:12px}
 .study-end p,.costs th{color:#e1edec}
 .costs p{font-size:14px;line-height:1.45;margin-top:9px;color:#c2d7d7}

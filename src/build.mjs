@@ -178,16 +178,26 @@ const lightingRows=[['original',t('원본','Original')],['90','−10%'],['110','
   const sample=screw.sensitivity.views[key]
   return `<tr><th scope="row">${label}</th>${versions.map(v=>`<td>${sample[v].tp} / ${sample[v].fp??0}</td>`).join('')}</tr>`
 }).join('')
+const m2=load('vision-m2.json').m2.conditions.original
+const m2Rows=[
+  [t('결함 검출','Detected'),'tp',500],
+  [t('정상 오탐','False alarms'),'fp',500],
+  [t('자동 판정','Automatic'),'automatic',1000]
+].map(([label,key,n])=>`<tr><th scope="row">${label}</th>${['v26','v27'].map(v=>`<td>${m2[v][key]}/${n}</td>`).join('')}</tr>`).join('')
 const studyPage=`<section id="benchmark" class="page study"><div class="wrap">${top('02 &nbsp;/&nbsp; Manufacturing Vision Studio')}
 <div class="study-head"><div class="eyebrow">MVTec AD &nbsp; / &nbsp; ${t('반복 평가','Regression study')} &nbsp; · &nbsp; v2.5 → v2.6</div>
 <h2>${L(benchmarkCopy.title)}</h2><p>${L(benchmarkCopy.lead)}</p></div>
 <div class="samples">${studyRows}</div>
 <div class="study-end">
-<div><h3>${t('경보가 가리킨 한 점을 검증했습니다','Checking one point per alert')}</h3><p>${L(benchmarkCopy.limit)}</p></div>
-<div class="costs"><table><thead><tr><th>${t('나사 160장','160 screws')}</th>${versions.map(v=>`<th>${v} ${t('검출 / 오탐','Hits / FP')}</th>`).join('')}</tr></thead><tbody>${lightingRows}</tbody></table><p>${L(benchmarkCopy.cost)}</p></div></div>
+<div><h3>${t('다른 카메라에서 시험한 M2 전용 모델','A separate model for upright M2 screws')}</h3><p>${L(benchmarkCopy.limit)}</p></div>
+<div class="costs"><table><thead><tr><th scope="col">${t('M2 원본','M2 photos')}</th><th scope="col">v2.6</th><th scope="col">v2.7</th></tr></thead><tbody>${m2Rows}</tbody></table><p>${L(benchmarkCopy.cost)}</p></div></div>
+<details class="screen study-notes"><summary>${t('M2 촬영 조건별 한계와 기존 나사 조명 시험','M2 limitations and the earlier lighting test')}</summary>
+<p>${L(benchmarkCopy.caveat)}</p><table><thead><tr><th>${t('MVTec 나사 160장','160 MVTec screws')}</th>${versions.map(v=>`<th>${v} ${t('검출 / 오탐','Hits / FP')}</th>`).join('')}</tr></thead><tbody>${lightingRows}</tbody></table>
+<p>${t('MVTec 검사에서 초점이 흐린 사진(σ 0.8 px) 160장과 세로 구도 M2 사진 1,000장은 전부 검토로 보냈습니다. 위 M2 결과는 M2 학습 자료로 별도 모델을 훈련한 뒤 얻었습니다.',
+'The MVTec pipeline referred all 160 images at σ 0.8 px blur and all 1,000 upright M2 images for review. The M2 comparison above uses models trained separately on M2.')}</p></details>
 <div class="credit">${ext('https://www.mvtec.com/research-teaching/datasets/mvtec-ad','MVTec AD')} · © 2019 MVTec Software GmbH · ${ext('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}
  · ${ext('https://doi.org/10.17632/2y6mcsyrpy.2','M2 V2')} · Prastio &amp; Indrawan (2026) · ${ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}
-${ext('evidence/vision-relief.json',t('집계 JSON','Aggregate JSON'),'text-link screen')}</div>
+${ext('evidence/vision-relief.json','MVTec JSON','text-link screen')} ${ext('evidence/vision-m2.json','M2 JSON','text-link screen')}</div>
 ${bot(5,ext(home+'#benchmark','dooosp.github.io/#benchmark')+`<span class="stack mono">Bergmann et al. &nbsp; / &nbsp; CVPR 2019</span>`)}
 </div></section>`
 
