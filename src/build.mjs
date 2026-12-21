@@ -35,7 +35,7 @@ const cadArt=`<div class="model">
 <g stroke="#70becc" fill="none" stroke-width="1" mask="url(#fade)" opacity=".36">
 ${Array.from({length:26},(_,i)=>`<path d="M-20 ${i*45-290}l1050 318M-20 ${i*75+38}l1050 -935"/>`).join('')}
 </g></svg>
-<img class="model-img" src="assets/gear.webp" width="1850" height="1480" alt="KS-GH-001 · Gear housing · Rev B" fetchpriority="high">
+<img class="model-img" src="assets/gear.webp" width="1850" height="1480" alt="KS-GH-001 · Gear housing · Rev B" loading="lazy">
 <svg viewBox="0 0 1000 800" class="dims" aria-hidden="true" fill="none" stroke="#82eed4" stroke-width="1.65">
 <path d="M139 347H51M139 551H51M68 347v74m0 55v75M60 355l16-16M60 559l16-16"/>
 <path d="M144 562l-45 68M664 730l-45 68M110 614l227 73m66 22 228 74M110 605v18m521 151v18"/>
@@ -48,10 +48,16 @@ for(const lang of ['ko','en']){
 const en=lang==='en'
 const t=(ko,eng)=>en?eng:ko, L=a=>a[+en], pdf=`TaeHo_Portfolio_${lang.toUpperCase()}.pdf`
 const name=t('장태호','Tae Ho Jang')
+const publicSection=id=>home+'?lang='+lang+'#'+id
 const brand=`<a class="brand" href="#top">${icon('mark')}${name}<span>${t('Tae Ho Jang','장태호')}</span></a>`
 const jump=t('프로젝트','Projects'),about=t('소개','About'),contact=t('연락처','Contact')
 const top=(line)=>`<div class="folio print">${brand}<span>${line}</span></div>`
-const bot=(i,fn='')=>`<footer class="folio base print"><div>${fn||ext(home,'dooosp.github.io')}</div><span>${n(i)} <i>/</i> 07</span></footer>`
+const bot=(i,fn='')=>`<footer class="folio base print"><div>${fn||ext(en?home+'en.html':home,'dooosp.github.io')}</div><span>${n(i)} <i>/</i> 08</span></footer>`
+const tracks=[
+  {key:'wonhwa',label:t('영상 검수','Video QA'),title:'WONHWA',copy:L(cases[0].mini)},
+  {key:'malmo',label:t('한국어 학습','Korean learning'),title:t('말모 · MALMO','MALMO'),copy:L(cases[1].mini)},
+  {key:'cad',label:t('설계·검사 자동화','Engineering automation'),title:'FreeCAD + Vision',copy:t('설계 변경에 따른 재검사 항목을 고르고, 사진에서 부품 결함을 찾습니다.','I flag dimensions to recheck after a design change and locate defects in part images.')},
+]
 const nav=`<header class="screen"><nav class="wrap" aria-label="${t('주 메뉴','Main menu')}">${brand}
 <div class="nav-items"><a href="#work">${jump}</a><a href="#about">${about}</a><a href="#contact">${contact}</a></div>
 <details class="menu-small"><summary aria-label="${t('메뉴','Menu')}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></summary>
@@ -59,43 +65,47 @@ const nav=`<header class="screen"><nav class="wrap" aria-label="${t('주 메뉴'
 <a class="switch" href="${t('en.html','index.html')}" lang="${t('en','ko')}" hreflang="${t('en','ko')}">${t('EN','한국어')}</a>
 <a class="btn mint get-pdf" href="${pdf}" download>PDF ${icon('pdf')}</a></nav></header>`
 const cover=`<section class="cover dark page" id="top"><div class="wrap">
-${top('Engineering portfolio &nbsp; / &nbsp; 2026')}
+${top('AI Product Builder &nbsp; / &nbsp; Portfolio')}
 <div class="hero">
 <div class="pitch">
-<div class="eyebrow"><span class="signal"></span>${t('기계공학 · 제조 소프트웨어','Mechanical engineering &nbsp; / &nbsp; Manufacturing software')}</div>
-<h1>CAD Automation<br><em>&amp; Machine Vision</em></h1>
-<p>${t('설계가 바뀌면 어떤 치수를 다시 재야 할까요? 사진은 언제 사람이 직접 확인해야 할까요? 두 질문에 답하기 위해 설계 파일과 검사 영상을 분석하는 도구를 만들었습니다.', 'Which dimensions need rechecking after a design change? When should a person review a photograph? I built tools to answer both questions from CAD geometry and inspection images.')}</p>
-<div class="actions screen"><a class="btn mint" href="#work">${t('프로젝트 살펴보기','Explore projects')} ${icon('down')}</a>
-<button class="btn outline" data-movie="CAD">${icon('play')} ${t('30초 시연','30s demo')}</button></div>
+<div class="eyebrow"><span class="signal"></span>Creative Tools &nbsp;/&nbsp; EdTech &nbsp;/&nbsp; Automation</div>
+<h1>AI Product<br><em>Builder</em></h1>
+<p>${t('생성형 AI와 함께 영상 검수 도구, 한국어 학습 앱, 설계 자동화 소프트웨어를 만듭니다.', 'I use generative AI to build tools for video review, Korean language learning and engineering automation.')}</p>
+<div class="actions screen"><button class="btn mint" data-movie="WONHWA">${icon('play')} ${t('30초 시연','30s demo')}</button>
+<a class="btn outline" href="#malmo">${t('말모 체험','Try MALMO')} ${icon('down')}</a></div>
 </div>
-<div class="hero-art">
-<div class="art-frame">${cadArt}<img src="assets/aa-B.svg" alt="${t('기어 하우징 단면도 A-A','Gear housing section A-A')}" class="alt-view" hidden>
-<img src="assets/ks-gh-001-B.svg" alt="${t('기어 하우징 4면도','Gear housing drawing')}" class="alt-view" hidden></div>
-<div class="view-nav screen" role="group" aria-label="${t('기어 하우징 보기','Gear housing view')}">${[t('입체도','3D'),t('단면도 A-A','Section A-A'),t('4면도','Four views')].map((v,i)=>`<button aria-pressed="${!i}" data-view="${i}">${v}</button>`).join('')}</div>
-<div class="art-id print mono">KS-GH-001 &nbsp; / &nbsp; REV B &nbsp; / &nbsp; mm</div></div>
+<div class="showcase">
+<div class="shot">
+<img src="late.webp" alt="${t('오른쪽 기와가 받침 위에 떠 있는 지연본','Delayed version with the right tile above its base')}" fetchpriority="high">
+<img src="normal.webp" alt="${t('두 기와가 모두 받침에 닿은 정상본','Original with both tiles on the base')}" hidden>
+<span class="mono">WONHWA &nbsp; / &nbsp; FRAME 73</span></div>
+<div class="shot-meta"><div><b>${t('0.25초의 차이','A quarter-second delay')}</b><small class="screen">${t('73프레임에서 오른쪽 기와를 비교해 보세요.','Compare the right tile at frame 73.')}</small><small class="print">${t('같은 장면에서 오른쪽 기와의 착지가 6프레임 늦었습니다.','The right tile landed six frames late in a test copy.')}</small></div>
+<div class="shot-nav screen" role="group" aria-label="${t('73프레임 비교','Compare frame 73')}">
+<button data-shot="0" aria-pressed="true">${t('지연본','Delayed')}</button><button data-shot="1" aria-pressed="false">${t('정상본','Original')}</button></div></div>
 </div>
-<nav class="ribbon" aria-label="${jump}">${cases.map((p,i)=>`<a href="#${p.key}"><small class="mono">${n(i+1)}</small><span>${p.short}</span>${icon('outbound')}</a>`).join('')}</nav>
-${bot(1,ext(home,'dooosp.github.io')+ext(github,'github.com/dooosp')+ext(linkedin,'linkedin.com/in/taeho-jang'))}
+</div>
+<nav class="ribbon" aria-label="${jump}">${tracks.map((p,i)=>`<a href="#${p.key}"><small class="mono">${n(i+1)}</small><span>${p.title}</span>${icon('outbound')}</a>`).join('')}</nav>
+${bot(1,ext(en?home+'en.html':home,'dooosp.github.io')+ext(github,'github.com/dooosp')+ext(linkedin,'linkedin.com/in/taeho-jang'))}
 </div></section>`
 
 const availability=t('2027년 1월 정규직 합류 가능','Available full-time from January 2027')
 const city=t('서울 · 경기 · 인천','Seoul · Gyeonggi · Incheon')
 const bentoMedia=[
-  `<div class="thumb thumb-cad"><img src="assets/aa-B.svg" alt=""><div class="chip">14 / 17 &nbsp; STEP</div></div>`,
-  `<div class="thumb thumb-vision"><img src="assets/gear-inspection.jpg" alt=""></div>`,
-  `<div class="thumb thumb-video"><img src="late.webp" alt=""><span class="mono">+0.25 s</span></div>`,
+  `<div class="thumb thumb-video"><img src="normal.webp" alt=""><span>+0.25 s</span></div>`,
+  `<div class="thumb practice-thumb"><div><span>말모</span><strong lang="ko">약속은 세 시예요.</strong><small>The appointment is at three.</small></div></div>`,
+  `<div class="thumb thumb-cad"><img src="assets/gear.webp" alt=""><div class="chip">STEP　14 / 17</div></div>`,
 ]
 const overview=`<section class="page overview" id="work"><div class="wrap">
-${top('Selected work &nbsp; / &nbsp; 2026')}
+${top('Selected work')}
 <div class="section-head"><h2>${t('주요 프로젝트','Selected projects')}</h2>
 <span class="availability"><span class="signal"></span>${availability}</span></div>
-<div class="bento">${cases.map((p,i)=>`<a href="#${p.key}" class="tile t-${p.key}">
-<div class="tile-info"><div><span class="mono">${n(i+1)} &nbsp;/&nbsp; ${L(p.tag)}</span>${icon('outbound')}</div>
-<h3>${p.title}</h3><p>${L(p.mini)}</p></div>${bentoMedia[i]}</a>`).join('')}
+<div class="bento">${tracks.map((p,i)=>`<a href="#${p.key}" class="tile t-${p.key}">
+<div class="tile-info"><div><span class="mono">${n(i+1)} &nbsp;/&nbsp; ${p.label}</span>${icon('outbound')}</div>
+<h3>${p.title}</h3><p>${p.copy}</p></div>${bentoMedia[i]}</a>`).join('')}
 <a href="#about" class="tile profile-tile"><div class="tile-info">
 <div><span class="mono">${t('프로필 · 기술','Profile & toolkit')}</span>${icon('outbound')}</div>
-<h3>${name}</h3>
-<p>${t('기계공학 학사 · 한국전력공사 인턴 · 한국어교원 2급','Mechanical engineering · KEPCO intern · Certified Korean teacher')}</p>
+<h3>${t('AI와 일하는 방식','How I work with AI')}</h3>
+<p>${t('제가 기준과 예외를 정하고, AI와 함께 구현한 뒤 입력을 바꿔 결과를 확인합니다.','I define the rules, build with AI and test what happens when I change the inputs.')}</p>
 </div><div class="toolkit"><b>Python &nbsp;·&nbsp; Node.js &nbsp;·&nbsp; Next.js</b><span>FreeCAD &nbsp; / &nbsp; Blender &nbsp; / &nbsp; ${t('생성형 AI','Generative AI')}</span></div></a>
 </div>${bot(2)}</div></section>`
 
@@ -120,6 +130,24 @@ ${cap(t('기와 B &nbsp;/&nbsp; 73프레임에서 비교','TILE B &nbsp;/&nbsp; 
 <div class="numbers">${wins(normal+' → '+late,t('기와 B 착지 프레임','Tile B landing frame'))}${wins(qa['decode.json'].decoded+' MP4',t('전체 재생 검사','Decoded to the end'))}${wins(qa['restore.json'].checked.toLocaleString('en-US'),t('복원 파일 해시 대조','Restored files verified'))}</div>
 </div>`,
 }
+const modelViewer=`<details class="screen model-views"><summary>${t('기어 하우징 입체도와 도면 보기','View housing and drawings')}</summary>
+<div class="art-frame">${cadArt}<img src="assets/aa-B.svg" alt="${t('기어 하우징 단면도 A-A','Gear housing section A-A')}" class="alt-view" hidden>
+<img src="assets/ks-gh-001-B.svg" alt="${t('기어 하우징 4면도','Gear housing drawing')}" class="alt-view" hidden></div>
+<div class="view-nav" role="group" aria-label="${t('기어 하우징 보기','Gear housing view')}">${[t('입체도','3D'),t('단면도 A-A','Section A-A'),t('4면도','Four views')].map((v,i)=>compareButton('view',i,v)).join('')}</div></details>`
+const languageExample=`<div class="lesson">
+<div class="lesson-label mono"><span>말모　/　MALMO</span><span>${t('포트폴리오 예시','Sample exercise')}</span></div>
+<div class="question"><small>${t('읽기 연습','Reading practice')}</small>
+<h4 lang="ko">약속은 세 시예요.</h4>
+<div class="screen"><button class="hint-btn" aria-expanded="false" aria-controls="hint">${t('영어 번역 보기','Show translation')}</button>
+<p id="hint" lang="en" hidden>The appointment is at three.</p></div>
+<p class="print" lang="en">The appointment is at three.</p>
+</div>
+<div class="screen answers"><p>${t('몇 시에 만나기로 했나요?', 'What time is the appointment?')}</p>
+<div role="group" aria-label="${t('시간 선택','Choose a time')}">${[2,3,4].map(v=>`<button data-answer="${v}" aria-pressed="false">${v}${t('시',':00')}</button>`).join('')}</div>
+</div>
+<div class="screen result"><div role="status" aria-live="polite">${t('번역을 보거나 바로 답을 선택하세요.', 'Try the question with or without a translation.')}</div><button data-reset>${t('다시 풀기','Try again')}</button></div>
+<div class="print records"><div><b>${t('혼자 푼 경우','Without translation')}</b><strong>3${t('시 · 혼자 정답',':00 · Independent')}</strong></div><div><b>${t('번역을 본 경우','With translation')}</b><strong>3${t('시 · 도움받은 정답',':00 · Assisted')}</strong></div></div>
+</div>`
 const figureControls={
   cad:[t('설계 비교','Scenario'),[t('Rev A 기준','Rev A'),t('Rev B 변경','Rev B · ECN'),t('리비전 미증가 차단','Blocked edit')],1],
   vision:[t('검사 이미지','Inspection'),[t('기준과 비교','Compare'),t('차이 마스크','Mask')]],
@@ -139,7 +167,9 @@ function pipeline(p){
  return `<ol class="flow" aria-label="${t('처리 과정','Workflow')}">${labels.map((label,i)=>`<li>${icon(p.icons[i])}<span>${label}</span>${i===3?'':`<svg class="step" viewBox="0 0 100 14" aria-hidden="true"><path d="M0 7h98m-7-6 7 6-7 6" stroke="currentColor" fill="none" stroke-width="1.9"/></svg>`}</li>`).join('')}</ol>`
 }
 function project(p,i){
- const num=n(i+1),linkText=p.url.replace('https://','').replace('/#','#').replace(/\/$/,'')
+ const num=['01','02','03A','03B'][i]
+ const displayProof=p.key!=='malmo'?L(p.proof):`<span class="screen">${L(p.proof)}</span><span class="print">${t('번역을 보고 3시를 고르면 정답으로 인정하되, 혼자 맞힌 문항에는 세지 않습니다.','A learner who opens the translation and picks 3:00 gets credit for a correct answer, but not for an independent one.')}</span>`
+ const linkText=p.url.replace('https://','').replace('/#','#').replace(/\/$/,'')
  return `<section class="page project" id="${p.key}">
  <div class="wrap">${top(num+' &nbsp;/&nbsp; '+L(p.tag))}
  <div class="case-grid">
@@ -148,11 +178,11 @@ function project(p,i){
  ${pipeline(p)}
  <dl class="roles"><div><dt>${t('직접 설계','My role')}</dt><dd>${L(p.own)}</dd></div>
  <div><dt>${t('AI 활용','AI support')}</dt><dd>${L(p.ai)}</dd></div></dl>
- <div class="validation"><h4>${icon('check')}${t('검증 결과','What I verified')}</h4><p>${L(p.proof)}</p></div>
- <div class="sources screen">${p.key==='wonhwa'?'':source(p)} ${fileLink(p)} ${p.movie?`<button data-movie="${p.movie}" class="text-link">${icon('play')} ${t('30초 시연','30s demo')}</button>`:''}</div>
+ <div class="validation"><h4>${icon('check')}${p.key==='malmo'?t('직접 확인하기','Try the rule'):t('검증 결과','What I verified')}</h4><p>${displayProof}</p></div>
+ <div class="sources screen">${p.key==='malmo'?ext(malmo,t('말모 앱 열기','Open MALMO'),'text-link'):p.key==='wonhwa'?'':source(p)} ${fileLink(p)} ${p.movie?`<button data-movie="${p.movie}" class="text-link">${icon('play')} ${t('30초 시연','30s demo')}</button>`:''}</div>
  </div>
- <div class="illustration"><div class="canvas">${figures[p.key]}</div>${interactive(p)}</div></div>
- ${bot(i===2?6:i+3,ext(p.url,linkText)+`<span class="stack mono">${p.stack}</span>`)}
+ <div class="illustration">${p.key==='malmo'?languageExample:`<div class="canvas">${figures[p.key]}</div>${interactive(p)}${p.key==='cad'?modelViewer:''}`}</div></div>
+ ${bot(i+3,(p.key==='wonhwa'?ext(publicSection('wonhwa'),linkText)+ext(home+'WONHWA_30s.mp4',t('30초 영상','30s video')):ext(p.url,linkText))+(p.key==='malmo'?ext(publicSection('malmo'),t('예시 풀어 보기','Try the example')):'')+`<span class="stack mono">${p.stack}</span>`)}
  </div></section>`
 }
 
@@ -184,7 +214,7 @@ const m2Rows=[
   [t('정상 오탐','False alarms'),'fp',500],
   [t('자동 판정','Automatic'),'automatic',1000]
 ].map(([label,key,n])=>`<tr><th scope="row">${label}</th>${['v26','v27'].map(v=>`<td>${m2[v][key]}/${n}</td>`).join('')}</tr>`).join('')
-const studyPage=`<section id="benchmark" class="page study"><div class="wrap">${top('02 &nbsp;/&nbsp; Manufacturing Vision Studio')}
+const studyPage=`<section id="benchmark" class="page study"><div class="wrap">${top('03B &nbsp;/&nbsp; Manufacturing Vision Studio')}
 <div class="study-head"><div class="eyebrow">MVTec AD &nbsp; / &nbsp; ${t('반복 평가','Regression study')} &nbsp; · &nbsp; v2.5 → v2.6</div>
 <h2>${L(benchmarkCopy.title)}</h2><p>${L(benchmarkCopy.lead)}</p></div>
 <div class="samples">${studyRows}</div>
@@ -198,7 +228,7 @@ const studyPage=`<section id="benchmark" class="page study"><div class="wrap">${
 <div class="credit">${ext('https://www.mvtec.com/research-teaching/datasets/mvtec-ad','MVTec AD')} · © 2019 MVTec Software GmbH · ${ext('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}
  · ${ext('https://doi.org/10.17632/2y6mcsyrpy.2','M2 V2')} · Prastio &amp; Indrawan (2026) · ${ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}
 ${ext('evidence/vision-relief.json','MVTec JSON','text-link screen')} ${ext('evidence/vision-m2.json','M2 JSON','text-link screen')}</div>
-${bot(5,ext(home+'#benchmark','dooosp.github.io/#benchmark')+`<span class="stack mono">Bergmann et al. &nbsp; / &nbsp; CVPR 2019</span>`)}
+${bot(7,ext(publicSection('benchmark'),'dooosp.github.io/#benchmark')+`<span class="stack mono">Bergmann et al. &nbsp; / &nbsp; CVPR 2019</span>`)}
 </div></section>`
 
 const close=`<section class="page dark about" id="about"><div class="wrap">${top('Background &nbsp; / &nbsp; Contact')}
@@ -207,14 +237,14 @@ const close=`<section class="page dark about" id="about"><div class="wrap">${top
 </div><div class="contact" id="contact"><div class="eyebrow">Contact</div><h2>${name}</h2>
 <div class="enter"><span class="signal"></span>${availability}</div><p>${city}</p>
 <a class="mail" href="mailto:${email}">${email} ${icon('outbound')}</a>
-<div class="contact-bottom"><div>${ext(home,'dooosp.github.io') }${ext(github,'github.com/dooosp') }${ext(linkedin,'linkedin.com/in/taeho-jang')}</div>
+<div class="contact-bottom"><div>${ext(en?home+'en.html':home,'dooosp.github.io') }${ext(github,'github.com/dooosp') }${ext(linkedin,'linkedin.com/in/taeho-jang')}</div>
 <a class="qr" href="${home}"><img src="assets/portfolio-qr.svg" alt="${t('포트폴리오 웹사이트 QR 코드','Portfolio website QR code')}"></a></div>
-<div class="side-links screen">${t('기타 프로젝트','Other side projects')} &nbsp; <a id="b2b" href="${github}/b2b-lead-agent">B2B Lead Agent</a> · <a id="malmo" href="${malmo}">MALMO</a></div><div class="pdfs screen"><a href="TaeHo_Portfolio_KO.pdf" download>한국어 PDF ${icon('pdf')}</a><a href="TaeHo_Portfolio_EN.pdf" download>English PDF ${icon('pdf')}</a></div>
-</div></div>${bot(7,`<span>CAD Automation &amp; Machine Vision</span>`)}
+<div class="side-links screen">${t('기타 프로젝트','Other work')} &nbsp; <a id="b2b" href="${github}/b2b-lead-agent">B2B Lead Agent</a></div><div class="pdfs screen"><a href="TaeHo_Portfolio_KO.pdf" download>한국어 PDF ${icon('pdf')}</a><a href="TaeHo_Portfolio_EN.pdf" download>English PDF ${icon('pdf')}</a></div>
+</div></div>${bot(8,`<span>AI Product Builder</span>`)}
 <div class="end screen"><span>© 2026 Tae Ho Jang</span><a href="#top">${t('처음으로','Back to top')} ${icon('down')}</a></div>
 </div></section>`
-const title=name+' · CAD Automation & Machine Vision'
-const description=t('장태호의 기계공학 포트폴리오. 외부 STEP 17개와 검사 영상 353장으로 설계 변경과 자동 판정의 한계를 검증했습니다.', 'Tae Ho Jang’s engineering portfolio. CAD revision checks on 17 external STEP models, visual inspection on 353 images and a film timing test.')
+const title=name+' · AI Product Builder'
+const description=t('장태호 | 생성형 AI와 함께 만든 영상 검수 도구 WONHWA, 한국어 학습 앱 말모, FreeCAD 설계 자동화와 부품 검사를 소개합니다.', 'Tae Ho Jang builds with generative AI. Try a video timing check, a Korean lesson and interactive engineering examples.')
 write(en?'en.html':'index.html',`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}">
@@ -223,12 +253,12 @@ write(en?'en.html':'index.html',`<!doctype html>
 <link rel="alternate" hreflang="ko" href="${home}"><meta property="og:type" content="website">
 <meta property="og:title" content="${title}"><meta property="og:url" content="${home}${en?'en.html':''}">
 <meta property="og:description" content="${description}"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="${home}cover.png"><link rel="preload" href="fonts/latin-800.woff2" as="font" crossorigin>
+<meta property="og:image" content="${home}builder-cover.png"><link rel="preload" href="fonts/latin-800.woff2" as="font" crossorigin>
 ${en?'':'<link rel="preload" href="fonts/kr-500.woff2" as="font" crossorigin>'}
 <script>if(new URLSearchParams(location.search).get("lang")==="${en?'ko':'en'}")location.replace("${en?'index.html':'en.html'}"+location.hash)</script>
 <link rel="stylesheet" href="portfolio.css"><script defer src="site.js"></script></head>
 <body><a class="skip screen" href="#work">${t('프로젝트로 건너뛰기','Skip to projects')}</a>${nav}
-<main>${cover}${overview}${project(cases[0],0)}${project(cases[1],1)}${studyPage}${project(cases[2],2)}${close}</main>
+<main>${cover}${overview}${cases.map(project).join('')}${studyPage}${close}</main>
 <dialog class="screen" aria-labelledby="film-title"><div><h2 id="film-title"></h2><button aria-label="${t('닫기','Close')}" data-close>${icon('x')}</button></div>
 <video controls playsinline preload="none"></video></dialog>
 </body></html>

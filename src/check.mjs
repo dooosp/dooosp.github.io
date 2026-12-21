@@ -7,17 +7,24 @@ const json=name=>JSON.parse(read('evidence/'+name+'.json'))
 for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
   const html=read(file)
   assert(html.includes('lang="'+lang+'"'))
-  assert.equal(html.match(/class="[^"]*\bpage\b[^"]*"/g).length,7)
-  assert.equal(html.match(/class="flow"/g).length,3)
+  assert.equal(html.match(/class="[^"]*\bpage\b[^"]*"/g).length,8)
+  assert.equal(html.match(/class="flow"/g).length,4)
   const projects=[...html.matchAll(/<section class="page project" id="([^"]+)"/g)].map(m=>m[1])
-  assert.deepEqual(projects,['cad','vision','wonhwa'])
+  assert.deepEqual(projects,['wonhwa','malmo','cad','vision'])
   assert.deepEqual([...html.matchAll(/<section [^>]*id="([^"]+)"/g)].map(m=>m[1]),
-    ['top','work','cad','vision','benchmark','wonhwa','about'])
-  for(const id of ['malmo','b2b'])assert(html.includes('<a id="'+id+'" href="'))
+    ['top','work','wonhwa','malmo','cad','vision','benchmark','about'])
+  assert(html.includes('<a id="b2b" href="'))
   for(const value of ['14 / 17','98.81%','87.78%','542','334','353','94.62%','18 / 23','20 / 23','38 / 46','43','v2.6','295/500','24/500','v2.7','357/500','8/500','999/1000','16','18','10%','0.25 s'])assert(html.includes(value),value)
+  assert(html.includes(' · AI Product Builder</title>'))
+  assert(html.includes('href="#malmo"'))
+  assert(html.includes('data-movie="WONHWA"'))
+  assert.equal(html.match(/data-answer=/g).length,3)
+  assert.equal(html.match(/data-view=/g).length,3)
+  assert.equal(html.match(/class="folio base print"/g).length,8)
+  assert(existsSync('builder-cover.png'))
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(new Set(ids).size,ids.length)
-  for(const url of [github,linkedin,home,malmo,'mailto:'+email,...cases.map(c=>c.url)])
+  for(const url of [github,linkedin,home,malmo,'mailto:'+email,home+'?lang='+lang+'#malmo',home+'?lang='+lang+'#benchmark',...cases.map(c=>c.key==='wonhwa'?home+'?lang='+lang+'#wonhwa':c.url)])
     assert(html.includes('href="'+url+'"'),url)
   for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(url.startsWith('#'))assert(ids.includes(url.slice(1)),url)
@@ -27,7 +34,7 @@ for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
     for(const suffix of ['.vtt','.webp','_30s.mp4'])assert(existsSync(movie+suffix))
   }
   const pdf=readFileSync('TaeHo_Portfolio_'+lang.toUpperCase()+'.pdf')
-  assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,7)
+  assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,8)
   assert(!pdf.includes('localhost')&&!pdf.includes('127.0.0.1'))
   assert.equal(pdf.subarray(0,5).toString(),'%PDF-')
 }
@@ -287,4 +294,4 @@ for(const file of ['index.html','en.html']){
   }
 }
 }
-console.log('Verified both seven-page portfolios, project evidence, automatic decisions and screw detection results.')
+console.log('Verified both eight-page portfolios, project evidence, automatic decisions and screw detection results.')

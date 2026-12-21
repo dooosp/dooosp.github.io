@@ -86,3 +86,43 @@ modal.onclose=()=>{
   video.replaceChildren()
   video.load()
 }
+
+// Matched frames from the controlled timing test.
+toggleGroup('[data-shot]', i => {
+  all('.shot img').forEach((img,j) => img.hidden = i!==j)
+})
+
+// A local illustration of MALMO's distinction between assisted and independent answers.
+// The example never sends a response to the app or writes to a learner's history.
+const lesson = one('.lesson')
+const hintButton = one('.hint-btn',lesson), hint = one('#hint',lesson)
+const feedback = one('[role=status]',lesson), initialMessage = feedback.textContent
+const buttons = all('[data-answer]',lesson)
+let translationUsed = false
+hintButton.addEventListener('click',()=>{
+  translationUsed = true
+  hint.hidden = !hint.hidden
+  hintButton.setAttribute('aria-expanded', String(!hint.hidden))
+  hintButton.textContent = hint.hidden?text('영어 번역 보기','Show translation'):text('영어 번역 닫기','Hide translation')
+  feedback.dataset.state = ''
+  feedback.textContent = text('이제 답을 고르면 번역을 본 기록이 남습니다.','Your next answer will count as assisted.')
+  buttons.forEach(btn=>btn.setAttribute('aria-pressed','false'))
+})
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  buttons.forEach(other=>other.setAttribute('aria-pressed',String(btn===other)))
+  const correct=btn.dataset.answer==='3'
+  feedback.dataset.state=correct?'correct':'retry'
+  feedback.textContent = !correct?text('시간을 다시 확인해 보세요.', 'Check the time and try again.'):
+    translationUsed?text('정답입니다. 번역을 보고 맞힌 답으로 구분합니다.', 'Correct. This answer counts as assisted.'):
+      text('정답입니다. 혼자 맞힌 답으로 구분합니다.', 'Correct. This answer counts as independent.')
+}))
+one('[data-reset]',lesson).addEventListener('click',()=>{
+  translationUsed = false
+  hint.hidden = true
+  hintButton.setAttribute('aria-expanded','false')
+  hintButton.textContent = text('영어 번역 보기','Show translation')
+  feedback.dataset.state = ''
+  feedback.textContent = initialMessage
+  buttons.forEach(btn=>btn.setAttribute('aria-pressed','false'))
+  hintButton.focus({preventScroll:true})
+})
