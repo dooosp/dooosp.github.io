@@ -28,11 +28,12 @@
     },
     "step_sha256": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8",
     "stl_sha256": "a2f379de2f04235dd6ea250b8b051e8b76c7852c7ea5e785b10664140fd65481",
-    "config_sha256": "14e91600b06e501b00086ee2f2d2bede5c62a28bb38cdfeac1f23c1780bc3397",
     "drawing_svg_sha256": "8de624d8b35e5871c2ad864c9028d724871a9ded8d79718de119f03affe74cb4",
     "drawing_intent_sha256": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
-    "review_pack_sha256": "bf0e1362dd8ebbb98593ed3efe41f4f018771ce6ff123982b4a62a1ca766c42b",
+    "config_sha256": "14e91600b06e501b00086ee2f2d2bede5c62a28bb38cdfeac1f23c1780bc3397",
+    "review_pack_sha256": "02674c580450a0d5de4ea97c4b58b70a0ff2bbb1007a36ddbd29246c349a4b69",
     "drawing_quality": "pass",
+    "drawing_quality_source": "archived drawing, unchanged inputs",
     "source": "output/ks-gh-001/rev_a/KS-GH-001.step",
     "dimensions": [
       {
@@ -249,11 +250,12 @@
     },
     "step_sha256": "2e9060d13dd1ea100f9ff930bcf6b29348266fc0795cf80cd54efb611b7e350d",
     "stl_sha256": "ea895ae7561eefdff05db09205d7ef4a110d47cfa1f92cc9f40ada1820f4f54e",
-    "config_sha256": "1475ce39f5c4584840129f63d2494997e0234282e5da50a201cc7400ba355a49",
     "drawing_svg_sha256": "2be3b39a7c7827b3d1ef4f51c4297aef02d9defdc01d4ccd76e1e045bc6c4781",
     "drawing_intent_sha256": "1f5884e50f3afa4c7a7ba95de562eee83bb5a83977c8d47120eec94273e36dc7",
-    "review_pack_sha256": "26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef",
+    "config_sha256": "1475ce39f5c4584840129f63d2494997e0234282e5da50a201cc7400ba355a49",
+    "review_pack_sha256": "0830c31a5d37c141ae893fc50b31f848fada9e6afda2b9933e4ab1dd4c77d358",
     "drawing_quality": "pass",
+    "drawing_quality_source": "archived drawing, unchanged inputs",
     "source": "output/ks-gh-001/rev_b/KS-GH-001.step",
     "dimensions": [
       {
@@ -470,11 +472,12 @@
     },
     "step_sha256": "9abd23ff63678defeee6130ebe60018988d33352ee5204006c4c0577b1620adf",
     "stl_sha256": "a2f379de2f04235dd6ea250b8b051e8b76c7852c7ea5e785b10664140fd65481",
-    "config_sha256": "4e1d22627133737496bd5613d8c28c6582044d2bb452ce5333342a212856d0f6",
     "drawing_svg_sha256": "8de624d8b35e5871c2ad864c9028d724871a9ded8d79718de119f03affe74cb4",
     "drawing_intent_sha256": "a5e1625c9c830970009c751ef688309646daf1d6311358cab2a124f182ee21b5",
-    "review_pack_sha256": "8ca5408325b6c8cdd6fb9a237055d514d6e785f40e0e63626f925f3abced99b1",
+    "config_sha256": "4e1d22627133737496bd5613d8c28c6582044d2bb452ce5333342a212856d0f6",
+    "review_pack_sha256": "7b1dfeeeabfed8aaa48edc3852a87bdc552fb056ec76fd625d0cd7c20e14939b",
     "drawing_quality": "pass",
+    "drawing_quality_source": "archived drawing, unchanged inputs",
     "source": "output/ks-gh-001/untracked/KS-GH-001.step",
     "dimensions": [
       {

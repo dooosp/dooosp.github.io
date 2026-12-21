@@ -7,8 +7,14 @@ const json=name=>JSON.parse(read('evidence/'+name+'.json'))
 for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
   const html=read(file)
   assert(html.includes('lang="'+lang+'"'))
-  assert.equal(html.match(/class="[^"]*\bpage\b[^"]*"/g).length,8)
-  assert.equal(html.match(/class="flow"/g).length,5)
+  assert.equal(html.match(/class="[^"]*\bpage\b[^"]*"/g).length,7)
+  assert.equal(html.match(/class="flow"/g).length,3)
+  const projects=[...html.matchAll(/<section class="page project" id="([^"]+)"/g)].map(m=>m[1])
+  assert.deepEqual(projects,['cad','vision','wonhwa'])
+  assert.deepEqual([...html.matchAll(/<section [^>]*id="([^"]+)"/g)].map(m=>m[1]),
+    ['top','work','cad','vision','benchmark','wonhwa','about'])
+  for(const id of ['malmo','b2b'])assert(html.includes('<a id="'+id+'" href="'))
+  for(const value of ['14 / 17','98.81%','87.78%','542','334','353','94.62%','44 / 119','49','q95','q90','0.25 s'])assert(html.includes(value),value)
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(new Set(ids).size,ids.length)
   for(const url of [github,linkedin,home,malmo,'mailto:'+email,...cases.map(c=>c.url)])
@@ -21,6 +27,8 @@ for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
     for(const suffix of ['.vtt','.webp','_30s.mp4'])assert(existsSync(movie+suffix))
   }
   const pdf=readFileSync('TaeHo_Portfolio_'+lang.toUpperCase()+'.pdf')
+  assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,7)
+  assert(!pdf.includes('localhost')&&!pdf.includes('127.0.0.1'))
   assert.equal(pdf.subarray(0,5).toString(),'%PDF-')
 }
 for(const [,font] of read('portfolio.css').matchAll(/url\((fonts\/[^)]+)\)/g))assert(existsSync(font),font)
@@ -67,4 +75,73 @@ const [numerator,denominator]=shot.normal.media.fps.split('/').map(Number)
 assert.equal(numerator/denominator,24)
 assert.equal((shot.fault.contacts.tile_B.first-shot.normal.contacts.tile_B.first)*denominator/numerator,0.25)
 assert.deepEqual(json('demo-excerpt').revisions.map(r=>r.fit.result),['FIT','INSUFFICIENT_EVIDENCE','NOT_FIT'])
-console.log('Verified local files, links, section IDs and project evidence in both languages.')
+
+
+// Direct STEP measurements carry no package identity or tolerance authority.
+const sameStep=json('direct-aa'), changedStep=json('direct-ab')
+assert.equal(sameStep.geometry_change_count,0)
+assert.equal(changedStep.geometry_change_count,1)
+// The translated axis changes six distances. The Ø60 and Ø50 seats identify the pair.
+assert.equal(changedStep.center_distance_changes.length,6)
+const seatPairs=changedStep.center_distance_changes.filter(x=>
+  [x.axis_a_max_diameter_mm,x.axis_b_max_diameter_mm].sort().join(',')==='50,60')
+assert.deepEqual(seatPairs.map(x=>[x.before_distance_mm,x.after_distance_mm,x.delta_mm]),[[60,62,2]])
+assert(changedStep.reinspection_required && changedStep.approval_blocked && changedStep.auto_pass_blocked)
+assert.equal(json('direct-ab-impact').summary.decision,'blocked_insufficient_identity_or_inputs')
+assert.equal(json('direct-aa-impact').reinspection_plan.status,'blocked')
+assert.equal(json('step-review').rev_a.review_pack_sha256,rev.baseline.source_hashes.review_pack)
+assert.equal(json('step-review').rev_a.drawing_svg_sha256,digest('evidence/gear/TechDraw-A.svg'))
+const dfm=read('evidence/dfm.log'), log=read('evidence/commands.log')
+assert(log.includes(dfm.trim()))
+assert.equal((dfm.match(/depth=70\.0mm/g)||[]).length,8)
+assert.equal((dfm.match(/depth=80\.0mm/g)||[]).length,2)
+assert.equal((dfm.match(/DFM-02 .*5\.0mm < required 10\.0mm/g)||[]).length,2)
+assert(!dfm.includes('depth=90.0mm'))
+assert.equal((log.match(/^\[exit 1\]$/gm)||[]).length,2)
+assert.equal((log.match(/^\$ node bin\/fcad.js/gm)||[]).length,17)
+assert(!log.includes('/Users/'))
+
+for(const [side,key] of [['baseline','rev_a'],['candidate','rev_b']]){
+  const original=json('step-review')[key]
+  assert.equal(json('direct-ab-impact')[side].source_hashes.step,original.step_sha256)
+}
+const benchmark=json('external-step')
+assert.equal(benchmark.models.length,17)
+assert.equal(new Set(benchmark.models.map(m=>m.observed_sha256)).size,17)
+assert(benchmark.models.every(m=>m.observed_sha256===m.expected_sha256))
+assert.equal(benchmark.models.filter(m=>m.evaluation.verdict==='match').length,14)
+assert.equal(benchmark.models.filter(m=>m.evaluation.verdict==='partial').length,3)
+const comparison=json('vision-benchmark')
+assert.deepEqual(comparison.categories.map(c=>[c.name,c.n,c.v2.scored,c.v2.review]),[
+  ['metal_nut',115,14,101],['screw',160,18,142],['grid',78,1,78]])
+assert.equal(comparison.categories[2].v2.image_auroc,null)
+const experiment=json('vision-comparison')
+assert.deepEqual(experiment.categories.map(c=>[c.name,c.n,c.v2_automatic]),[
+  ['metal_nut',115,14],['screw',160,18],['grid',78,0]])
+const screw=experiment.categories[1]
+const [primary,secondary]=['10','100'].map(k=>screw['v2.2'].operating[k])
+assert.deepEqual([primary.tp,primary.fn,primary.fp,secondary.tp,secondary.fn,secondary.fp],[44,75,1,86,33,3])
+const kinds=screw.by_kind['10']
+assert.equal(kinds.scratch_head.requested+kinds.scratch_neck.requested,49)
+assert.equal(kinds.scratch_head.alerts+kinds.scratch_neck.alerts,0)
+assert.equal(Object.values(kinds).reduce((n,k)=>n+k.lost_true_positives,0),3)
+for(const file of ['index.html','en.html']){
+  const html=read(file).split('id="benchmark"')[1]
+  assert(html.includes('evidence/vision-comparison.json'))
+  for(const version of ['v2.1','v2.2']){
+    let automatic=0
+    for(const row of experiment.categories){
+      const v=row[version],p=v.operating['10']
+      assert.equal(p.tp+p.fn+p.tn+p.fp,p.automatic)
+      assert.equal(p.automatic+p.review,row.n)
+      automatic+=p.automatic
+      assert(html.includes(v.scored.image.auroc.toFixed(3)))
+      if(version==='v2.2')assert(html.includes(p.tp+' / '+p.defects))
+    }
+    assert.equal(automatic,334)
+  }
+  for(const point of [primary,secondary]){
+    assert(html.includes(((10*point.fn+point.fp)/point.requested).toFixed(3)))
+  }
+}
+console.log('Verified both seven-page portfolios, project evidence, automatic decisions and screw detection results.')

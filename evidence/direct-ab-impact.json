@@ -1,0 +1,241 @@
+{
+  "artifact_type": "revision_impact_report",
+  "baseline": {
+    "artifact_refs": [
+      "step-input/baseline.step"
+    ],
+    "package_slug": null,
+    "part_id": null,
+    "revision": null,
+    "source_hashes": {
+      "step": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8"
+    }
+  },
+  "boundaries": {
+    "canonical_artifacts_mutated": false,
+    "evidence_superseded": false,
+    "existing_evidence_mutated": false,
+    "generated_review_artifact": true,
+    "inspection_evidence_attached": false,
+    "measured_values_generated": false,
+    "readiness_regenerated": false,
+    "release_published": false
+  },
+  "candidate": {
+    "artifact_refs": [
+      "step-input/candidate.step"
+    ],
+    "package_slug": null,
+    "part_id": null,
+    "revision": null,
+    "source_hashes": {
+      "step": "2e9060d13dd1ea100f9ff930bcf6b29348266fc0795cf80cd54efb611b7e350d"
+    }
+  },
+  "changes": [
+    {
+      "affected_entity_id": "geom:axis_pair_1_2",
+      "after_value": 62,
+      "baseline_source_ref": "step-input/baseline.step",
+      "before_value": 60,
+      "candidate_source_ref": "step-input/candidate.step",
+      "change_id": "chg_19fbe694baa36a7e16175d3577b2fea2b7c48f1165ef340415128866c4a633dc",
+      "change_type": "nominal_dimension_change",
+      "determinability": "determined",
+      "rationale": "Parallel bore center distance between geom:hole_axis_1 and geom:hole_axis_2 changed from 60 mm to 62 mm (signed delta +2 mm); tolerance and datum authority remain unresolved in STEP-only comparison.",
+      "required_action": "reinspect",
+      "severity": "high",
+      "source_hashes": {
+        "baseline": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8",
+        "candidate": "2e9060d13dd1ea100f9ff930bcf6b29348266fc0795cf80cd54efb611b7e350d"
+      },
+      "unit": "mm"
+    },
+    {
+      "affected_entity_id": null,
+      "after_value": {
+        "identity_state": "unresolved_requires_authoritative_package_and_revision",
+        "source_sha256": "2e9060d13dd1ea100f9ff930bcf6b29348266fc0795cf80cd54efb611b7e350d"
+      },
+      "baseline_source_ref": "step-input/baseline.step",
+      "before_value": {
+        "identity_state": "missing_from_step_geometry",
+        "source_sha256": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8"
+      },
+      "candidate_source_ref": "step-input/candidate.step",
+      "change_id": "chg_4833281334f1dcceafa0b5b0d7f97f20b919f3b56ea681f9b8f4f7525aaffa6b",
+      "change_type": "unresolved_identity_change",
+      "determinability": "unable_to_determine",
+      "rationale": "Pure STEP geometry does not carry authoritative package, part, revision, tolerance, or datum records; human identity binding is required before inspection authorization or release.",
+      "required_action": "resolve_identity_or_inputs",
+      "severity": "blocking",
+      "source_hashes": {
+        "baseline": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8",
+        "candidate": "2e9060d13dd1ea100f9ff930bcf6b29348266fc0795cf80cd54efb611b7e350d"
+      },
+      "unit": null
+    },
+    {
+      "affected_entity_id": "geom:hole_axis_2",
+      "after_value": {
+        "axis_anchor_mm": [
+          112,
+          60,
+          0
+        ],
+        "center_delta_mm": 2,
+        "center_mm": [
+          112,
+          60,
+          40
+        ],
+        "coaxial_segment_count": 2,
+        "displacement_vector_mm": [
+          2,
+          0,
+          0
+        ]
+      },
+      "baseline_source_ref": "step-input/baseline.step",
+      "before_value": {
+        "axis_anchor_mm": [
+          110,
+          60,
+          0
+        ],
+        "center_mm": [
+          110,
+          60,
+          40
+        ]
+      },
+      "candidate_source_ref": "step-input/candidate.step",
+      "change_id": "chg_b0520db75cdd0aa6a431558961d021a800abe0ee31ddb675032cd0c90c7a516a",
+      "change_type": "geometry_feature_modified",
+      "determinability": "determined",
+      "rationale": "Check lateral position of geom:hole_axis_2 after a 3D shift of 2 mm. STEP geometry alone cannot establish tolerance or datum authority.",
+      "required_action": "reinspect",
+      "severity": "high",
+      "source_hashes": {
+        "baseline": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8",
+        "candidate": "2e9060d13dd1ea100f9ff930bcf6b29348266fc0795cf80cd54efb611b7e350d"
+      },
+      "unit": "mm"
+    }
+  ],
+  "evidence_applicability": {
+    "assessments": [
+      {
+        "applicability_status": "reinspection_required",
+        "assessment_id": "asm_3b179eae3f4d2c849f3688473f3843b290b143612a7c05e730e0c39d8a021749",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": null,
+        "candidate_package_revision": null,
+        "evidence_or_characteristic_id": "geom:axis_pair_1_2",
+        "human_decision_required": true,
+        "rationale": "Parallel bore center distance between geom:hole_axis_1 and geom:hole_axis_2 changed from 60 mm to 62 mm (signed delta +2 mm); tolerance and datum authority remain unresolved in STEP-only comparison. Pure STEP comparison carries no authoritative evidence linkage or tolerance records.",
+        "reinspection_action": "Schedule dimensional reinspection candidate for geom:axis_pair_1_2 after authoritative part identity, revision, tolerance, and datum binding.",
+        "related_change_ids": [
+          "chg_19fbe694baa36a7e16175d3577b2fea2b7c48f1165ef340415128866c4a633dc"
+        ],
+        "source_envelope_or_receipt_ref": null
+      },
+      {
+        "applicability_status": "reinspection_required",
+        "assessment_id": "asm_b8eb61ce5c69800fe21cdb2ff6742ae8faa11013e31b69e90039976cb42b3ef5",
+        "authoritative_evidence_state_changed": false,
+        "baseline_package_revision": null,
+        "candidate_package_revision": null,
+        "evidence_or_characteristic_id": "geom:hole_axis_2",
+        "human_decision_required": true,
+        "rationale": "Check lateral position of geom:hole_axis_2 after a 3D shift of 2 mm. STEP geometry alone cannot establish tolerance or datum authority. Pure STEP comparison carries no authoritative evidence linkage or tolerance records.",
+        "reinspection_action": "Schedule dimensional reinspection candidate for geom:hole_axis_2 after authoritative part identity, revision, tolerance, and datum binding.",
+        "related_change_ids": [
+          "chg_b0520db75cdd0aa6a431558961d021a800abe0ee31ddb675032cd0c90c7a516a"
+        ],
+        "source_envelope_or_receipt_ref": null
+      }
+    ],
+    "authoritative_evidence_state_changed": false
+  },
+  "generated_at": "2026-12-20T07:11:40.225Z",
+  "reinspection_plan": {
+    "human_authorization_required": true,
+    "items": [
+      {
+        "affected_entity_id": "geom:axis_pair_1_2",
+        "attachment_authorization_required": true,
+        "candidate_revision": null,
+        "execution_status": "not_started",
+        "human_reviewer_required": true,
+        "nominal_value": 62,
+        "package_slug": null,
+        "plan_item_id": "rpi_42136b0713c37f9354fab9834dd11978bf3a0a9feb6292f2cf5a0a8de310821d",
+        "readiness_regeneration_required_later": true,
+        "reason": "Parallel bore center distance between geom:hole_axis_1 and geom:hole_axis_2 changed from 60 mm to 62 mm (signed delta +2 mm); tolerance and datum authority remain unresolved in STEP-only comparison. Approval and auto-pass remain blocked until authoritative part/revision identity and tolerances are supplied.",
+        "recommended_inspection_scope": "Verify inter-axis center distance between geom:hole_axis_1 and geom:hole_axis_2 (nominal 62 mm) once authoritative tolerances and datums are bound.",
+        "related_change_ids": [
+          "chg_19fbe694baa36a7e16175d3577b2fea2b7c48f1165ef340415128866c4a633dc"
+        ],
+        "required_evidence_fields": [
+          "inspector_reference",
+          "measured_unit",
+          "measured_value",
+          "method_used",
+          "result",
+          "reviewer_reference",
+          "source_file_sha256"
+        ],
+        "source_artifact_refs": [
+          "step-input/baseline.step",
+          "step-input/candidate.step"
+        ],
+        "specification_ref": null,
+        "suggested_method": "CMM coordinate bore-axis distance measurement (advisory; authoritative method requires drawing)",
+        "tolerance": null
+      },
+      {
+        "affected_entity_id": "geom:hole_axis_2",
+        "attachment_authorization_required": true,
+        "candidate_revision": null,
+        "execution_status": "not_started",
+        "human_reviewer_required": true,
+        "nominal_value": null,
+        "package_slug": null,
+        "plan_item_id": "rpi_ff52d3384ef8a20fd8f1c7595f580670ab79224ea78e9eda2d9647d5294c3a58",
+        "readiness_regeneration_required_later": true,
+        "reason": "Check lateral position of geom:hole_axis_2 after a 3D shift of 2 mm. STEP geometry alone cannot establish tolerance or datum authority. Approval and auto-pass remain blocked until authoritative part/revision identity and tolerances are supplied.",
+        "recommended_inspection_scope": "Verify lateral position of geom:hole_axis_2 after a 3D shift of 2 mm.",
+        "related_change_ids": [
+          "chg_b0520db75cdd0aa6a431558961d021a800abe0ee31ddb675032cd0c90c7a516a"
+        ],
+        "required_evidence_fields": [
+          "inspector_reference",
+          "measured_unit",
+          "measured_value",
+          "method_used",
+          "result",
+          "reviewer_reference",
+          "source_file_sha256"
+        ],
+        "source_artifact_refs": [
+          "step-input/baseline.step",
+          "step-input/candidate.step"
+        ],
+        "specification_ref": null,
+        "suggested_method": "CMM true-position or axis coordinate check (advisory; authoritative method requires drawing)",
+        "tolerance": null
+      }
+    ],
+    "status": "blocked"
+  },
+  "schema_version": "1.0",
+  "summary": {
+    "decision": "blocked_insufficient_identity_or_inputs",
+    "material_change_count": 3,
+    "readiness_review_required": true,
+    "reinspection_required_count": 2,
+    "review_required_count": 0,
+    "unable_to_determine_count": 1
+  }
+}

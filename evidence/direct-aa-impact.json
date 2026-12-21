@@ -1,0 +1,80 @@
+{
+  "artifact_type": "revision_impact_report",
+  "baseline": {
+    "artifact_refs": [
+      "step-input/baseline.step"
+    ],
+    "package_slug": null,
+    "part_id": null,
+    "revision": null,
+    "source_hashes": {
+      "step": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8"
+    }
+  },
+  "boundaries": {
+    "canonical_artifacts_mutated": false,
+    "evidence_superseded": false,
+    "existing_evidence_mutated": false,
+    "generated_review_artifact": true,
+    "inspection_evidence_attached": false,
+    "measured_values_generated": false,
+    "readiness_regenerated": false,
+    "release_published": false
+  },
+  "candidate": {
+    "artifact_refs": [
+      "step-input/candidate.step"
+    ],
+    "package_slug": null,
+    "part_id": null,
+    "revision": null,
+    "source_hashes": {
+      "step": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8"
+    }
+  },
+  "changes": [
+    {
+      "affected_entity_id": null,
+      "after_value": {
+        "identity_state": "unresolved_requires_authoritative_package_and_revision",
+        "source_sha256": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8"
+      },
+      "baseline_source_ref": "step-input/baseline.step",
+      "before_value": {
+        "identity_state": "missing_from_step_geometry",
+        "source_sha256": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8"
+      },
+      "candidate_source_ref": "step-input/candidate.step",
+      "change_id": "chg_e7b8a0d7063587fb9712d8216df7d18c6c182909b8b6ce79aa5a4d5807864a80",
+      "change_type": "unresolved_identity_change",
+      "determinability": "unable_to_determine",
+      "rationale": "Pure STEP geometry does not carry authoritative package, part, revision, tolerance, or datum records; human identity binding is required before inspection authorization or release.",
+      "required_action": "resolve_identity_or_inputs",
+      "severity": "blocking",
+      "source_hashes": {
+        "baseline": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8",
+        "candidate": "e9859b9609901dc9d8af13dd3d5a8cdc1b1f07d36acacb0404429c80bf050ac8"
+      },
+      "unit": null
+    }
+  ],
+  "evidence_applicability": {
+    "assessments": [],
+    "authoritative_evidence_state_changed": false
+  },
+  "generated_at": "2026-12-20T07:11:38.813Z",
+  "reinspection_plan": {
+    "human_authorization_required": true,
+    "items": [],
+    "status": "blocked"
+  },
+  "schema_version": "1.0",
+  "summary": {
+    "decision": "blocked_insufficient_identity_or_inputs",
+    "material_change_count": 1,
+    "readiness_review_required": true,
+    "reinspection_required_count": 0,
+    "review_required_count": 0,
+    "unable_to_determine_count": 1
+  }
+}

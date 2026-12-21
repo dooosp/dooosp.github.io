@@ -1,7 +1,7 @@
 {
   "artifact_type": "inspection_plan",
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T05:59:20.923Z",
+  "generated_at": "2026-12-20T07:12:25.127Z",
   "plan_id": "inspection-plan:6d65616688517f1d7a31c34c",
   "status": "review_required",
   "scope": "delta",
@@ -14,12 +14,12 @@
     "review_pack": {
       "artifact_type": "review_pack",
       "path": "output/ks-gh-001/rev_b/review.json",
-      "sha256": "26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef"
+      "sha256": "0830c31a5d37c141ae893fc50b31f848fada9e6afda2b9933e4ab1dd4c77d358"
     },
     "revision_impact": {
       "artifact_type": "revision_impact_report",
       "path": "output/ks-gh-001/revision-impact-ks-gh-001.json",
-      "sha256": "c5b9e4951877f35d052c2b9de0e206725d8ea89b3f6fd050f2d3953b3534af04"
+      "sha256": "96820e678ad5344b3a5e7688cf37da761df10cadefa16c121fe21a135ca013e2"
     },
     "requirements": {
       "artifact_type": "inspection_requirements",
@@ -72,8 +72,8 @@
       ],
       "source_artifact_refs": [
         "inspection_requirements:8de494a9f05c31931f092db91b2ca019454be421b1d03f1fe3f1bb940156b636",
-        "review_pack:26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef",
-        "revision_impact_report:c5b9e4951877f35d052c2b9de0e206725d8ea89b3f6fd050f2d3953b3534af04"
+        "review_pack:0830c31a5d37c141ae893fc50b31f848fada9e6afda2b9933e4ab1dd4c77d358",
+        "revision_impact_report:96820e678ad5344b3a5e7688cf37da761df10cadefa16c121fe21a135ca013e2"
       ],
       "field_authority": {
         "nominal_value": "authoritative_released_requirement",
@@ -130,8 +130,8 @@
       ],
       "source_artifact_refs": [
         "inspection_requirements:8de494a9f05c31931f092db91b2ca019454be421b1d03f1fe3f1bb940156b636",
-        "review_pack:26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef",
-        "revision_impact_report:c5b9e4951877f35d052c2b9de0e206725d8ea89b3f6fd050f2d3953b3534af04"
+        "review_pack:0830c31a5d37c141ae893fc50b31f848fada9e6afda2b9933e4ab1dd4c77d358",
+        "revision_impact_report:96820e678ad5344b3a5e7688cf37da761df10cadefa16c121fe21a135ca013e2"
       ],
       "field_authority": {
         "nominal_value": "authoritative_released_requirement",
@@ -188,8 +188,8 @@
       ],
       "source_artifact_refs": [
         "inspection_requirements:8de494a9f05c31931f092db91b2ca019454be421b1d03f1fe3f1bb940156b636",
-        "review_pack:26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef",
-        "revision_impact_report:c5b9e4951877f35d052c2b9de0e206725d8ea89b3f6fd050f2d3953b3534af04"
+        "review_pack:0830c31a5d37c141ae893fc50b31f848fada9e6afda2b9933e4ab1dd4c77d358",
+        "revision_impact_report:96820e678ad5344b3a5e7688cf37da761df10cadefa16c121fe21a135ca013e2"
       ],
       "field_authority": {
         "nominal_value": "unresolved",
@@ -216,8 +216,8 @@
       "message": "CHAR.DATUM_REF: revision impact has no matching candidate requirement; removal or identity must be reviewed.",
       "source_refs": [
         "inspection_requirements:8de494a9f05c31931f092db91b2ca019454be421b1d03f1fe3f1bb940156b636",
-        "review_pack:26b38ccdce29ff2b6424c7a91bf41369fdc1a7a8b57643787087f87c414ed0ef",
-        "revision_impact_report:c5b9e4951877f35d052c2b9de0e206725d8ea89b3f6fd050f2d3953b3534af04"
+        "review_pack:0830c31a5d37c141ae893fc50b31f848fada9e6afda2b9933e4ab1dd4c77d358",
+        "revision_impact_report:96820e678ad5344b3a5e7688cf37da761df10cadefa16c121fe21a135ca013e2"
       ]
     }
   ],

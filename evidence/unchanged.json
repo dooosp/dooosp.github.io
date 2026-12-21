@@ -3,14 +3,14 @@
   "baseline": {
     "artifact_refs": [
       "docs/examples/ks-gh-001/rev_a-intent.json",
-      "input/bf0e1362dd8ebbb9/review.json"
+      "input/02674c580450a0d5/review.json"
     ],
     "package_slug": "ks-gh-001",
     "part_id": "KS-GH-001",
     "revision": "A",
     "source_hashes": {
       "drawing_intent": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
-      "review_pack": "bf0e1362dd8ebbb98593ed3efe41f4f018771ce6ff123982b4a62a1ca766c42b"
+      "review_pack": "02674c580450a0d5de4ea97c4b58b70a0ff2bbb1007a36ddbd29246c349a4b69"
     }
   },
   "boundaries": {
@@ -26,14 +26,14 @@
   "candidate": {
     "artifact_refs": [
       "docs/examples/ks-gh-001/rev_a-intent.json",
-      "input/bf0e1362dd8ebbb9/review.json"
+      "input/02674c580450a0d5/review.json"
     ],
     "package_slug": "ks-gh-001",
     "part_id": "KS-GH-001",
     "revision": "A",
     "source_hashes": {
       "drawing_intent": "ee900ffbda5cb965abf99cd36003851dd126d01996272f809d873f4e6784632f",
-      "review_pack": "bf0e1362dd8ebbb98593ed3efe41f4f018771ce6ff123982b4a62a1ca766c42b"
+      "review_pack": "02674c580450a0d5de4ea97c4b58b70a0ff2bbb1007a36ddbd29246c349a4b69"
     }
   },
   "changes": [],
@@ -94,7 +94,7 @@
     ],
     "authoritative_evidence_state_changed": false
   },
-  "generated_at": "2026-12-17T05:59:19.150Z",
+  "generated_at": "2026-12-20T07:12:23.322Z",
   "reinspection_plan": {
     "human_authorization_required": true,
     "items": [],

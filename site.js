@@ -14,6 +14,20 @@ function syncLink() {
 syncLink()
 window.addEventListener('hashchange',syncLink)
 
+const menu = one('.menu-small')
+menu.addEventListener('click',event=>{
+  if(event.target.closest('a')) menu.open=false
+})
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && menu.open){
+    menu.open=false
+    one('summary',menu).focus()
+  }
+})
+document.addEventListener('click',event=>{
+  if(!menu.contains(event.target)) menu.open=false
+})
+
 function toggleGroup(selector, callback, root=document) {
   const buttons = all(selector, root)
   buttons.forEach((button, i) => button.addEventListener('click', () => {
@@ -37,17 +51,6 @@ const controls = {
     one('.stills').hidden=!!i
     one('.scrubber').hidden=!i
   },
-  malmo(i) {
-    const img=one('[data-hint-img]')
-    img.src=i?'assets/solo.webp':'assets/hint.webp'
-    const label=i?text('혼자 푼 정답 · 자력 1/6','No hint · 1/6 unaided'):text('힌트를 본 정답 · 자력 0/6','With hint · 0/6 unaided')
-    img.alt=label
-    one('[data-hint-text]').textContent=label
-  },
-  b2b(i) {
-    all('[data-record]').forEach((record,j)=>record.hidden=i!==j)
-    all('[data-row]').forEach((row,j)=>row.setAttribute('aria-current',String(i===j)))
-  }
 }
 for(const [key, update] of Object.entries(controls)){
   toggleGroup('[data-option]',update,document.getElementById(key))
@@ -55,28 +58,8 @@ for(const [key, update] of Object.entries(controls)){
 const scrubber = one('.scrubber')
 one('input',scrubber).addEventListener('input', event => scrubber.style.setProperty('--split',event.target.value+'%'))
 
-const form=one('.practice form')
-const field=one('#practice'),output=one('output',form),example=one('.example',form)
-one('[data-tip]').onclick=()=>{
-  example.hidden=false
-  output.textContent=''
-}
-form.addEventListener('submit',event=>{
-  event.preventDefault()
-  if (!field.value.trim()) {
-    field.focus()
-    output.textContent=text('한 문장만 써 보세요.','Try writing a sentence first.')
-    return
-  }
-  output.textContent=example.hidden?text('예문을 열지 않고 작성했습니다.','You wrote this without opening the example.'):text('예문을 참고해 작성했습니다. 다음에는 혼자 써 보세요.','You used the example. Try again without it.')
-})
-field.addEventListener('input',()=>{
-  output.textContent=''
-  if(!field.value.trim())example.hidden=true
-})
-
 const modal=one('dialog'), video=one('video',modal)
-const titles={CAD:'KS-GH-001 · FreeCAD Automation',B2B:text('B2B Lead Agent · 전압 검토','B2B Lead Agent · Voltage check'),WONHWA:'WONHWA STUDIO'}
+const titles={CAD:'KS-GH-001 · FreeCAD Automation',WONHWA:'WONHWA STUDIO'}
 all('[data-movie]').forEach(btn=>btn.addEventListener('click',()=>{
   const key=btn.dataset.movie
   one('#film-title').textContent=titles[key]

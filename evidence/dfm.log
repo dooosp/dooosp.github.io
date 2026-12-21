@@ -1,29 +1,102 @@
+$ node bin/fcad.js dfm output/ks-gh-001/rev_b/KS-GH-001.step --process machining
+Loading model: output/ks-gh-001/rev_b/KS-GH-001.step
+DFM Analysis: KS-GH-001.step (process: machining)
 
+=== DFM Report (machining) ===
+DFM Engine: brep_3d (source: step_brep, confidence: medium)
+
+  [FAIL] DFM-02 (critical): Hole hole_f14 (D=10.0mm, axis=[0,0,1], center=[80.0,10.0,40.0]) edge distance 5.0mm < required 10.0mm (1x dia 10.0mm)
+         actual=5 mm, required=10 mm, delta=-5 mm
+         fix: Increase edge clearance at hole_f14 by at least 5.0 mm (to >= 10.0 mm) by shifting the hole away from wall face #6 or widening the local flange.
+  [WARN] DFM-03 (major): Hole spacing 7.0mm between hole_f27 (D=60.0mm, axis=[0,0,1], center=[50.0,60.0,67.0]) and hole_f29 (D=50.0mm, axis=[0,0,1], center=[112.0,60.0,68.0]) < recommended 50.0mm (1x dia 50.0mm)
+         actual=7 mm, required=50 mm, delta=-43 mm
+         fix: Increase the solid ligament between hole_f27 and hole_f29 by at least 43.0 mm to reach 50.0 mm.
+  [WARN] DFM-03 (major): Hole spacing 11.0mm between hole_f25 (D=18.0mm, axis=[0,0,1], center=[20.0,20.0,75.0]) and hole_f27 (D=60.0mm, axis=[0,0,1], center=[50.0,60.0,67.0]) < recommended 18.0mm (1x dia 18.0mm)
+         actual=11 mm, required=18 mm, delta=-7 mm
+         fix: Increase the solid ligament between hole_f25 and hole_f27 by at least 7.0 mm to reach 18.0 mm.
+  [WARN] DFM-03 (major): Hole spacing 14.8mm between hole_f26 (D=18.0mm, axis=[0,0,1], center=[140.0,20.0,75.0]) and hole_f29 (D=50.0mm, axis=[0,0,1], center=[112.0,60.0,68.0]) < recommended 18.0mm (1x dia 18.0mm)
+         actual=14.826 mm, required=18 mm, delta=-3.174 mm
+         fix: Increase the solid ligament between hole_f26 and hole_f29 by at least 3.2 mm to reach 18.0 mm.
+  [WARN] DFM-03 (major): Hole spacing 11.0mm between hole_f27 (D=60.0mm, axis=[0,0,1], center=[50.0,60.0,67.0]) and hole_f28 (D=18.0mm, axis=[0,0,1], center=[20.0,100.0,75.0]) < recommended 18.0mm (1x dia 18.0mm)
+         actual=11 mm, required=18 mm, delta=-7 mm
+         fix: Increase the solid ligament between hole_f27 and hole_f28 by at least 7.0 mm to reach 18.0 mm.
+  [WARN] DFM-03 (major): Hole spacing 14.8mm between hole_f29 (D=50.0mm, axis=[0,0,1], center=[112.0,60.0,68.0]) and hole_f30 (D=18.0mm, axis=[0,0,1], center=[140.0,100.0,75.0]) < recommended 18.0mm (1x dia 18.0mm)
+         actual=14.826 mm, required=18 mm, delta=-3.174 mm
+         fix: Increase the solid ligament between hole_f29 and hole_f30 by at least 3.2 mm to reach 18.0 mm.
+  [WARN] DFM-05 (major): Drill ratio 6.4:1 for hole_f13 (D=11.0mm, axis=[0,0,1], center=[20.0,20.0,35.0]) exceeds max 5:1 (depth=70.0mm, dia=11.0mm)
+         actual=6.364 ratio, required=5 ratio, delta=1.364 ratio
+         fix: Reduce effective hole depth by at least 15.0 mm, or increase diameter by at least 3.0 mm (to >= 14.0 mm) so hole_f13 meets the 5:1 limit.
+  [WARN] DFM-05 (major): Drill ratio 8.0:1 for hole_f14 (D=10.0mm, axis=[0,0,1], center=[80.0,10.0,40.0]) exceeds max 5:1 (depth=80.0mm, dia=10.0mm)
+         actual=8 ratio, required=5 ratio, delta=3 ratio
+         fix: Reduce effective hole depth by at least 30.0 mm, or increase diameter by at least 6.0 mm (to >= 16.0 mm) so hole_f14 meets the 5:1 limit.
+  [WARN] DFM-05 (major): Drill ratio 6.4:1 for hole_f15 (D=11.0mm, axis=[0,0,1], center=[140.0,20.0,35.0]) exceeds max 5:1 (depth=70.0mm, dia=11.0mm)
+         actual=6.364 ratio, required=5 ratio, delta=1.364 ratio
+         fix: Reduce effective hole depth by at least 15.0 mm, or increase diameter by at least 3.0 mm (to >= 14.0 mm) so hole_f15 meets the 5:1 limit.
+  [WARN] DFM-05 (major): Drill ratio 6.4:1 for hole_f17 (D=11.0mm, axis=[0,0,1], center=[20.0,100.0,35.0]) exceeds max 5:1 (depth=70.0mm, dia=11.0mm)
+         actual=6.364 ratio, required=5 ratio, delta=1.364 ratio
+         fix: Reduce effective hole depth by at least 15.0 mm, or increase diameter by at least 3.0 mm (to >= 14.0 mm) so hole_f17 meets the 5:1 limit.
+  [WARN] DFM-05 (major): Drill ratio 6.4:1 for hole_f19 (D=11.0mm, axis=[0,0,1], center=[140.0,100.0,35.0]) exceeds max 5:1 (depth=70.0mm, dia=11.0mm)
+         actual=6.364 ratio, required=5 ratio, delta=1.364 ratio
+         fix: Reduce effective hole depth by at least 15.0 mm, or increase diameter by at least 3.0 mm (to >= 14.0 mm) so hole_f19 meets the 5:1 limit.
+  [INFO] DFM-06 (info): Accessible coaxial diameter step (counterbore/seat): hole_f25 (D=18.0mm, axis=[0,0,1], center=[20.0,20.0,75.0]) and hole_f13 (D=11.0mm, axis=[0,0,1], center=[20.0,20.0,35.0]) (open along +axis)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Coaxial diameter step is axially accessible; verify counterbore tool clearance and shoulder flatness.
+  [INFO] DFM-06 (info): Accessible coaxial diameter step (counterbore/seat): hole_f26 (D=18.0mm, axis=[0,0,1], center=[140.0,20.0,75.0]) and hole_f15 (D=11.0mm, axis=[0,0,1], center=[140.0,20.0,35.0]) (open along +axis)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Coaxial diameter step is axially accessible; verify counterbore tool clearance and shoulder flatness.
+  [INFO] DFM-06 (info): Accessible coaxial diameter step (counterbore/seat): hole_f27 (D=60.0mm, axis=[0,0,1], center=[50.0,60.0,67.0]) and hole_f16 (D=30.0mm, axis=[0,0,1], center=[50.0,60.0,27.0]) (open along +axis)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Coaxial diameter step is axially accessible; verify counterbore tool clearance and shoulder flatness.
+  [INFO] DFM-06 (info): Accessible coaxial diameter step (counterbore/seat): hole_f28 (D=18.0mm, axis=[0,0,1], center=[20.0,100.0,75.0]) and hole_f17 (D=11.0mm, axis=[0,0,1], center=[20.0,100.0,35.0]) (open along +axis)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Coaxial diameter step is axially accessible; verify counterbore tool clearance and shoulder flatness.
+  [INFO] DFM-06 (info): Accessible coaxial diameter step (counterbore/seat): hole_f29 (D=50.0mm, axis=[0,0,1], center=[112.0,60.0,68.0]) and hole_f18 (D=24.0mm, axis=[0,0,1], center=[112.0,60.0,28.0]) (open along +axis)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Coaxial diameter step is axially accessible; verify counterbore tool clearance and shoulder flatness.
+  [INFO] DFM-06 (info): Accessible coaxial diameter step (counterbore/seat): hole_f30 (D=18.0mm, axis=[0,0,1], center=[140.0,100.0,75.0]) and hole_f19 (D=11.0mm, axis=[0,0,1], center=[140.0,100.0,35.0]) (open along +axis)
+         actual=1 count, required=1 count, delta=0 count
+         fix: Coaxial diameter step is axially accessible; verify counterbore tool clearance and shoulder flatness.
+
+Unverified geometry:
+  - access_axis_unspecified: No machining approach axis (--access-axis) was supplied; directional undercut occlusion (DFM-06) cannot be fully certified for a specific setup.
+Summary: 1 errors, 10 warnings, 6 info
+Severity: 1 critical, 10 major, 0 minor, 6 info
+Top fixes:
+  - DFM-02: Increase edge clearance at hole_f14 by at least 5.0 mm (to >= 10.0 mm) by shifting the hole away from wall face #6 or widening the local flange.
+  - DFM-03: Increase the solid ligament between hole_f25 and hole_f27 by at least 7.0 mm to reach 18.0 mm.
+  - DFM-03: Increase the solid ligament between hole_f26 and hole_f29 by at least 3.2 mm to reach 18.0 mm.
+DFM Score: 35/100
+
+[freecad] FreeCAD 26.3.0 initialized via /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd on darwin
+[exit 1]
+
+$ node bin/fcad.js dfm configs/examples/ks_gear_housing_rev_b.toml
 Loading config: configs/examples/ks_gear_housing_rev_b.toml
 DFM Analysis: KS-GH-001 (process: machining)
 
 === DFM Report (machining) ===
+DFM Engine: config_estimate (source: toml_config_estimation, confidence: standard)
 
   [FAIL] DFM-02 (critical): Hole 'drain' edge distance 5.0mm < required 10.0mm (1x dia 10.0mm) in box 'housing'
          actual=5 mm, required=10 mm, delta=-5 mm
          fix: Move hole 'drain' at least 5.0 mm away from the nearest box edge in 'housing', or widen the local flange so the edge distance reaches 10.0 mm.
   [WARN] DFM-04 (minor): Fillet/chamfer operations are present, but internal corner relief is unverified
          fix: Inspect the selected final geometry at the cut features and verify relief on each risky internal corner; where needed, add a fillet with R >= 0.5 mm or a suitable chamfer. Operation presence alone does not establish that those corners were relieved.
-  [WARN] DFM-05 (major): Drill ratio 8.2:1 for 'mount1' exceeds max 5:1 (depth=90.0mm, dia=11.0mm)
-         actual=8.182 ratio, required=5 ratio, delta=3.182 ratio
-         fix: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount1' meets the 5:1 drill ratio limit.
-  [WARN] DFM-05 (major): Drill ratio 8.2:1 for 'mount2' exceeds max 5:1 (depth=90.0mm, dia=11.0mm)
-         actual=8.182 ratio, required=5 ratio, delta=3.182 ratio
-         fix: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount2' meets the 5:1 drill ratio limit.
-  [WARN] DFM-05 (major): Drill ratio 8.2:1 for 'mount3' exceeds max 5:1 (depth=90.0mm, dia=11.0mm)
-         actual=8.182 ratio, required=5 ratio, delta=3.182 ratio
-         fix: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount3' meets the 5:1 drill ratio limit.
-  [WARN] DFM-05 (major): Drill ratio 8.2:1 for 'mount4' exceeds max 5:1 (depth=90.0mm, dia=11.0mm)
-         actual=8.182 ratio, required=5 ratio, delta=3.182 ratio
-         fix: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount4' meets the 5:1 drill ratio limit.
-  [WARN] DFM-05 (major): Drill ratio 9.0:1 for 'drain' exceeds max 5:1 (depth=90.0mm, dia=10.0mm)
-         actual=9 ratio, required=5 ratio, delta=4 ratio
-         fix: Reduce hole depth by at least 40.0 mm, or increase the diameter by at least 8.0 mm so hole 'drain' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 6.4:1 for 'mount1' exceeds max 5:1 (depth=70.0mm, dia=11.0mm)
+         actual=6.364 ratio, required=5 ratio, delta=1.364 ratio
+         fix: Reduce hole depth by at least 15.0 mm, or increase the diameter by at least 3.0 mm (to at least 14.0 mm) so hole 'mount1' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 6.4:1 for 'mount2' exceeds max 5:1 (depth=70.0mm, dia=11.0mm)
+         actual=6.364 ratio, required=5 ratio, delta=1.364 ratio
+         fix: Reduce hole depth by at least 15.0 mm, or increase the diameter by at least 3.0 mm (to at least 14.0 mm) so hole 'mount2' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 6.4:1 for 'mount3' exceeds max 5:1 (depth=70.0mm, dia=11.0mm)
+         actual=6.364 ratio, required=5 ratio, delta=1.364 ratio
+         fix: Reduce hole depth by at least 15.0 mm, or increase the diameter by at least 3.0 mm (to at least 14.0 mm) so hole 'mount3' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 6.4:1 for 'mount4' exceeds max 5:1 (depth=70.0mm, dia=11.0mm)
+         actual=6.364 ratio, required=5 ratio, delta=1.364 ratio
+         fix: Reduce hole depth by at least 15.0 mm, or increase the diameter by at least 3.0 mm (to at least 14.0 mm) so hole 'mount4' meets the 5:1 drill ratio limit.
+  [WARN] DFM-05 (major): Drill ratio 8.0:1 for 'drain' exceeds max 5:1 (depth=80.0mm, dia=10.0mm)
+         actual=8 ratio, required=5 ratio, delta=3 ratio
+         fix: Reduce hole depth by at least 30.0 mm, or increase the diameter by at least 6.0 mm (to at least 16.0 mm) so hole 'drain' meets the 5:1 drill ratio limit.
   [INFO] DFM-06 (info): Counterbore: coaxial holes 'bore1' (R=30mm) and 'shaft_hole1' (R=15mm) form internal step (tool_approach=axial)
          actual=1 count, required=1 count, delta=0 count
          fix: Counterbore looks intentional; keep enough clearance for the larger tool and verify fastener head access.
@@ -47,6 +120,7 @@ Summary: 1 errors, 6 warnings, 6 info
 Severity: 1 critical, 5 major, 1 minor, 6 info
 Top fixes:
   - DFM-02: Move hole 'drain' at least 5.0 mm away from the nearest box edge in 'housing', or widen the local flange so the edge distance reaches 10.0 mm.
-  - DFM-05: Reduce hole depth by at least 40.0 mm, or increase the diameter by at least 8.0 mm so hole 'drain' meets the 5:1 drill ratio limit.
-  - DFM-05: Reduce hole depth by at least 35.0 mm, or increase the diameter by at least 7.0 mm so hole 'mount1' meets the 5:1 drill ratio limit.
+  - DFM-05: Reduce hole depth by at least 30.0 mm, or increase the diameter by at least 6.0 mm (to at least 16.0 mm) so hole 'drain' meets the 5:1 drill ratio limit.
+  - DFM-05: Reduce hole depth by at least 15.0 mm, or increase the diameter by at least 3.0 mm (to at least 14.0 mm) so hole 'mount1' meets the 5:1 drill ratio limit.
 DFM Score: 55/100
+[exit 1]
