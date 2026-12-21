@@ -126,3 +126,20 @@ one('[data-reset]',lesson).addEventListener('click',()=>{
   buttons.forEach(btn=>btn.setAttribute('aria-pressed','false'))
   hintButton.focus({preventScroll:true})
 })
+
+// Direct links in the PDFs open the relevant evidence, including on language switches.
+function showDecision(){
+  const record = document.getElementById(location.hash.slice(1))
+  if(record?.classList.contains('entry')) record.open=true
+}
+showDecision()
+window.addEventListener('hashchange',showDecision)
+for(const link of all('a[href^="#trace-"]')){
+  link.addEventListener('click',()=>{
+    const record = document.getElementById(link.hash.slice(1))
+    if(record) record.open=true
+  })
+}
+toggleGroup('[data-revision]',index=>{
+  all('.action-detail').forEach((item,i)=>item.hidden=index!==i)
+},one('#b2b'))

@@ -7,20 +7,30 @@ const json=name=>JSON.parse(read('evidence/'+name+'.json'))
 for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
   const html=read(file)
   assert(html.includes('lang="'+lang+'"'))
-  assert.equal(html.match(/class="[^"]*\bpage\b[^"]*"/g).length,8)
-  assert.equal(html.match(/class="flow"/g).length,4)
+  assert.equal(html.match(/class="[^"]*\bpage\b[^"]*"/g).length,10)
+  assert.equal(html.match(/class="flow"/g).length,5)
   const projects=[...html.matchAll(/<section class="page project" id="([^"]+)"/g)].map(m=>m[1])
-  assert.deepEqual(projects,['wonhwa','malmo','cad','vision'])
+  assert.deepEqual(projects,['wonhwa','malmo','cad','vision','b2b'])
   assert.deepEqual([...html.matchAll(/<section [^>]*id="([^"]+)"/g)].map(m=>m[1]),
-    ['top','work','wonhwa','malmo','cad','vision','benchmark','about'])
-  assert(html.includes('<a id="b2b" href="'))
+    ['top','work','decisions','wonhwa','malmo','cad','vision','benchmark','b2b','about'])
+  assert.equal(html.match(/class="entry"/g).length,5)
+  assert.equal(html.match(/class="matrix-row"/g).length,5)
+  for(const k of projects){
+    assert(html.includes('id="trace-'+k+'"'))
+    assert(html.includes('href="#trace-'+k+'"'))
+    assert(html.includes('href="'+home+'?lang='+lang+'#trace-'+k+'"'))
+  }
+  assert.deepEqual([...html.matchAll(/data-revision="(R.)"/g)].map(m=>m[1]),['R1','R2','R3'])
+  assert(html.includes('b2b-portfolio-v1-agent-simulation.json'))
+  assert(html.includes('6.5') && html.includes('90 mm') && html.includes('70 mm'))
+  assert(html.includes('29 / 46') && html.includes('38 / 46'))
   for(const value of ['14 / 17','98.81%','87.78%','542','334','353','94.62%','18 / 23','20 / 23','38 / 46','43','v2.6','295/500','24/500','v2.7','357/500','8/500','999/1000','16','18','10%','0.25 s'])assert(html.includes(value),value)
   assert(html.includes(' · AI Product Builder</title>'))
   assert(html.includes('href="#malmo"'))
   assert(html.includes('data-movie="WONHWA"'))
   assert.equal(html.match(/data-answer=/g).length,3)
   assert.equal(html.match(/data-view=/g).length,3)
-  assert.equal(html.match(/class="folio base print"/g).length,8)
+  assert.equal(html.match(/class="folio base print"/g).length,10)
   assert(existsSync('builder-cover.png'))
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(new Set(ids).size,ids.length)
@@ -28,13 +38,13 @@ for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
     assert(html.includes('href="'+url+'"'),url)
   for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(url.startsWith('#'))assert(ids.includes(url.slice(1)),url)
-    else if(!url.startsWith('https://')&&!url.startsWith('mailto:'))assert(existsSync(url),url)
+    else if(!url.startsWith('https://')&&!url.startsWith('mailto:'))assert(existsSync(url.split('?')[0]),url)
   }
   for(const {movie} of cases.filter(c=>c.movie)){
     for(const suffix of ['.vtt','.webp','_30s.mp4'])assert(existsSync(movie+suffix))
   }
   const pdf=readFileSync('TaeHo_Portfolio_'+lang.toUpperCase()+'.pdf')
-  assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,8)
+  assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,10)
   assert(!pdf.includes('localhost')&&!pdf.includes('127.0.0.1'))
   assert.equal(pdf.subarray(0,5).toString(),'%PDF-')
 }
@@ -81,6 +91,16 @@ const shot=won['report.json']
 const [numerator,denominator]=shot.normal.media.fps.split('/').map(Number)
 assert.equal(numerator/denominator,24)
 assert.equal((shot.fault.contacts.tile_B.first-shot.normal.contacts.tile_B.first)*denominator/numerator,0.25)
+const demo=json('demo-excerpt')
+assert.equal(demo.synthetic,true)
+assert.equal(demo.productionReady,false)
+assert.equal(demo.candidate.voltage,24)
+assert.deepEqual(demo.revisions.map(r=>r.requirement.value.value),[22.9,22.9,33])
+assert.equal(shot.normal.contacts.tile_A.first,49)
+assert.equal(shot.fault.contacts.tile_A.first,49)
+assert.equal(shot.normal.contacts.tile_B.first,73)
+assert.equal(shot.fault.contacts.tile_B.first,79)
+assert.deepEqual(shot.fault.contacts.tile_B.errors,['timing'])
 assert.deepEqual(json('demo-excerpt').revisions.map(r=>r.fit.result),['FIT','INSUFFICIENT_EVIDENCE','NOT_FIT'])
 
 
@@ -294,4 +314,4 @@ for(const file of ['index.html','en.html']){
   }
 }
 }
-console.log('Verified both eight-page portfolios, project evidence, automatic decisions and screw detection results.')
+console.log('Verified both ten-page portfolios, project evidence, automatic decisions and screw detection results.')
