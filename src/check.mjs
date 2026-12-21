@@ -14,7 +14,7 @@ for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
   assert.deepEqual([...html.matchAll(/<section [^>]*id="([^"]+)"/g)].map(m=>m[1]),
     ['top','work','cad','vision','benchmark','wonhwa','about'])
   for(const id of ['malmo','b2b'])assert(html.includes('<a id="'+id+'" href="'))
-  for(const value of ['14 / 17','98.81%','87.78%','542','334','353','94.62%','17 / 24','15 / 25','44 / 70','49','76','v2.3','10%','0.25 s'])assert(html.includes(value),value)
+  for(const value of ['14 / 17','98.81%','87.78%','542','334','353','94.62%','46 / 49','28 / 46','22 / 24','96','v2.4','10%','0.25 s'])assert(html.includes(value),value)
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(new Set(ids).size,ids.length)
   for(const url of [github,linkedin,home,malmo,'mailto:'+email,...cases.map(c=>c.url)])
@@ -145,23 +145,42 @@ for(const [i,keys] of groups.entries()){
 assert.equal(current.audit.scratch_head.counts.peak_in_truth+current.audit.scratch_neck.counts.peak_in_truth,32)
 assert.equal(current.transitions['10'].fn_to_tp,32)
 assert.equal(current.transitions['10'].tp_to_tp,44)
+const lighting=json('vision-lighting')
+const test=lighting.categories[1]
+assert(test.primary_gate.met && lighting.all.primary_gate.met)
+assert.equal(test.transitions['10'].tp_to_tp,76)
+assert.equal(test.transitions['10'].fn_to_tp,20)
+assert.equal(Object.values(test.audit).reduce((n,r)=>n+(r.counts.context_peak_in_truth??0),0),15)
+const regions=[['scratch_head','scratch_neck'],['thread_side','thread_top'],['manipulated_front']]
+const target=[[49,32,46],[46,25,28],[24,19,22]]
+for(const [i,keys] of regions.entries()){
+  const counts=['requested','old_alerts','alerts'].map(f=>keys.reduce((n,k)=>n+test.by_kind['10'][k][f],0))
+  assert.deepEqual(counts,target[i])
+}
+for(const [i,c] of lighting.categories.entries()){
+  assert.deepEqual(c['v2.3'].operating,next.categories[i]['v2.3'].operating)
+  if(c.name!=='screw')assert.deepEqual(c['v2.3'],c['v2.4'])
+}
+for(const version of ['v2.3','v2.4']){
+  const all=lighting.all[version].operating['10']
+  assert.deepEqual([all.requested,all.automatic,all.review,all.fp],[353,334,19,3])
+  const p=test[version].operating['10']
+  assert.deepEqual([p.automatic,p.normal,p.defects,p.fp],[160,41,119,1])
+  assert.equal(p.tp,version==='v2.3'?76:96)
+  assert.equal(test.sensitivity.views.original[version].tp,p.tp)
+}
 for(const file of ['index.html','en.html']){
   const html=read(file).split('id="benchmark"')[1]
-  assert(html.includes('evidence/vision-scratches.json'))
-  for(const [n,before,after] of expected){
+  assert(html.includes('evidence/vision-lighting.json'))
+  for(const [n,before,after] of target){
     assert(html.includes(after+' / '+n))
     for(const hits of [before,after])assert(html.includes((100*hits/n).toFixed(1)+'%'))
   }
-  for(const version of ['v2.2','v2.3']){
-    const all=next.all[version].operating['10']
-    assert.deepEqual([all.requested,all.automatic,all.review,all.fp],[353,334,19,3])
-    assert.equal(next.categories.reduce((n,c)=>n+c[version].operating['10'].automatic,0),334)
-    const p=current[version].operating['10']
-    assert.deepEqual([p.automatic,p.normal,p.defects,p.fp],[160,41,119,1])
-    assert.equal(p.tp,version==='v2.2'?44:76)
-    assert.equal(p.tp+p.fn+p.tn+p.fp,p.automatic)
-    assert.equal(current.stress.exposure_90_pct[version].fp,19)
-    assert(html.includes(((10*p.fn+p.fp)/p.requested).toFixed(3)))
+  for(const key of ['original','90','110']){
+    for(const version of ['v2.3','v2.4']){
+      const stats=test.sensitivity.views[key][version]
+      assert(html.includes('<td>'+stats.tp+' / '+(stats.fp??0)+'</td>'))
+    }
   }
 }
 console.log('Verified both seven-page portfolios, project evidence, automatic decisions and screw detection results.')
