@@ -4,6 +4,16 @@
 
 I build video review tools, a Korean learning app and engineering automation software with generative AI. I define what to measure, then test the output against known examples.
 
+## [Decision log](https://dooosp.github.io/en.html#decisions)
+
+Each project separates the problem, my decision, AI assistance, evidence and limits. The first two links below describe a controlled comparison and a software test. Archived versions are not attributed to a model unless authorship is documented.
+
+- [WONHWA](https://dooosp.github.io/en.html#trace-wonhwa) compares the original and delayed clips with the left tile as a control.
+- [MALMO](https://dooosp.github.io/en.html#trace-malmo) documents two local readiness checks under deliberately delayed responses. The example below it illustrates scoring, a separate behavior. The tests measure neither learning outcomes nor production latency.
+- [FreeCAD](https://github.com/dooosp/freecad-automation/pull/222) separates cutter length from effective bore depth.
+- [Vision](https://github.com/dooosp/manufacturing-vision-studio/pull/18) distinguishes detections from correctly located markers on the same 46 examples.
+- [B2B Lead Agent](https://dooosp.github.io/en.html#b2b) uses the synthetic [decision excerpt](evidence/demo-excerpt.json). The [original agent record](https://github.com/dooosp/b2b-lead-agent/blob/master/docs/portfolio/b2b-portfolio-v1-agent-simulation.json) is excluded from human participation counts.
+
 ## Project evidence
 
 | Project | Experiment | Files |
@@ -43,11 +53,11 @@ The [v2.7 M2 comparison](evidence/vision-m2.json) adds shoulder and groove measu
 
 ## Editing and verification
 
-The site uses static HTML, CSS and JavaScript. GitHub Pages serves the repository root on `main`. The existing `?lang=en` URL and project anchors remain supported. The MALMO anchor opens the learning example. The B2B link remains in the contact section.
+The site uses static HTML, CSS and JavaScript. GitHub Pages serves the repository root on `main`. The existing `?lang=en` URL and project anchors remain supported. The MALMO anchor opens the learning example. The B2B anchor opens an offline example based on the synthetic evidence excerpt.
 
-1. Edit `src/content.mjs` for both languages and `src/build.mjs` for the templates.
+1. Edit `src/content.mjs` for both languages, `src/decisions.mjs` for the decision log and B2B example, and `src/build.mjs` for the templates.
 2. Run `node src/build.mjs` and `node src/check.mjs`. The generator has no third-party dependencies.
 3. Run `python3 -m http.server 8080 --bind 127.0.0.1` and preview `index.html` and `en.html`.
-4. The print stylesheet defines eight 1920 × 1080 CSS pixel pages per language. Print the default state with background graphics enabled, CSS page size, no margins and no browser headers or footers. Verify each PDF with `pdfinfo` and render at `pdftoppm -scale-to 1920 -png` for review.
+4. The print stylesheet defines ten 1920 × 1080 CSS pixel pages per language. Print the default state with background graphics enabled, CSS page size, no margins and no browser headers or footers. Verify each PDF with `pdfinfo` and render at `pdftoppm -scale-to 1920 -png` for review.
 
 The website uses [Manrope](fonts/Manrope-LICENSE.txt), [IBM Plex Mono](fonts/Plex-LICENSE.txt) and [Korean glyph subsets derived from Pretendard](fonts/Pretendard-LICENSE.txt). The subsets are named PortfolioSansKR and include the new Korean glyphs from Pretendard 1.3.9. A small [Noto Sans CJK KR subset](fonts/Supplement-LICENSE.txt) covers additional Hangul syllables. Check glyph coverage when adding new Korean text. The source licenses for the [FreeCAD examples](assets/FreeCAD-Automation-LICENSE.txt) and [Vision Studio](assets/Vision-Studio-LICENSE.txt) are bundled with their assets.
