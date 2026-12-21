@@ -156,9 +156,9 @@ function project(p,i){
  </div></section>`
 }
 
-const study=load('vision-thread.json')
+const study=load('vision-relief.json')
 const screw=study.categories.find(row=>row.name==='screw')
-const versions=['v2.4','v2.5']
+const versions=['v2.5','v2.6']
 const studyRows=['thread_side','thread_top','thread_all'].map((key,i)=>{
   const {defects:n,old_alerts,alerts,old_located,located}=screw.locations[key].counts
   const rows=[
@@ -179,14 +179,15 @@ const lightingRows=[['original',t('원본','Original')],['90','−10%'],['110','
   return `<tr><th scope="row">${label}</th>${versions.map(v=>`<td>${sample[v].tp} / ${sample[v].fp??0}</td>`).join('')}</tr>`
 }).join('')
 const studyPage=`<section id="benchmark" class="page study"><div class="wrap">${top('02 &nbsp;/&nbsp; Manufacturing Vision Studio')}
-<div class="study-head"><div class="eyebrow">MVTec AD &nbsp; / &nbsp; ${t('반복 평가','Regression study')} &nbsp; · &nbsp; v2.4 → v2.5</div>
+<div class="study-head"><div class="eyebrow">MVTec AD &nbsp; / &nbsp; ${t('반복 평가','Regression study')} &nbsp; · &nbsp; v2.5 → v2.6</div>
 <h2>${L(benchmarkCopy.title)}</h2><p>${L(benchmarkCopy.lead)}</p></div>
 <div class="samples">${studyRows}</div>
 <div class="study-end">
 <div><h3>${t('경보가 가리킨 한 점을 검증했습니다','Checking one point per alert')}</h3><p>${L(benchmarkCopy.limit)}</p></div>
 <div class="costs"><table><thead><tr><th>${t('나사 160장','160 screws')}</th>${versions.map(v=>`<th>${v} ${t('검출 / 오탐','Hits / FP')}</th>`).join('')}</tr></thead><tbody>${lightingRows}</tbody></table><p>${L(benchmarkCopy.cost)}</p></div></div>
 <div class="credit">${ext('https://www.mvtec.com/research-teaching/datasets/mvtec-ad','MVTec AD')} · © 2019 MVTec Software GmbH · ${ext('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}
-${ext('evidence/vision-thread.json',t('집계 JSON','Aggregate JSON'),'text-link screen')}</div>
+ · ${ext('https://doi.org/10.17632/2y6mcsyrpy.2','M2 V2')} · Prastio &amp; Indrawan (2026) · ${ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}
+${ext('evidence/vision-relief.json',t('집계 JSON','Aggregate JSON'),'text-link screen')}</div>
 ${bot(5,ext(home+'#benchmark','dooosp.github.io/#benchmark')+`<span class="stack mono">Bergmann et al. &nbsp; / &nbsp; CVPR 2019</span>`)}
 </div></section>`
 
