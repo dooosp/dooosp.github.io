@@ -31,7 +31,7 @@ export const cases = [
     own:['합성 하우징에서는 흠집 위치를 도면의 시트 ID에 연결했습니다.', 'I linked a synthetic scratch to its seat ID on the drawing.'],
     ai:['이미지 비교와 증빙 파일 검증 코드를 작성했습니다.', 'Image comparison and file integrity checks.'],
     proof:['합성 시험에서 3 px 흠집 재현율은 v1 0%에서 v2 98.81%로, 최대 배경 오탐률은 87.78%에서 0%로 바뀌었습니다. 하우징의 542픽셀 예시는 별도 합성 사례입니다.', 'On synthetic plates, 3 px scratch recall rose from 0% to 98.81%. Peak background error fell from 87.78% to 0%. The 542-pixel housing example is a separate simulation.'],
-    mini:['실제 시험 영상 353장 중 32장만 자동 판정한 이유를 분석했습니다.', 'Why only 32 of 353 benchmark images got automatic decisions.'],
+    mini:['나사 결함 검출을 3건에서 44건으로 늘리고, 여전히 놓치는 흠집을 추적했습니다.', 'I traced which defects were still missed after screw detections rose from 3 to 44.'],
     url:github+'/manufacturing-vision-studio',file:'evidence/gear/vision-review.zip',fileLabel:['증빙 ZIP','Review ZIP']
   },
   {
@@ -55,12 +55,12 @@ export const profile=[
   ['code', ['AI와 함께 개발하는 방식','How I work with AI'],['판정 기준과 예외를 먼저 정합니다. AI의 도움을 받아 코드와 테스트를 작성하고, 입력을 바꿔 가며 결과가 기준과 일치하는지 직접 확인합니다.', 'I set the rules and edge cases, use AI to help write code and tests, then vary the inputs and check the outputs myself.']]
 ]
 export const benchmarkCopy = {
-  title:['353장 중 자동 판정은 32장','32 automatic decisions from 353 images'],
-  lead:['범주별로 정상 사진 한 장을 기준으로 삼았습니다. v2가 정렬한 33장 중 격자 사진 1장은 판정 기준을 정할 수 없어 검토로 넘겼습니다.',
-    'Each category used one normal reference. v2 scored 33 images. The one aligned grid image had no calibrated threshold, so it also went to review.'],
-  limit:['너트는 정렬 후 상관도가 낮아 82장, 나사는 변형 허용 범위를 넘어 131장을 보류했습니다. AUROC는 점수가 있는 영상에서만 계산했습니다.',
-   'Low correlation ruled out 82 nut images. Excessive distortion ruled out 131 screw images. Image AUROC covers scored cases only.'],
-  cost:['오탐 비용은 1입니다. 미탐 비용을 10배, 100배로 두고 요청당 비용을 계산했습니다. 사람의 검토 비용은 제외했습니다.',
-    'A false alarm costs one unit. Misses cost 10 or 100 units. Cost per request excludes human review.'],
+  title:['나사 결함 119건 중 검출 건수는 3건에서 44건으로','Regional checks caught 44 of 119 screw defects, up from 3'],
+  lead:['나사를 축에 맞춰 정렬하고 부위별로 검사했습니다. 너트와 격자 검사법은 유지했습니다. 두 버전 모두 같은 353장 중 334장(94.62%)을 자동 판정하고 19장을 검토로 넘겼습니다.',
+    'Only screw inspection changed. Both versions made 334 automatic decisions on the same 353 images (94.62%) and deferred 19.'],
+  limit:['q95에서 나사 끝 19건과 나사산 25건을 찾았지만, 머리·목 흠집 49건과 기존 검출 3건을 모두 놓쳤습니다. q90은 오탐 허용치 2건을 넘었습니다.',
+    'q95 missed all 49 head and neck scratches and lost all three prior hits. At q90, false alarms exceeded the limit of two.'],
+  cost:['q95와 q90은 정상 보정 점수의 95·90백분위입니다. 위 비교는 q95 기준입니다. 장당 비용은 미탐 10, 오탐 1로 계산했고 검토 비용은 제외했습니다.',
+    'Cards use the 95th percentile of normal scores. Cost per image counts 10 per miss and 1 per false alarm, excluding review.'],
   rows:[['금속 너트','나사','격자'],['Metal nut','Screw','Grid']],
 }

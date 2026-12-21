@@ -14,7 +14,7 @@ for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
   assert.deepEqual([...html.matchAll(/<section [^>]*id="([^"]+)"/g)].map(m=>m[1]),
     ['top','work','cad','vision','benchmark','wonhwa','about'])
   for(const id of ['malmo','b2b'])assert(html.includes('<a id="'+id+'" href="'))
-  for(const value of ['14 / 17','98.81%','87.78%','542','321','353','0.25 s'])assert(html.includes(value),value)
+  for(const value of ['14 / 17','98.81%','87.78%','542','334','353','94.62%','44 / 119','49','q95','q90','0.25 s'])assert(html.includes(value),value)
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(new Set(ids).size,ids.length)
   for(const url of [github,linkedin,home,malmo,'mailto:'+email,...cases.map(c=>c.url)])
@@ -115,21 +115,33 @@ const comparison=json('vision-benchmark')
 assert.deepEqual(comparison.categories.map(c=>[c.name,c.n,c.v2.scored,c.v2.review]),[
   ['metal_nut',115,14,101],['screw',160,18,142],['grid',78,1,78]])
 assert.equal(comparison.categories[2].v2.image_auroc,null)
+const experiment=json('vision-comparison')
+assert.deepEqual(experiment.categories.map(c=>[c.name,c.n,c.v2_automatic]),[
+  ['metal_nut',115,14],['screw',160,18],['grid',78,0]])
+const screw=experiment.categories[1]
+const [primary,secondary]=['10','100'].map(k=>screw['v2.2'].operating[k])
+assert.deepEqual([primary.tp,primary.fn,primary.fp,secondary.tp,secondary.fn,secondary.fp],[44,75,1,86,33,3])
+const kinds=screw.by_kind['10']
+assert.equal(kinds.scratch_head.requested+kinds.scratch_neck.requested,49)
+assert.equal(kinds.scratch_head.alerts+kinds.scratch_neck.alerts,0)
+assert.equal(Object.values(kinds).reduce((n,k)=>n+k.lost_true_positives,0),3)
 for(const file of ['index.html','en.html']){
-  const html=read(file)
-  for(const {v1,v2,n} of comparison.categories){
-    for(const v of [v1,v2]){
-      assert(html.includes((v.review/n*100).toFixed(1)+'%'))
-      for(const num of [v.image_auroc,v.pixel_f1])assert(html.includes(num===null?'—':num.toFixed(3)))
+  const html=read(file).split('id="benchmark"')[1]
+  assert(html.includes('evidence/vision-comparison.json'))
+  for(const version of ['v2.1','v2.2']){
+    let automatic=0
+    for(const row of experiment.categories){
+      const v=row[version],p=v.operating['10']
+      assert.equal(p.tp+p.fn+p.tn+p.fp,p.automatic)
+      assert.equal(p.automatic+p.review,row.n)
+      automatic+=p.automatic
+      assert(html.includes(v.scored.image.auroc.toFixed(3)))
+      if(version==='v2.2')assert(html.includes(p.tp+' / '+p.defects))
     }
+    assert.equal(automatic,334)
   }
-  for(const [v,points] of Object.entries(comparison.costs)){
-    for(const [cost,p] of Object.entries(points)){
-      assert.equal(p.needs_review,comparison.categories.reduce((a,c)=>a+c[v].review,0))
-      assert.equal((p.fn*Number(cost)+p.fp)/353,p.automatic_cost_per_request)
-      assert(html.includes(p.fn+' / '+p.fp))
-      assert(html.includes(p.automatic_cost_per_request.toFixed(3)))
-    }
+  for(const point of [primary,secondary]){
+    assert(html.includes(((10*point.fn+point.fp)/point.requested).toFixed(3)))
   }
 }
-console.log('Verified 3 projects, 7 pages per language, STEP and package bindings, and benchmark coverage.')
+console.log('Verified both seven-page portfolios, project evidence, automatic decisions and screw detection results.')

@@ -748,12 +748,12 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media print{
   .study{padding:0}
-  .study-head{margin:30px 0 0}
+  .study-head{margin:20px 0 0}
   .study-head .eyebrow{font-size:20px}
   .study-head h2{font-size:54px;margin:12px 0}
   .study-head p,.study-end p{font-size:23px;line-height:1.4}
-  .samples{gap:24px;margin:22px 0}
-  .sample{padding:23px 30px}
+  .samples{gap:24px;margin:17px 0}
+  .sample{padding:19px 30px}
   .sample-head h3,.study-end h3{font-size:30px}
   .sample-head span,.coverage span{font-size:21px}
   .coverage{margin:11px 0}
@@ -763,7 +763,7 @@ body:has(dialog[open]){overflow:hidden}
   .study td,.study th{padding:4px 0}
   .study-end{padding:20px 30px;gap:4%}
   .costs p{font-size:19px;margin-top:6px}
-  .credit{margin-top:17px;font-size:18px}
+  .credit{margin-top:13px;font-size:18px}
   .bento .thumb-cad img{object-fit:cover}
 }
 .menu-small{display:none}
