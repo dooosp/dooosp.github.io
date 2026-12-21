@@ -31,7 +31,7 @@ export const cases = [
     own:['합성 하우징에서는 흠집 위치를 도면의 시트 ID에 연결했습니다.', 'I linked a synthetic scratch to its seat ID on the drawing.'],
     ai:['이미지 비교와 증빙 파일 검증 코드를 작성했습니다.', 'Image comparison and file integrity checks.'],
     proof:['합성 시험에서 3 px 흠집 재현율은 v1 0%에서 v2 98.81%로, 최대 배경 오탐률은 87.78%에서 0%로 바뀌었습니다. 하우징의 542픽셀 예시는 별도 합성 사례입니다.', 'On synthetic plates, 3 px scratch recall rose from 0% to 98.81%. Peak background error fell from 87.78% to 0%. The 542-pixel housing example is a separate simulation.'],
-    mini:['나사산 손상 46건 중 38건을 검출하고 29건은 위치까지 맞혔습니다.', 'I flagged 38 of 46 thread defects and pinpointed 29 of them.'],
+    mini:['나사산 결함 46건 중 43건을 검출하고 38건은 위치까지 맞혔습니다.', 'I detected 43 of 46 thread defects and located 38 of them.'],
     url:github+'/manufacturing-vision-studio',file:'evidence/gear/vision-review.zip',fileLabel:['증빙 ZIP','Review ZIP']
   },
   {
@@ -55,12 +55,12 @@ export const profile=[
   ['code', ['AI와 함께 개발하는 방식','How I work with AI'],['판정 기준과 예외를 먼저 정합니다. AI의 도움을 받아 코드와 테스트를 작성하고, 입력을 바꿔 가며 결과가 기준과 일치하는지 직접 확인합니다.', 'I set the rules and edge cases, use AI to help write code and tests, then vary the inputs and check the outputs myself.']]
 ]
 export const benchmarkCopy = {
-  title:['나사산 결함 46건 중 38건 검출, 29건 위치 일치','38 of 46 thread defects detected, 29 located'],
-  lead:['홈의 위치를 맞춘 정상 나사와 이웃 나사산을 함께 비교했습니다. 두 버전 모두 같은 353장 중 334장(94.62%)을 자동 판정하고 19장을 검토로 넘겼습니다.',
-    'I compared each turn with its neighbors and aligned normal screws. Both versions decided 334 of the same 353 images automatically (94.62%) and deferred 19.'],
-  limit:['놓쳤던 18건 중 10건을 검출해 8건은 위치까지 맞혔습니다. 기존 오위치 3건도 바로잡았습니다. 최종 경보 38건 중 9건은 정답 밖을 가리켰습니다.',
-    'I recovered 10 of 18 misses, located eight of them and corrected three earlier locations. Nine of 38 alerts still pointed outside the damage.'],
-  cost:['정상 나사 41장 중 오탐은 12가지 모의 조건에서 0~1건이었습니다. 같은 사진에서 위치 규칙을 수정해 새 촬영분 검증이 필요합니다.',
-    'False alarms stayed at 0–1 per 41 good screws across 12 conditions. I revised the location rule on these images. New captures are needed.'],
+  title:['나사산 결함 46건 중 43건 검출, 38건 위치 일치','43 of 46 thread defects detected, 38 located'],
+  lead:['나사산의 돌출부와 홈의 명암을 정상 사진과 비교했습니다. 두 버전 모두 같은 353장 중 334장(94.62%)을 자동 판정하고 19장을 검토로 넘겼습니다.',
+    'I checked crest shape and groove contrast against normal screws. Both versions automated 334 of the same 353 decisions (94.62%) and deferred 19.'],
+  limit:['미탐 8건 중 5건을 찾아 3건의 위치를 맞혔습니다. 기존 위치 오류 9건 중 6건을 고쳤습니다. 같은 자료에서 위치 규칙을 수정했고, 최종 경보 중 5건은 손상 밖을 가리켰습니다.',
+    'I recovered five misses, located three of them and fixed six earlier points. I revised the rule on these images. Five alerts still pointed outside the damage.'],
+  cost:['초점 흐림(σ 0.8px)과 세로 구도의 M2 사진 1,000장은 모두 검토로 넘겼습니다. M2 전용 모델은 결함 295/500건을 검출했고 정상 24/500건에 오탐했습니다.',
+    'Both deferred all images at σ 0.8 px blur and all 1,000 upright M2 photos. A separate M2 model detected 295/500 defects and flagged 24/500 good screws.'],
   rows:[['나사산 측면','나사산 상단','나사산 전체'],['Thread side','Thread top','All threads']],
 }

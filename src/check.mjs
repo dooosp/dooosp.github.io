@@ -14,7 +14,7 @@ for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
   assert.deepEqual([...html.matchAll(/<section [^>]*id="([^"]+)"/g)].map(m=>m[1]),
     ['top','work','cad','vision','benchmark','wonhwa','about'])
   for(const id of ['malmo','b2b'])assert(html.includes('<a id="'+id+'" href="'))
-  for(const value of ['14 / 17','98.81%','87.78%','542','334','353','94.62%','14 / 23','15 / 23','29 / 46','38','v2.5','10%','0.25 s'])assert(html.includes(value),value)
+  for(const value of ['14 / 17','98.81%','87.78%','542','334','353','94.62%','18 / 23','20 / 23','38 / 46','43','v2.6','295/500','24/500','10%','0.25 s'])assert(html.includes(value),value)
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(new Set(ids).size,ids.length)
   for(const url of [github,linkedin,home,malmo,'mailto:'+email,...cases.map(c=>c.url)])
@@ -205,13 +205,51 @@ for(const version of ['v2.4','v2.5']){
   assert.deepEqual([p.automatic,p.normal,p.defects,p.fp],[160,41,119,1])
   assert.equal(p.tp,version==='v2.4'?96:106)
 }
+const relief=json('vision-relief')
+const screw26=relief.categories[1]
+assert(relief.all.primary_gate.met && screw26.primary_gate.met && screw26.thread_improved)
+for(const [i,c] of relief.categories.entries()){
+  assert.deepEqual(c['v2.5'].operating,study.categories[i]['v2.5'].operating)
+  if(c.name!=='screw')assert.deepEqual(c['v2.5'],c['v2.6'])
+}
+assert.deepEqual(screw26.transitions['10'],{tn_to_tn:40,fp_to_fp:1,tp_to_tp:106,fn_to_fn:8,fn_to_tp:5})
+assert.equal(screw26.locations.previous_wrong.counts.misplaced_fixed,6)
+assert.equal(screw26.locations.previous_misses.counts.added_on_target,3)
+const expected26={thread_side:[23,19,21,14,18],thread_top:[23,19,22,15,20],thread_all:[46,38,43,29,38]}
+for(const [key,values] of Object.entries(expected26)){
+  const c=screw26.locations[key].counts
+  assert.deepEqual([c.defects,c.old_alerts,c.alerts,c.old_located,c.located],values)
+}
+const paired26=screw26.sensitivity.views
+assert.equal(Object.keys(paired26).length,24)
+const oldViews={...modes,...study.supplement.views}
+assert.equal(Object.keys(oldViews).length,18)
+for(const [key,r] of Object.entries(paired26)){
+  if(key in oldViews){
+    assert.deepEqual(r['v2.5'],oldViews[key]['v2.5'])
+    assert.equal(r['v2.6'].review??0,0)
+    assert(r.thread.located>r.thread.old_located && r.thread.alerts>r.thread.old_alerts)
+  }
+  assert.equal(r['v2.6'].fp??0,r['v2.5'].fp??0)
+  assert.equal(r.thread.lost_locations+r.other_defects.lost_locations,0)
+  assert.equal((r.paired.tn_to_fp??0)+(r.paired.tp_to_fn??0),0)
+}
+for(const mode of ['defocus_0.8','defocus_1.6','low_focus']){
+  assert.equal(paired26[mode].paired.review_to_review,160)
+}
+assert.equal(relief.m2.direct_review_count,1000)
+assert.equal(relief.m2.test_matching_train,0)
+const m2=relief.m2.distinct_test
+assert.deepEqual([m2.requested,m2.automatic,m2.tp,m2.fp,m2.fn,m2.tn],[1000,999,295,24,204,476])
+const all26=relief.all['v2.6'].operating['10']
+assert.deepEqual([all26.requested,all26.automatic,all26.review,all26.fp],[353,334,19,3])
 for(const file of ['index.html','en.html']){
   const html=read(file).split('id="benchmark"')[1]
-  assert(html.includes('evidence/vision-thread.json'))
-  for(const [n,,,,located] of Object.values(expectedThreads))assert(html.includes(located+' / '+n))
+  assert(html.includes('evidence/vision-relief.json') && html.includes(relief.m2.doi))
+  for(const [n,,,,located] of Object.values(expected26))assert(html.includes(located+' / '+n))
   for(const key of ['original','90','110']){
-    for(const version of ['v2.4','v2.5']){
-      const stats=modes[key][version]
+    for(const version of ['v2.5','v2.6']){
+      const stats=paired26[key][version]
       assert(html.includes('<td>'+stats.tp+' / '+(stats.fp??0)+'</td>'))
     }
   }
