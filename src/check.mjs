@@ -7,12 +7,16 @@ const json=name=>JSON.parse(read('evidence/'+name+'.json'))
 for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
   const html=read(file)
   assert(html.includes('lang="'+lang+'"'))
-  assert.equal(html.match(/class="[^"]*\bpage\b[^"]*"/g).length,10)
+  assert.equal(html.match(/class="[^"]*\bpage\b[^"]*"/g).length,11)
   assert.equal(html.match(/class="flow"/g).length,5)
+  assert.equal(html.match(/data-stage=/g).length,3)
+  assert.equal(html.match(/data-policy\b/g).length,2)
+  assert.equal(html.match(/data-outcome\b/g).length,7)
+  assert(html.includes('evidence/b2b-checks.json'))
   const projects=[...html.matchAll(/<section class="page project" id="([^"]+)"/g)].map(m=>m[1])
-  assert.deepEqual(projects,['wonhwa','malmo','cad','vision','b2b'])
+  assert.deepEqual(projects,['wonhwa','malmo','b2b','cad','vision'])
   assert.deepEqual([...html.matchAll(/<section [^>]*id="([^"]+)"/g)].map(m=>m[1]),
-    ['top','work','decisions','wonhwa','malmo','cad','vision','benchmark','b2b','about'])
+    ['top','work','decisions','wonhwa','malmo','b2b','audit','cad','vision','benchmark','about'])
   assert.equal(html.match(/class="entry"/g).length,5)
   assert.equal(html.match(/class="matrix-row"/g).length,5)
   for(const k of projects){
@@ -30,7 +34,7 @@ for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
   assert(html.includes('data-movie="WONHWA"'))
   assert.equal(html.match(/data-answer=/g).length,3)
   assert.equal(html.match(/data-view=/g).length,3)
-  assert.equal(html.match(/class="folio base print"/g).length,10)
+  assert.equal(html.match(/class="folio base print"/g).length,11)
   assert(existsSync('builder-cover.png'))
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(new Set(ids).size,ids.length)
@@ -44,7 +48,7 @@ for(const [file,lang] of [['index.html','ko'],['en.html','en']]){
     for(const suffix of ['.vtt','.webp','_30s.mp4'])assert(existsSync(movie+suffix))
   }
   const pdf=readFileSync('TaeHo_Portfolio_'+lang.toUpperCase()+'.pdf')
-  assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,10)
+  assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,11)
   assert(!pdf.includes('localhost')&&!pdf.includes('127.0.0.1'))
   assert.equal(pdf.subarray(0,5).toString(),'%PDF-')
 }
@@ -91,6 +95,13 @@ const shot=won['report.json']
 const [numerator,denominator]=shot.normal.media.fps.split('/').map(Number)
 assert.equal(numerator/denominator,24)
 assert.equal((shot.fault.contacts.tile_B.first-shot.normal.contacts.tile_B.first)*denominator/numerator,0.25)
+const checks=json('b2b-checks')
+assert.deepEqual(checks.tests,{cases:7,baselineMatches:2,observedMatches:7,baselineFalseAdvance:5,observedFalseAdvance:0})
+assert(checks.synthetic && !checks.productionReady && checks.humanParticipants===0)
+assert.equal(new Set(checks.rows.map(row=>row.id)).size,7)
+assert(checks.rows.every(row=>row.observed===row.expected && row.reasonMatches && row.windowMatches))
+assert.equal(checks.rows.filter(row=>row.expected===row.baseline).length,2)
+assert.equal(checks.rows.filter(row=>row.expected!=='PURSUE' && row.baseline==='PURSUE').length,5)
 const demo=json('demo-excerpt')
 assert.equal(demo.synthetic,true)
 assert.equal(demo.productionReady,false)
@@ -314,4 +325,4 @@ for(const file of ['index.html','en.html']){
   }
 }
 }
-console.log('Verified both ten-page portfolios, project evidence, automatic decisions and screw detection results.')
+console.log('Verified both eleven-page portfolios, project evidence, automatic decisions and screw detection results.')

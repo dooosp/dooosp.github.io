@@ -71,21 +71,23 @@ export function decisionPages({t, top, bot, ext, github, home, publicSection, ic
       refs:[[github+'/manufacturing-vision-studio/pull/18',t('수정 기록','Change record')],[home+'evidence/vision-relief.json',t('비교 데이터','Paired results')]]
     },
     {
-      key:'b2b', project:'B2B Lead Agent', kind:t('AI 모의 검토','AI walkthrough'),
-      title:t('AI가 검토한 기록을 어떻게 구분할까?', 'Who actually performed the review?'),
-      ai:t('모의 검토와 파일 확인','Simulated review and export'),
-      rule:t('AI 작성 기록을 실제 참여자 집계에서 제외했습니다.', 'I separated AI runs from human participation.'),
-      short:t('모의 검토 1건 · 실제 참여자 0명','1 simulated review · 0 human participants'),
-      before:[t('기존 저장 방식','Before'),t('사람만 선택','Human only')],
-      after:[t('수정 후 저장 방식','After'),t('AI 별도 표시','AI labeled')],
-      problem:t('Codex에 검토자 역할을 맡겼더니 결과를 저장할 때 본인과 다른 사람 중에서만 선택할 수 있었습니다. AI의 검토가 사람의 사용 기록처럼 보일 수 있었습니다.', 'I asked Codex to act as a reviewer. The export offered only two human roles, so an AI walkthrough could look like a person had taken part.'),
-      decision:t('에이전트 시뮬레이션 항목을 추가하고, 작성 주체와 실제 참여 여부를 파일에 따로 남겼습니다.', 'I added a simulation option and recorded authorship and human participation in separate fields.'),
-      work:t('Codex가 개정본 세 건의 근거를 확인하고 판단 이유를 적은 뒤, 내려받은 파일까지 다시 열어 확인했습니다.', 'Codex reviewed three revisions, wrote its reasoning and reopened the exported file to check the record.'),
-      check:t('저장 파일에 AI 작성으로 표시됐고 실제 사람 참여와 공식 실험 기여는 모두 제외됐습니다. 이 구분이 없을 때 실패하던 브라우저 테스트도 통과했습니다.', 'The exported file identified AI authorship and excluded the run from human and formal pilot counts. The browser test that previously failed now passed.'),
-      limit:t('합성 자료로 진행한 모의 검토입니다. 영업 성과와 업무시간 절감은 측정하지 않았습니다.', 'This was a synthetic walkthrough. Sales results and time savings have not been measured.'),
-      refs:[[walkthrough,t('시연 기록','Walkthrough')],[walkthrough.replace('.md','.json'),t('AI 작성 원본','Original AI record')]]
+      key:'b2b', project:'B2B Lead Agent', kind:t('모의 검토 7건','Seven synthetic cases'),
+      title:t('사양이 맞는데 왜 검토를 보류할까?', 'When should a matching value still trigger a hold?'),
+      ai:t('모의 검토와 판정 비교','Simulated reviews and tests'),
+      rule:t('수치, 문서 근거, 검토 기한을 각각 확인했습니다.', 'I checked values, supporting documents and the review window separately.'),
+      short:t('문서 기준과 일치한 판단 2건 → 7건 / 7건', '2 vs. 7 matches in 7 synthetic cases'),
+      before:[t('값만 비교','Values only'),'2 / 7'],
+      after:[t('근거와 기한 확인','Full check'),'7 / 7'],
+      problem:t('이전 문서에 남은 22.9 kV는 24 kV 후보와 비교하면 조건을 충족합니다. 하지만 지금도 같은 전압이 필요한지는 최신 문서로 확인해야 합니다.', 'A 24 kV candidate covers an old 22.9 kV requirement. Without a current document, the requirement itself is uncertain.'),
+      decision:t('조건이 맞지 않는 후보는 제외하고, 문서가 불충분하거나 기한이 지난 경우에는 판단을 보류하도록 구분했습니다.', 'I excluded confirmed mismatches and held cases with incomplete evidence or a closed review window.'),
+      work:t('Codex로 개정본 세 건을 검토하고, 검토 주체가 AI로 표시되는지 확인했습니다. 이어서 일곱 가지 상황에서 두 규칙의 판정을 비교했습니다.', 'I used Codex to review three revisions, verified that the export identified AI authorship, and compared two rules on seven cases.'),
+      check:t('숫자와 기능명만 보는 규칙은 다섯 건을 잘못 진행시켰습니다. 기존 도구는 이 다섯 건을 모두 보류했습니다.', 'The value-only rule advanced five cases incorrectly. The existing tool put all five on hold.'),
+      limit:t('기존 합성 사례에서 판단 기준을 다시 확인한 결과입니다.', 'This is a regression check on existing synthetic cases.'),
+      refs:[[walkthrough,t('검토 기록','Walkthrough')],[walkthrough.replace('.md','.json'),t('AI 작성 원본','Original AI record')],[home+'evidence/b2b-checks.json',t('비교 결과','Comparison')]]
     }
   ]
+  const order=['wonhwa','malmo','b2b','cad','vision']
+  notes.sort((a,b)=>order.indexOf(a.key)-order.indexOf(b.key))
   const title=t('AI와 작업하며 제가 내린 판단','Decisions I made while building with AI')
   const row=(label,text)=>`<div><dt>${label}</dt><dd>${text}</dd></div>`
   const pair=([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`
@@ -119,21 +121,21 @@ export function decisionPages({t, top, bot, ext, github, home, publicSection, ic
     return {id:r.id,outcome,value,state,reason}
   })
   const b2b=`<section class="page project" id="b2b"><div class="wrap">
-  ${top('04 &nbsp;/&nbsp; B2B Lead Agent')}
-  <div class="case-grid"><div class="story"><div class="project-name"><span class="mono">04</span><h2>B2B Lead Agent</h2></div>
+  ${top('03 &nbsp;/&nbsp; B2B Lead Agent')}
+  <div class="case-grid"><div class="story"><div class="project-name"><span class="mono">03</span><h2>B2B Lead Agent</h2></div>
   <h3>${t('요구 사항이 바뀌면<br>이전 판단도 유효할까요?', 'Does an earlier decision<br>still hold?')}</h3>
   <p class="problem">${t('가상 데이터센터의 요구 사항이 바뀔 때마다 같은 24 kV 후보를 다시 확인해야 했습니다. 문서 근거와 요구 전압을 확인해 다음 행동을 제안하는 규칙을 만들었습니다.', 'Each revision of a fictional data center project required another check of the same 24 kV candidate. I built rules that compare the documented requirement with the rating and suggest a next step.')}</p>
   ${pipeline({flow:[['요구 사항','근거 확인','조건 비교','다음 행동'],['Requirement','Source','Compare','Next step']],icons:['sheet','focus','caliper','fork']})}
   <dl class="roles">${row(t('직접 설계','My role'),t('근거가 부족할 때는 판단을 보류하고, 불일치가 확인될 때만 후보를 제외하도록 했습니다.', 'I deferred the decision when evidence was missing and excluded a candidate only after confirming a mismatch.'))}
   ${row(t('AI 활용','AI support'),t('Codex가 검토자 역할로 근거를 확인하고, 내보낸 판단 기록에 AI 작성 표시가 있는지 검사했습니다.', 'Codex acted as a reviewer and checked that the exported record identified AI authorship.'))}</dl>
-  <div class="validation"><h4>${icon('check')}${t('검증 범위','Scope')}</h4><p>${t('가상 자료에서 수전 전압 한 가지를 비교했습니다. 실제 제품 선정이나 사용자 평가, 업무 시간 측정은 진행하지 않았습니다.', 'This exercise covers one voltage condition on synthetic data. Product suitability, human usability and time savings remain unverified.')}</p></div>
-  <div class="sources screen">${ext(agent,t('코드 보기','Source code'),'text-link')}${ext('evidence/demo-excerpt.json',t('판정 기록','Decision data'),'text-link')}<a class="text-link" href="#trace-b2b">${t('AI 검토 기록','AI review log')} ${icon('outbound')}</a></div>
+  <div class="validation"><h4>${icon('check')}${t('검증 범위','Scope')}</h4><p>${t('수전 전압 한 가지를 비교한 가상 사례입니다. 최종 제품 선정에는 다른 필수 조건도 확인해야 합니다.', 'This synthetic example covers a single voltage condition. Final selection requires checking the other specifications.')}</p></div>
+  <div class="sources screen"><a class="text-link" href="#audit">${t('모의 사례 7건 비교','Compare seven cases')} ${icon('down')}</a>${ext(agent,t('코드 보기','Source code'),'text-link')}${ext('evidence/demo-excerpt.json',t('판정 기록','Decision data'),'text-link')}<a class="text-link" href="#trace-b2b">${t('판단 기록','Decision log')} ${icon('outbound')}</a></div>
   </div><div class="illustration"><div class="review-panel"><div class="review-label mono"><span>${t('가상 프로젝트','Synthetic case')}</span><span>DC ALPHA</span></div>
   <div class="review-inside"><div class="review-spec"><span>${t('동일 후보 사양','Fixed candidate rating')}</span><strong>${demo.candidate.voltage} kV</strong></div>
   <div class="review-head"><span>${t('개정','Rev.')}</span><span>${t('요구 근거','Evidence')}</span><span>${t('판단','Decision')}</span></div>
   ${revisionRows.map((r,i)=>`<button type="button" class="review-line" data-revision="${r.id}" aria-pressed="${i===1}" aria-controls="next-action"><b>${r.id}</b><span>${r.value}</span><strong>${r.state}</strong></button>`).join('')}
   <div id="next-action" aria-live="polite">${revisionRows.map((r,i)=>`<div class="action-detail"${i===1?'':' hidden'}><b>${r.id} &nbsp; / &nbsp; ${t('다음 행동','Next step')}</b><p>${r.reason}</p></div>`).join('')}</div>
   </div></div><p class="screen review-caption">${t('R1, R2, R3을 눌러 다음 행동을 비교해 보세요.', 'Select a revision to inspect the next action.')}</p></div></div>
-  ${bot(9,ext(agent,'github.com/dooosp/b2b-lead-agent')+ext(walkthrough,t('AI 모의 검토 기록','AI walkthrough')))} </div></section>`
+  ${bot(6,ext(agent,'github.com/dooosp/b2b-lead-agent')+ext(walkthrough,t('AI 모의 검토 기록','AI walkthrough')))} </div></section>`
   return {notesPage,b2b}
 }
