@@ -92,41 +92,73 @@ toggleGroup('[data-shot]', i => {
   all('.shot img').forEach((img,j) => img.hidden = i!==j)
 })
 
-// A local illustration of MALMO's distinction between assisted and independent answers.
-// The example never sends a response to the app or writes to a learner's history.
+// Three working previews, all local. The full case studies retain stable URLs.
+toggleGroup('[data-stage]',i=>{
+  all('[data-preview]').forEach((view,j)=>view.hidden=i!==j)
+})
+for(const [control,panels] of [['[data-learn]','[data-gloss]'],['[data-doc-toggle]','[data-doc]']]){
+  toggleGroup(control,i=>all(panels).forEach((el,j)=>el.hidden=i!==j))
+}
+
+// One example illustrates the difference between hiding a translation and
+// forgetting earlier help. It neither reads nor writes MALMO account data.
 const lesson = one('.lesson')
 const hintButton = one('.hint-btn',lesson), hint = one('#hint',lesson)
-const feedback = one('[role=status]',lesson), initialMessage = feedback.textContent
+const feedback = one('[role=status]',lesson)
 const buttons = all('[data-answer]',lesson)
-let translationUsed = false
+const policies = all('[data-policy]',lesson)
+let translationUsed = true, retried=false, answered=true
+function displayHelp(show){
+  hint.hidden=!show
+  hintButton.setAttribute('aria-expanded',String(show))
+  hintButton.textContent = show?text('영어 번역 닫기','Hide translation'):text('영어 번역 보기','Show translation')
+}
+function renderProgress(message,state='',answer=''){
+  feedback.dataset.state=state
+  feedback.textContent=message
+  buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.answer===answer)))
+  one('[data-history]',lesson).textContent=translationUsed?text('도움 이력 있음','Help used'):
+    retried?text('재도전','Retry'):text('도움 이력 없음','No help used')
+  one('[data-retry]',lesson).disabled=!answered
+}
+function retry(){
+  retried=true
+  answered=false
+  const fold=policies[1].getAttribute('aria-pressed')==='true'
+  displayHelp(translationUsed&&!fold)
+  renderProgress(!translationUsed?text('다시 답을 골라 보세요.','Choose your answer again.'):
+    fold?text('번역을 접었습니다. 도움 이력은 남습니다.','Translation hidden. Help history retained.'):
+    text('번역이 그대로 보입니다. 도움 이력도 남습니다.','Translation visible. Help history retained.'))
+}
+toggleGroup('[data-policy]',()=>{
+  translationUsed=true
+  retry()
+},lesson)
 hintButton.addEventListener('click',()=>{
-  translationUsed = true
-  hint.hidden = !hint.hidden
-  hintButton.setAttribute('aria-expanded', String(!hint.hidden))
-  hintButton.textContent = hint.hidden?text('영어 번역 보기','Show translation'):text('영어 번역 닫기','Hide translation')
-  feedback.dataset.state = ''
-  feedback.textContent = text('이제 답을 고르면 번역을 본 기록이 남습니다.','Your next answer will count as assisted.')
-  buttons.forEach(btn=>btn.setAttribute('aria-pressed','false'))
+  translationUsed=true
+  displayHelp(hint.hidden)
+  renderProgress(text('이 문항은 번역을 본 기록이 남습니다.','Help is recorded for this question.'),'',one('[data-answer][aria-pressed=true]',lesson)?.dataset.answer)
 })
 buttons.forEach(btn=>btn.addEventListener('click',()=>{
-  buttons.forEach(other=>other.setAttribute('aria-pressed',String(btn===other)))
   const correct=btn.dataset.answer==='3'
-  feedback.dataset.state=correct?'correct':'retry'
-  feedback.textContent = !correct?text('시간을 다시 확인해 보세요.', 'Check the time and try again.'):
+  answered=true
+  renderProgress(!correct?text('시간을 다시 확인해 보세요.', 'Check the time and try again.'):
     translationUsed?text('정답입니다. 번역을 보고 맞힌 답으로 구분합니다.', 'Correct. This answer counts as assisted.'):
-      text('정답입니다. 혼자 맞힌 답으로 구분합니다.', 'Correct. This answer counts as independent.')
+      retried?text('정답입니다. 다시 푼 문항으로 기록합니다.','Correct on a retry.'):
+      text('정답입니다. 혼자 맞힌 답으로 구분합니다.', 'Correct. This answer counts as independent.'),correct?'correct':'retry',btn.dataset.answer)
 }))
+one('[data-retry]',lesson).addEventListener('click',()=>{
+  retry()
+  buttons[0].focus({preventScroll:true})
+})
 one('[data-reset]',lesson).addEventListener('click',()=>{
-  translationUsed = false
-  hint.hidden = true
-  hintButton.setAttribute('aria-expanded','false')
-  hintButton.textContent = text('영어 번역 보기','Show translation')
-  feedback.dataset.state = ''
-  feedback.textContent = initialMessage
-  buttons.forEach(btn=>btn.setAttribute('aria-pressed','false'))
+  translationUsed=false
+  retried=false
+  answered=false
+  displayHelp(false)
+  renderProgress(text('번역을 보거나 바로 답을 선택하세요.', 'Try with or without a translation.'))
   hintButton.focus({preventScroll:true})
 })
-
 // Direct links in the PDFs open the relevant evidence, including on language switches.
 function showDecision(){
   const record = document.getElementById(location.hash.slice(1))

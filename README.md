@@ -2,14 +2,14 @@
 
 [한국어 웹 포트폴리오](https://dooosp.github.io/) · [English site](https://dooosp.github.io/en.html) · [한국어 PDF](TaeHo_Portfolio_KO.pdf) · [English PDF](TaeHo_Portfolio_EN.pdf)
 
-I build video review tools, a Korean learning app and engineering automation software with generative AI. I define what to measure, then test the output against known examples.
+I use generative AI to build tools for video review, language learning, document review and engineering. I define what to measure, then test the output against known examples.
 
 ## [Decision log](https://dooosp.github.io/en.html#decisions)
 
 Each project separates the problem, my decision, AI assistance, evidence and limits. The first two links below describe a controlled comparison and a software test. Archived versions are not attributed to a model unless authorship is documented.
 
 - [WONHWA](https://dooosp.github.io/en.html#trace-wonhwa) compares the original and delayed clips with the left tile as a control.
-- [MALMO](https://dooosp.github.io/en.html#trace-malmo) documents two local readiness checks under deliberately delayed responses. The example below it illustrates scoring, a separate behavior. The tests measure neither learning outcomes nor production latency.
+- [MALMO](https://dooosp.github.io/en.html#trace-malmo) documents two local readiness checks under deliberately delayed responses. The example compares two retry designs and shows how help affects scoring. The tests measure neither learning outcomes nor production latency.
 - [FreeCAD](https://github.com/dooosp/freecad-automation/pull/222) separates cutter length from effective bore depth.
 - [Vision](https://github.com/dooosp/manufacturing-vision-studio/pull/18) distinguishes detections from correctly located markers on the same 46 examples.
 - [B2B Lead Agent](https://dooosp.github.io/en.html#b2b) uses the synthetic [decision excerpt](evidence/demo-excerpt.json). The [original agent record](https://github.com/dooosp/b2b-lead-agent/blob/master/docs/portfolio/b2b-portfolio-v1-agent-simulation.json) is excluded from human participation counts.
@@ -19,9 +19,16 @@ Each project separates the problem, my decision, AI assistance, evidence and lim
 | Project | Experiment | Files |
 | --- | --- | --- |
 | WONHWA STUDIO | At 24 fps the right tile first landed on frame 73 in the original and 79 in a delayed copy. This is a controlled test. | [Selected QA fields](evidence/wonhwa-excerpt.json) · [30-second video](WONHWA_30s.mp4) |
-| [MALMO](https://taeho-malmo.netlify.app/) | A short exercise illustrates how a correct answer with translation differs from an independent answer. The example runs locally and does not save answers. | [Try the example](https://dooosp.github.io/en.html#malmo) |
+| [MALMO](https://taeho-malmo.netlify.app/) | The retry prototype hides a translation while retaining the help history. The live app keeps the translation visible in this exercise. The example runs locally and does not save answers. | [Try the example](https://dooosp.github.io/en.html#malmo) |
+| [B2B Lead Agent](https://dooosp.github.io/en.html#audit) | On seven synthetic cases, a value-only rule matched two documented decisions. Adding the evidence and timing checks matched all seven. | [Results](evidence/b2b-checks.json) · [Replay script](evidence/compare.mjs) |
 | [FreeCAD Automation](https://github.com/dooosp/freecad-automation) | 14 of 17 external STEP models met all scored criteria. The remaining three matched partly. In KS-GH-001, one axis moved 2 mm. | [External results](evidence/external-step.json) · [STEP A→A](evidence/direct-aa.json) · [STEP A→B](evidence/direct-ab.json) · [STEP impact](evidence/direct-ab-impact.json) · [DFM log](evidence/dfm.log) |
 | [Manufacturing Vision Studio](https://github.com/dooosp/manufacturing-vision-studio) | v2.5 and v2.6 both decided 334 of 353 images automatically. Thread detections rose from 38 to 43 of 46. Correct locations rose from 29 to 38. The separate synthetic housing example maps a scratch to the revised seat. | [v2.6 camera study](evidence/vision-relief.json) · [v2.5 thread study](evidence/vision-thread.json) · [v2.4 lighting study](evidence/vision-lighting.json) · [v2.3 scratch study](evidence/vision-scratches.json) · [v2.1 and v2.2 results](evidence/vision-comparison.json) · [v1 and v2 baseline](evidence/vision-benchmark.json) · [Synthetic result](evidence/gear/result.json) · [Review ZIP](evidence/gear/vision-review.zip) · [Checksums](evidence/gear/verification.json) |
+
+### Reproduce the seven B2B cases
+
+Check out [the tested revision](https://github.com/dooosp/b2b-lead-agent/tree/54e2479b1bc507febaa466bea13f0447da9fe013) of B2B Lead Agent. Copy [compare.mjs](evidence/compare.mjs) to its root and run `node compare.mjs` with Node 24. Compare the rows and counts in `B2B_Result.json` with the published results. Timing varies by machine. The reference decisions come from that revision’s pilot documentation. This replay measures agreement on existing examples. It provides no estimate of customer impact or human review time.
+
+### Reproduce the housing review
 
 The [reproduction ZIP](evidence/gear/ks-gh-001.zip) contains the inputs, two replay scripts and SHA-256 checksums. [Commands and exit codes](evidence/commands.log) identify each run. Direct geometry used FreeCAD Automation revision `553e73d`. The historical review-pack replay used `4ee57f4` and only the archived revision-impact rules. The historical adapter reads the package slug and treats a datum-only setup change as a human review. [Reimport summary](evidence/step-review.json) · [Package impact](evidence/revision-impact-ks-gh-001.json) · [Blocked revision](evidence/untracked.json) · [Checksheet](evidence/inspection_checksheet.csv) · [Rev A](evidence/gear/KS-GH-001-A.pdf) · [Rev B](evidence/gear/KS-GH-001-B.pdf)
 
@@ -58,6 +65,6 @@ The site uses static HTML, CSS and JavaScript. GitHub Pages serves the repositor
 1. Edit `src/content.mjs` for both languages, `src/decisions.mjs` for the decision log and B2B example, and `src/build.mjs` for the templates.
 2. Run `node src/build.mjs` and `node src/check.mjs`. The generator has no third-party dependencies.
 3. Run `python3 -m http.server 8080 --bind 127.0.0.1` and preview `index.html` and `en.html`.
-4. The print stylesheet defines ten 1920 × 1080 CSS pixel pages per language. Print the default state with background graphics enabled, CSS page size, no margins and no browser headers or footers. Verify each PDF with `pdfinfo` and render at `pdftoppm -scale-to 1920 -png` for review.
+4. The print stylesheet defines eleven 1920 × 1080 CSS pixel pages per language. Print the default state with background graphics enabled, CSS page size, no margins and no browser headers or footers. Verify each PDF with `pdfinfo` and render at `pdftoppm -scale-to 1920 -png` for review.
 
 The website uses [Manrope](fonts/Manrope-LICENSE.txt), [IBM Plex Mono](fonts/Plex-LICENSE.txt) and [Korean glyph subsets derived from Pretendard](fonts/Pretendard-LICENSE.txt). The subsets are named PortfolioSansKR and include the new Korean glyphs from Pretendard 1.3.9. A small [Noto Sans CJK KR subset](fonts/Supplement-LICENSE.txt) covers additional Hangul syllables. Check glyph coverage when adding new Korean text. The source licenses for the [FreeCAD examples](assets/FreeCAD-Automation-LICENSE.txt) and [Vision Studio](assets/Vision-Studio-LICENSE.txt) are bundled with their assets.
