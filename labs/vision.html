@@ -1,0 +1,241 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>놓친 결함 14장을 다시 보려면 | Tae Ho Jang</title>
+<meta name="description" content="v2.7에서 새로 찾은 결함은 76장입니다. 반대로 v2.6에서만 잡은 14장은 어떻게 다시 확인할 수 있을까요?"><meta property="og:type" content="website"><meta property="og:url" content="https://dooosp.github.io/labs/vision.html"><meta property="og:title" content="놓친 결함 14장을 다시 보려면"><meta property="og:description" content="v2.7에서 새로 찾은 결함은 76장입니다. 반대로 v2.6에서만 잡은 14장은 어떻게 다시 확인할 수 있을까요?"><meta property="og:image" content="https://dooosp.github.io/labs/vision.png"><link rel="canonical" href="https://dooosp.github.io/labs/vision.html"><link rel="stylesheet" href="lab.css"><script defer src="lab.js"></script></head>
+<body data-lab="vision"><header><a href="../">↖　장태호 · 포트폴리오</a><a href="vision-en.html">English</a></header><main><nav><a href="malmo.html">말모</a><a href="voltage.html">사양 검토</a><a href="workshop.html">상담 실습</a><a aria-current="page" href="vision.html">품질검사</a><a href="wonhwa.html">영상 검수</a></nav><section class="intro"><span class="k">VISION STUDIO　/　M2 BODY V2</span><h1>놓친 결함 14장을 다시 보려면</h1><p>v2.7에서 새로 찾은 결함은 76장입니다. 반대로 v2.6에서만 잡은 14장은 어떻게 다시 확인할 수 있을까요?</p></section>
+<section class="grid"><article><label for="picker">사진 1,000장에 적용한 조건</label><select id="picker"><option value="original">원본 사진</option><option value="negative_soft">−4° 회전과 흐림</option><option value="noise_5">noise 5</option><option value="roll_gamma">roll gamma</option><option value="defocus_1.6">defocus 1.6</option><option value="vertical_5">vertical 5</option><option value="dim_soft">dim soft</option><option value="gamma_1.2">gamma 1.2</option><option value="defocus_0.8">defocus 0.8</option><option value="rising">rising</option><option value="warm_jpeg">warm jpeg</option><option value="90">90</option><option value="vignette">vignette</option><option value="gamma_0.8">gamma 0.8</option><option value="falling">falling</option><option value="positive_warm">positive warm</option><option value="bright_motion">밝게 조정 후 수평 흔들림</option><option value="motion_5">motion 5</option><option value="110">110</option></select><div id="flow"></div><div class="figure" aria-hidden="true"><span id="meter"></span><span style="flex:1"></span></div><p>주황은 결함, 초록은 정상입니다. 이전 버전만 경보를 낸 사진을 모두 담당자에게 보낸다고 가정합니다.</p>
+<button onclick="document.querySelector('#picker').value='negative_soft';document.querySelector('#picker').onchange()">검토량이 가장 큰 조건 보기</button></article>
+<aside aria-live="polite"><span class="k">재검토 규칙 시뮬레이션</span><h2>담당자의 검토량</h2><div id="load"></div><div id="impact"></div><small>검토 대상은 검출 성공으로 세지 않았습니다. 실제 검토자의 결과는 미측정입니다.</small></aside></section>
+<section><article><h2>원본 1,000장에서 내린 판단</h2><p>정상 사진의 오탐은 24장에서 8장으로 줄었습니다. 하지만 구버전이 경보를 낸 33장을 다시 보면 결함 14장과 정상 19장이 함께 따라옵니다. 기존 보류 1장까지 34장을 검토해도 결함 128장은 자동 통과합니다. −4° 회전과 흐림이 겹치면 검토가 299장까지 늘어 촬영 정렬을 먼저 점검하는 편이 좋습니다.</p><p class="small">동일한 M2 사진의 원본과 18개 변형을 재집계했습니다. 개별 사진의 미탐 원인은 집계로 확인할 수 없습니다. Prastio &amp; Indrawan, 2026 · <a href="https://doi.org/10.17632/2y6mcsyrpy.2">M2 BODY V2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<div class="ref"><a href="../evidence/review-risk.json">조건별 결과</a><a href="https://github.com/dooosp/manufacturing-vision-studio/blob/main/docs/evaluation/results/review-risk.mjs">계산 코드</a><a href="../#benchmark">기존 실험</a></div></article></section><script id="dataset" type="application/json">{
+  "scope": "Retrospective review workload, not new performance. Original + 18 correlated transforms. No assumption reviewers identify defects.",
+  "rows": [
+    {
+      "condition": "90",
+      "lost": 13,
+      "corrected": 21,
+      "recovered": 76,
+      "introduced": 3,
+      "extra": 34,
+      "remaining": 126,
+      "review": 35,
+      "misses": 139,
+      "falseAlerts": 8
+    },
+    {
+      "condition": "110",
+      "lost": 16,
+      "corrected": 9,
+      "recovered": 90,
+      "introduced": 4,
+      "extra": 25,
+      "remaining": 134,
+      "review": 26,
+      "misses": 150,
+      "falseAlerts": 5
+    },
+    {
+      "condition": "original",
+      "lost": 14,
+      "corrected": 19,
+      "recovered": 76,
+      "introduced": 3,
+      "extra": 33,
+      "remaining": 128,
+      "review": 34,
+      "misses": 142,
+      "falseAlerts": 8
+    },
+    {
+      "condition": "vignette",
+      "lost": 14,
+      "corrected": 19,
+      "recovered": 76,
+      "introduced": 3,
+      "extra": 33,
+      "remaining": 128,
+      "review": 34,
+      "misses": 142,
+      "falseAlerts": 8
+    },
+    {
+      "condition": "defocus_0.8",
+      "lost": 22,
+      "corrected": 15,
+      "recovered": 84,
+      "introduced": 4,
+      "extra": 37,
+      "remaining": 130,
+      "review": 38,
+      "misses": 152,
+      "falseAlerts": 7
+    },
+    {
+      "condition": "defocus_1.6",
+      "lost": 30,
+      "corrected": 19,
+      "recovered": 68,
+      "introduced": 2,
+      "extra": 49,
+      "remaining": 105,
+      "review": 50,
+      "misses": 135,
+      "falseAlerts": 6
+    },
+    {
+      "condition": "motion_5",
+      "lost": 17,
+      "corrected": 9,
+      "recovered": 93,
+      "introduced": 5,
+      "extra": 26,
+      "remaining": 142,
+      "review": 27,
+      "misses": 159,
+      "falseAlerts": 9
+    },
+    {
+      "condition": "gamma_0.8",
+      "lost": 23,
+      "corrected": 10,
+      "recovered": 79,
+      "introduced": 4,
+      "extra": 33,
+      "remaining": 137,
+      "review": 34,
+      "misses": 160,
+      "falseAlerts": 8
+    },
+    {
+      "condition": "gamma_1.2",
+      "lost": 15,
+      "corrected": 25,
+      "recovered": 88,
+      "introduced": 7,
+      "extra": 40,
+      "remaining": 111,
+      "review": 41,
+      "misses": 126,
+      "falseAlerts": 20
+    },
+    {
+      "condition": "rising",
+      "lost": 17,
+      "corrected": 18,
+      "recovered": 80,
+      "introduced": 5,
+      "extra": 35,
+      "remaining": 125,
+      "review": 36,
+      "misses": 142,
+      "falseAlerts": 9
+    },
+    {
+      "condition": "falling",
+      "lost": 14,
+      "corrected": 18,
+      "recovered": 81,
+      "introduced": 1,
+      "extra": 32,
+      "remaining": 129,
+      "review": 33,
+      "misses": 143,
+      "falseAlerts": 5
+    },
+    {
+      "condition": "vertical_5",
+      "lost": 23,
+      "corrected": 24,
+      "recovered": 54,
+      "introduced": 1,
+      "extra": 47,
+      "remaining": 105,
+      "review": 48,
+      "misses": 128,
+      "falseAlerts": 3
+    },
+    {
+      "condition": "noise_5",
+      "lost": 17,
+      "corrected": 34,
+      "recovered": 47,
+      "introduced": 7,
+      "extra": 51,
+      "remaining": 102,
+      "review": 52,
+      "misses": 119,
+      "falseAlerts": 18
+    },
+    {
+      "condition": "dim_soft",
+      "lost": 29,
+      "corrected": 12,
+      "recovered": 85,
+      "introduced": 3,
+      "extra": 41,
+      "remaining": 116,
+      "review": 42,
+      "misses": 145,
+      "falseAlerts": 6
+    },
+    {
+      "condition": "bright_motion",
+      "lost": 27,
+      "corrected": 1,
+      "recovered": 90,
+      "introduced": 2,
+      "extra": 28,
+      "remaining": 145,
+      "review": 29,
+      "misses": 172,
+      "falseAlerts": 3
+    },
+    {
+      "condition": "roll_gamma",
+      "lost": 17,
+      "corrected": 34,
+      "recovered": 103,
+      "introduced": 5,
+      "extra": 51,
+      "remaining": 125,
+      "review": 52,
+      "misses": 142,
+      "falseAlerts": 12
+    },
+    {
+      "condition": "warm_jpeg",
+      "lost": 18,
+      "corrected": 17,
+      "recovered": 81,
+      "introduced": 3,
+      "extra": 35,
+      "remaining": 128,
+      "review": 36,
+      "misses": 146,
+      "falseAlerts": 8
+    },
+    {
+      "condition": "negative_soft",
+      "lost": 91,
+      "corrected": 207,
+      "recovered": 26,
+      "introduced": 2,
+      "extra": 298,
+      "remaining": 50,
+      "review": 299,
+      "misses": 141,
+      "falseAlerts": 7
+    },
+    {
+      "condition": "positive_warm",
+      "lost": 13,
+      "corrected": 18,
+      "recovered": 111,
+      "introduced": 4,
+      "extra": 31,
+      "remaining": 125,
+      "review": 32,
+      "misses": 138,
+      "falseAlerts": 9
+    }
+  ]
+}
+</script></main><footer><span>Tae Ho Jang　/　AI Product Builder</span><a href="https://www.linkedin.com/in/taeho-jang/">LinkedIn ↗</a></footer></body></html>

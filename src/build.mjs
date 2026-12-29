@@ -69,20 +69,22 @@ const nav=`<header class="screen"><nav class="wrap" aria-label="${t('주 메뉴'
 <div><a href="#work">${jump}</a>${tracks.map(p=>`<a href="#${p.key}">${p.title}</a>`).join('')}<a href="#decisions">${t('AI 협업 기록','AI collaboration')}</a><a href="#about">${about}</a><a href="#contact">${contact}</a></div></details>
 <a class="switch" href="${t('en.html','index.html')}" lang="${t('en','ko')}" hreflang="${t('en','ko')}">${t('EN','한국어')}</a>
 <a class="btn mint get-pdf" href="${pdf}" download>PDF ${icon('pdf')}</a></nav></header>`
-const launch=(key,txt)=>`<a class="launch" href="#${key}">${txt} ${icon('down')}</a>`
+const lab=key=>'labs/'+(key==='b2b'?'voltage':key)+(en?'-en':'')+'.html'
+const launch=(key,txt)=>`<a class="launch" href="${lab(key)}">${txt} ${icon('down')}</a>`
 const cover=`<section class="cover page" id="top"><div class="wrap">
 ${top('Tae Ho Jang &nbsp; / &nbsp; Selected work')}
 <div class="hero">
 <div class="pitch">
 <div class="eyebrow"><span class="signal"></span>${availability}</div>
 <h1>AI Product<br><em>Builder</em></h1>
-<p>${t('생성형 AI와 함께 영상 오류를 찾고, 한국어 복습을 돕고, 업무 문서를 검토하는 도구를 만듭니다.', 'I use generative AI to build tools that catch video timing errors, help people practice Korean and flag missing evidence in business documents.')}</p>
-<div class="actions screen"><a class="btn mint" href="#work">${t('프로젝트 5개 보기','Explore five projects')} ${icon('down')}</a>
-<button class="btn outline" data-movie="WONHWA">${icon('play')} ${t('30초 영상','30s video')}</button></div>
+<p>${t('힌트를 본 정답은 어떻게 기록할까요? 최신 문서와 대장이 다르면 언제 검토를 멈춰야 할까요? 제가 만든 도구에서 직접 확인해 보세요.','How should a lesson count an answer after a hint? When should a document discrepancy pause a review? Try the tools I built.')}</p>
+<div class="actions screen" style="flex-wrap:wrap"><a class="btn mint" href="${lab('malmo')}">${t('말모 30초 체험','Try MALMO')} ${icon('arrow')}</a>
+<a class="btn outline" href="${lab('b2b')}">${t('사양 검토','B2B review')}</a>
+<a class="btn outline" href="${lab('workshop')}">${t('상담 실습','AX workshop')}</a></div>
 </div>
 <div class="showcase">
-<div class="switch-project screen" role="group" aria-label="${t('대표작 미리보기','Featured project previews')}">${tracks.slice(0,3).map((p,i)=>`<button data-stage="${i}" aria-controls="preview-${p.key}" aria-pressed="${i===0}">${icon(['frames','pen','sheet'][i])} ${[t('영상 검수','Video'),t('한국어 학습','Korean'),t('업무 자동화','B2B')][i]}</button>`).join('')}</div>
-<div id="preview-wonhwa" data-preview>
+<div class="switch-project screen" role="group" aria-label="${t('대표작 미리보기','Featured project previews')}">${tracks.slice(0,3).map((p,i)=>`<button data-stage="${i}" aria-controls="preview-${p.key}" aria-pressed="${i===1}">${icon(['frames','pen','sheet'][i])} ${[t('영상 검수','Video'),t('한국어 학습','Korean'),t('업무 자동화','B2B')][i]}</button>`).join('')}</div>
+<div id="preview-wonhwa" data-preview hidden>
 <div class="shot">
 <img src="late.webp" alt="${t('오른쪽 기와가 받침 위에 떠 있는 지연본','Delayed version with the right tile above its base')}" fetchpriority="high">
 <img src="normal.webp" alt="${t('두 기와가 모두 받침에 닿은 정상본','Original with both tiles on the base')}" hidden>
@@ -91,7 +93,7 @@ ${top('Tae Ho Jang &nbsp; / &nbsp; Selected work')}
 <div class="shot-nav screen" role="group" aria-label="${t('73프레임 비교','Compare frame 73')}">
 <button data-shot="0" aria-pressed="true">${t('지연본','Delayed')}</button><button data-shot="1" aria-pressed="false">${t('원본','Original')}</button></div></div>
 </div>
-<div id="preview-malmo" class="screen" data-preview hidden>
+<div id="preview-malmo" class="screen" data-preview>
 <div class="stage-art stage-language"><div><span class="mono">MALMO &nbsp;/&nbsp; ${t('다시 풀기','RETRY')}</span><h3 lang="ko">약속은 세 시예요.</h3>
 <div class="stage-gloss" aria-live="polite"><span lang="en" data-gloss>The appointment is at three.</span><span data-gloss hidden>${t('번역은 접고, 도움 이력은 유지합니다.','Translation hidden · Help history retained')}</span></div>
 <div class="mini-answers" aria-hidden="true"><span>2:00</span><span>3:00</span><span>4:00</span></div></div></div>
@@ -101,7 +103,7 @@ ${top('Tae Ho Jang &nbsp; / &nbsp; Selected work')}
 <div class="stage-art stage-proof"><div><span class="mono">B2B LEAD AGENT &nbsp;/&nbsp; ${t('모의 검토','SIMULATION')}</span><h3><span><small>${t('요구 조건','Required')}</small>22.9 kV</span>${icon('arrow')}<span><small>${t('후보 사양','Offered')}</small>24 kV</span></h3>
 <div class="evidence-status" aria-live="polite"><span data-doc>${icon('check')} ${t('최신 문서 확인 · 다음 사양 검토','Current document · Continue')}</span><span data-doc hidden>${icon('sheet')} ${t('근거 누락 · 최신 문서 요청','Missing evidence · Request document')}</span></div>
 </div></div>
-<div class="shot-meta"><div><b>${t('문서가 빠지면?','Missing evidence?')}</b><small>${launch('b2b',t('세 조건 비교','Compare revisions'))}</small></div>
+<div class="shot-meta"><div><b>${t('문서가 빠지면?','Missing evidence?')}</b><small>${launch('b2b',t('모의 문서 30건','Review 30 cases'))}</small></div>
 <div class="shot-nav" role="group" aria-label="${t('최신 근거 유무','Current evidence')}"><button data-doc-toggle aria-pressed="true">${t('근거 있음','Verified')}</button><button data-doc-toggle aria-pressed="false">${t('누락','Missing')}</button></div></div></div>
 </div>
 </div>
@@ -203,10 +205,10 @@ function project(p,i){
  <dl class="roles"><div><dt>${t('직접 설계','My role')}</dt><dd>${L(p.own)}</dd></div>
  <div><dt>${t('AI 활용','AI support')}</dt><dd>${L(p.ai)}</dd></div></dl>
  <div class="validation"><h4>${icon('check')}${p.key==='malmo'?t('검증 결과','What I checked'):t('검증 결과','What I verified')}</h4><p>${displayProof}</p></div>
- <div class="sources screen"><a class="text-link" href="#trace-${p.key}">${t('판단 기록','Decision log')} ${icon('outbound')}</a>${p.key==='malmo'?ext(malmo,t('말모 앱 열기','Open MALMO'),'text-link'):p.key==='wonhwa'?'':source(p)} ${fileLink(p)} ${p.movie?`<button data-movie="${p.movie}" class="text-link">${icon('play')} ${t('30초 시연','30s demo')}</button>`:''}</div>
+ <div class="sources screen"><a class="text-link" href="#trace-${p.key}">${t('판단 기록','Decision log')} ${icon('outbound')}</a>${p.key==='malmo'?ext(malmo,t('말모 앱 열기','Open MALMO'),'text-link'):p.key==='wonhwa'?'':source(p)} ${fileLink(p)} ${['vision','malmo'].includes(p.key)?ext(lab(p.key),p.key==='vision'?t('재검토량 계산','Review workload'):t('두 문항 체험','Try two items'),'text-link'):''} ${p.movie?`<button data-movie="${p.movie}" class="text-link">${icon('play')} ${p.key==='wonhwa'?t('15초 재구성','15s replay'):t('30초 시연','30s demo')}</button>`:''}</div>
  </div>
  <div class="illustration">${p.key==='malmo'?languageExample:`<div class="canvas">${figures[p.key]}</div>${interactive(p)}${p.key==='cad'?modelViewer:''}`}</div></div>
- ${bot([4,5,8,9][i],(p.key==='wonhwa'?ext(publicSection('wonhwa'),linkText)+ext(home+'WONHWA_30s.mp4',t('30초 영상','30s video')):ext(p.url,linkText))+(p.key==='malmo'?ext(publicSection('malmo'),t('예시 풀어 보기','Try the example')):'')+`<span class="stack mono">${p.stack}</span>`)}
+ ${bot([4,5,8,9][i],(p.key==='wonhwa'?ext(publicSection('wonhwa'),linkText)+ext(home+'WONHWA_15s.mp4',t('15초 영상','15s video')):ext(p.url,linkText))+(p.key==='malmo'?ext(publicSection('malmo'),t('예시 풀어 보기','Try the example')):'')+`<span class="stack mono">${p.stack}</span>`)}
  </div></section>`
 }
 
@@ -282,7 +284,7 @@ ${top('03 &nbsp; / &nbsp; B2B Lead Agent')}
 <p class="audit-lead">${t('전압이나 통신 기능만 비교하면 보류해야 할 다섯 건을 모두 진행으로 분류합니다. 근거의 유효성과 검토 시점까지 확인한 도구는 일곱 건 모두 문서의 기준과 일치했습니다.', 'A value-only rule advanced five cases that needed a hold. The full tool checked the evidence and review window, matching the documented outcome in all seven cases.')}</p>
 <table><thead><tr>${[t('검토 조건','Case'),t('값만 비교','Values only'),t('도구 판정','Full check'),t('담당자의 다음 행동','Reviewer’s next step')].map(title=>`<th scope="col">${title}</th>`).join('')}</tr></thead><tbody>${casesTable}</tbody></table>
 <p class="audit-context">${t('기존 합성 사례를 두 가지 규칙으로 다시 판정했습니다. 이 수치는 미리 정한 기준과 일치한 건수입니다.','Both rules ran on the same existing synthetic examples. Counts show agreement with predefined decisions.')}</p>
-<div class="sources screen">${ext(sourceDoc,t('사례 정의','Case definitions'),'text-link')}${ext('evidence/b2b-checks.json',t('실행 결과','Run results'),'text-link')}<a class="text-link" download href="evidence/compare.mjs">${t('재현 코드','Reproduction script')} ${icon('pdf')}</a></div>
+<div class="sources screen">${ext(lab("b2b"),t("문서 30건 체험","Try 30 documents"),"text-link")}${ext(sourceDoc,t('사례 정의','Case definitions'),'text-link')}${ext('evidence/b2b-checks.json',t('실행 결과','Run results'),'text-link')}<a class="text-link" download href="evidence/compare.mjs">${t('재현 코드','Reproduction script')} ${icon('pdf')}</a></div>
 ${bot(7,ext(publicSection('audit'),t('웹에서 비교','Explore the comparison'))+ext(sourceDoc,t('사례 정의','Case definitions'))+ext(home+'evidence/b2b-checks.json',t('실행 결과','Run results')))}</div></section>`
 
 const close=`<section class="page dark about" id="about"><div class="wrap">${top('Background &nbsp; / &nbsp; Contact')}
@@ -310,7 +312,7 @@ write(en?'en.html':'index.html',`<!doctype html>
 <meta property="og:image" content="${home}builder-cover.png"><link rel="preload" href="fonts/latin-800.woff2" as="font" crossorigin>
 ${en?'':'<link rel="preload" href="fonts/kr-500.woff2" as="font" crossorigin>'}
 <script>if(new URLSearchParams(location.search).get("lang")==="${en?'ko':'en'}")location.replace("${en?'index.html':'en.html'}"+location.hash)</script>
-<link rel="stylesheet" href="portfolio.css?v=work3"><script defer src="site.js?v=work3"></script></head>
+<link rel="stylesheet" href="portfolio.css?v=work3"><script defer src="site.js?v=review4"></script></head>
 <body><a class="skip screen" href="#work">${t('프로젝트로 건너뛰기','Skip to projects')}</a>${nav}
 <main>${cover}${overview}${notesPage}${project(cases[0],0)}${project(cases[1],1)}${b2b}${audit}${project(cases[2],2)}${project(cases[3],3)}${studyPage}${close}</main>
 <dialog class="screen" aria-labelledby="film-title"><div><h2 id="film-title"></h2><button aria-label="${t('닫기','Close')}" data-close>${icon('x')}</button></div>

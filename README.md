@@ -4,6 +4,12 @@
 
 I use generative AI to build tools for video review, language learning, document review and engineering. I define what to measure, then test the output against known examples.
 
+## Interactive examples
+
+[말모 30초 체험](labs/malmo.html) · [B2B 문서 30건](labs/voltage.html) · [상담 5분 실습](labs/workshop.html) · [재검토량](labs/vision.html) · [기와 동작 비교](labs/wonhwa.html)
+
+English versions use the same names ending in `-en.html`. No sign-in or answer storage. The classroom example is a prototype. The workshop uses fictional data. The B2B page replays authored examples from [the Node.js test](https://github.com/dooosp/b2b-lead-agent/tree/0944079ab19a4652b2d14201edddbe61fcda1a52/eval/fixtures/voltage-review) and makes no AI calls. The review calculator uses [paired M2 counts](evidence/vision-m2.json). Run `node evidence/review-risk.mjs` to reproduce the workload. The Blender animation recreates recorded timings for demonstration. The original 30-second slide presentation is retained for older links.
+
 ## [Decision log](https://dooosp.github.io/en.html#decisions)
 
 Each project separates the problem, my decision, AI assistance, evidence and limits. The first two links below describe a controlled comparison and a software test. Archived versions are not attributed to a model unless authorship is documented.
@@ -18,7 +24,7 @@ Each project separates the problem, my decision, AI assistance, evidence and lim
 
 | Project | Experiment | Files |
 | --- | --- | --- |
-| WONHWA STUDIO | At 24 fps the right tile first landed on frame 73 in the original and 79 in a delayed copy. This is a controlled test. | [Selected QA fields](evidence/wonhwa-excerpt.json) · [30-second video](WONHWA_30s.mp4) |
+| WONHWA STUDIO | At 24 fps the right tile first landed on frame 73 in the original and 79 in a delayed copy. This is a controlled test. | [Selected QA fields](evidence/wonhwa-excerpt.json) · [15-second reconstruction](WONHWA_15s.mp4) |
 | [MALMO](https://taeho-malmo.netlify.app/) | The retry prototype hides a translation while retaining the help history. The live app keeps the translation visible in this exercise. The example runs locally and does not save answers. | [Try the example](https://dooosp.github.io/en.html#malmo) |
 | [B2B Lead Agent](https://dooosp.github.io/en.html#audit) | On seven synthetic cases, a value-only rule matched two documented decisions. Adding the evidence and timing checks matched all seven. | [Results](evidence/b2b-checks.json) · [Replay script](evidence/compare.mjs) |
 | [FreeCAD Automation](https://github.com/dooosp/freecad-automation) | 14 of 17 external STEP models met all scored criteria. The remaining three matched partly. In KS-GH-001, one axis moved 2 mm. | [External results](evidence/external-step.json) · [STEP A→A](evidence/direct-aa.json) · [STEP A→B](evidence/direct-ab.json) · [STEP impact](evidence/direct-ab-impact.json) · [DFM log](evidence/dfm.log) |

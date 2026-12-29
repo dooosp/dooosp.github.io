@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Which tile lands late? Both left tiles land on frame 49.
+
+00:00:03.000 --> 00:00:07.000
+At frame 73, look at the gap below the green tile.
+
+00:00:07.000 --> 00:00:11.000
+Frames 73 and 79 differ by 0.25 seconds at 24 fps.
+
+00:00:11.000 --> 00:00:15.000
+With the timing restored, both green tiles land on frame 73.

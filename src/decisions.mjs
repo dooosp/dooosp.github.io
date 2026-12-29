@@ -23,7 +23,7 @@ export function decisionPages({t, top, bot, ext, github, home, publicSection, ic
       work:t('AI와 함께 접촉 시점과 오류 유형을 기록하는 코드를 작성했습니다.', 'AI helped me write the code that logs contact frames and flags timing errors.'),
       check:t('초당 '+rate+'프레임에서 '+delta+'프레임은 '+seconds+'초입니다. 왼쪽은 두 번 모두 49프레임에 닿았고, 검사기는 오른쪽만 시간 오류로 표시했습니다.', 'At '+rate+' fps, '+delta+' frames equal '+seconds+' seconds. The left tile landed on frame 49 in both runs. Only the right tile triggered a timing error.'),
       limit:t('의도적으로 지연시킨 한 장면으로 검사 규칙을 확인했습니다.', 'This controlled test covers one deliberately altered scene.'),
-      refs:[[home+'evidence/wonhwa-excerpt.json',t('검사 기록','QA record')],[home+'WONHWA_30s.mp4',t('30초 시연','30s demo')]]
+      refs:[[home+'evidence/wonhwa-excerpt.json',t('검사 기록','QA record')],[home+'WONHWA_15s.mp4',t('15초 재구성','15s reconstruction')]]
     },
     {
       key:'malmo', project:t('말모 · MALMO','MALMO'), kind:t('저장 동작 재현','Save-flow test'),
@@ -129,7 +129,7 @@ export function decisionPages({t, top, bot, ext, github, home, publicSection, ic
   <dl class="roles">${row(t('직접 설계','My role'),t('근거가 부족할 때는 판단을 보류하고, 불일치가 확인될 때만 후보를 제외하도록 했습니다.', 'I deferred the decision when evidence was missing and excluded a candidate only after confirming a mismatch.'))}
   ${row(t('AI 활용','AI support'),t('Codex가 검토자 역할로 근거를 확인하고, 내보낸 판단 기록에 AI 작성 표시가 있는지 검사했습니다.', 'Codex acted as a reviewer and checked that the exported record identified AI authorship.'))}</dl>
   <div class="validation"><h4>${icon('check')}${t('검증 범위','Scope')}</h4><p>${t('수전 전압 한 가지를 비교한 가상 사례입니다. 최종 제품 선정에는 다른 필수 조건도 확인해야 합니다.', 'This synthetic example covers a single voltage condition. Final selection requires checking the other specifications.')}</p></div>
-  <div class="sources screen"><a class="text-link" href="#audit">${t('모의 사례 7건 비교','Compare seven cases')} ${icon('down')}</a>${ext(agent,t('코드 보기','Source code'),'text-link')}${ext('evidence/demo-excerpt.json',t('판정 기록','Decision data'),'text-link')}<a class="text-link" href="#trace-b2b">${t('판단 기록','Decision log')} ${icon('outbound')}</a></div>
+  <div class="sources screen">${ext(t("labs/voltage.html","labs/voltage-en.html"),t("30건 검토","Review 30 cases"),"text-link")}<a class="text-link" href="#audit">${t('모의 사례 7건 비교','Compare seven cases')} ${icon('down')}</a>${ext(agent,t('코드 보기','Source code'),'text-link')}${ext('evidence/demo-excerpt.json',t('판정 기록','Decision data'),'text-link')}<a class="text-link" href="#trace-b2b">${t('판단 기록','Decision log')} ${icon('outbound')}</a></div>
   </div><div class="illustration"><div class="review-panel"><div class="review-label mono"><span>${t('가상 프로젝트','Synthetic case')}</span><span>DC ALPHA</span></div>
   <div class="review-inside"><div class="review-spec"><span>${t('동일 후보 사양','Fixed candidate rating')}</span><strong>${demo.candidate.voltage} kV</strong></div>
   <div class="review-head"><span>${t('개정','Rev.')}</span><span>${t('요구 근거','Evidence')}</span><span>${t('판단','Decision')}</span></div>

@@ -64,11 +64,11 @@ all('[data-movie]').forEach(btn=>btn.addEventListener('click',()=>{
   const key=btn.dataset.movie
   one('#film-title').textContent=titles[key]
   video.poster=key+'.webp'
-  video.src=key+'_30s.mp4'
+  video.src=key+(key==='WONHWA'?'_15s.mp4':'_30s.mp4')
   video.replaceChildren()
   for(const locale of key==='CAD'?['ko','en']:['en']){
     const track=document.createElement('track')
-    track.src=key+(locale==='ko'?'.ko':'')+'.vtt'
+    track.src=key==='WONHWA'?'WONHWA15.vtt':key+(locale==='ko'?'.ko':'')+'.vtt'
     track.kind='subtitles'
     track.srclang=locale
     track.label=locale==='ko'?'한국어':'English'
